@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Re-Min/compbond-open-data/main/schemas/bls-soii-injury-rates-2021-2025.schema.json",
+  "title": "BLS SOII 2021–2025 Nonfatal Occupational Injury & Illness Incidence Rates by Industry",
+  "description": "Schema validating 80 industry-year rows (16 NAICS industries x 5 years) of official BLS SOII TRC, DART, and DAFW incidence rates per 100 FTE.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dataset", "dataset_id", "release_version", "schema_version", "years_covered",
+    "industry_count", "source_agency", "source_api_url", "synced_at_iso", "license",
+    "license_spdx", "publisher", "repository_url", "disclaimer", "record_count", "fields", "records"
+  ],
+  "properties": {
+    "dataset": { "type": "string", "minLength": 1 },
+    "dataset_id": { "const": "bls-soii-injury-rates-2021-2025" },
+    "release_version": { "type": "string", "pattern": "^[0-9]{4}\\.[0-9]{2}\\.[0-9]+$" },
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "years_covered": { "type": "array", "minItems": 5, "maxItems": 5, "items": { "type": "integer" } },
+    "industry_count": { "const": 16 },
+    "source_agency": { "type": "string", "minLength": 5 },
+    "source_api_url": { "type": "string", "pattern": "^https://api\\.bls\\.gov/" },
+    "synced_at_iso": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "license": { "const": "https://creativecommons.org/licenses/by/4.0/" },
+    "license_spdx": { "const": "CC-BY-4.0" },
+    "publisher": { "type": "string", "minLength": 1 },
+    "repository_url": { "type": "string", "pattern": "^https://" },
+    "disclaimer": { "type": "string", "minLength": 10 },
+    "record_count": { "type": "integer", "minimum": 80, "maximum": 80 },
+    "fields": { "type": "array", "items": { "type": "string" }, "minItems": 15, "maxItems": 15 },
+    "records": {
+      "type": "array",
+      "minItems": 80,
+      "maxItems": 80,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "naics_code", "bls_supersector_code", "bls_industry_code", "industry_name",
+          "mapped_compbond_class_codes", "year", "trc_rate_per_100_fte", "dart_rate_per_100_fte",
+          "dafw_rate_per_100_fte", "bls_series_id_trc", "bls_series_id_dart", "bls_series_id_dafw",
+          "provenance_tier", "synced_at_iso", "source_api_url"
+        ],
+        "properties": {
+          "naics_code": { "type": "string", "minLength": 3 },
+          "bls_supersector_code": { "type": "string", "pattern": "^[A-Z0-9]{3}$" },
+          "bls_industry_code": { "type": "string", "pattern": "^[0-9]{6}$" },
+          "industry_name": { "type": "string", "minLength": 5 },
+          "mapped_compbond_class_codes": { "type": "string", "minLength": 4 },
+          "year": { "type": "integer", "minimum": 2021, "maximum": 2025 },
+          "trc_rate_per_100_fte": { "type": ["number", "null"], "minimum": 0, "maximum": 30 },
+          "dart_rate_per_100_fte": { "type": ["number", "null"], "minimum": 0, "maximum": 30 },
+          "dafw_rate_per_100_fte": { "type": ["number", "null"], "minimum": 0, "maximum": 30 },
+          "bls_series_id_trc": { "type": "string", "pattern": "^ISU[A-Z0-9]{9}31100$" },
+          "bls_series_id_dart": { "type": "string", "pattern": "^ISU[A-Z0-9]{9}32100$" },
+          "bls_series_id_dafw": { "type": "string", "pattern": "^ISU[A-Z0-9]{9}33100$" },
+          "provenance_tier": { "const": "bls_official_soii" },
+          "synced_at_iso": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "source_api_url": { "type": "string", "pattern": "^https://api\\.bls\\.gov/" }
+        }
+      }
+    }
+  }
+}

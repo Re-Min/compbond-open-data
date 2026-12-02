@@ -43,8 +43,8 @@
     "fields": {
       "type": "array",
       "items": { "type": "string" },
-      "minItems": 25,
-      "maxItems": 25
+      "minItems": 28,
+      "maxItems": 28
     },
     "records": {
       "type": "array",
@@ -68,6 +68,9 @@
           "wc_statute",
           "coverage_threshold",
           "rate_multiplier",
+          "oregon_dcbs_2024_rank",
+          "oregon_dcbs_2024_index_usd",
+          "oregon_dcbs_2024_pct_median",
           "ghost_policy_status",
           "ghost_policy_cost_range",
           "exemption_rule",
@@ -114,6 +117,9 @@
           "wc_statute": { "type": "string", "minLength": 4 },
           "coverage_threshold": { "type": "string", "minLength": 3 },
           "rate_multiplier": { "type": "number", "minimum": 0.5, "maximum": 2.0 },
+          "oregon_dcbs_2024_rank": { "type": "integer", "minimum": 1, "maximum": 51 },
+          "oregon_dcbs_2024_index_usd": { "type": "number", "minimum": 0.25, "maximum": 5.0 },
+          "oregon_dcbs_2024_pct_median": { "type": "integer", "minimum": 20, "maximum": 350 },
           "ghost_policy_status": {
             "type": "string",
             "enum": ["Allowed", "Restricted", "Not Needed / Optional", "Monopolistic Fund"]

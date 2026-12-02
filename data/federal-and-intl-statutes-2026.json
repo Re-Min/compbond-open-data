@@ -1,10 +1,10 @@
 {
   "dataset": "2026 US Federal & UK Statutory Surety Bond, Workers' Comp Tax, Medicare Set-Aside & Compulsory EL Thresholds",
   "dataset_id": "federal-and-intl-statutes-2026",
-  "release_version": "2026.12.1",
+  "release_version": "2026.12.2",
   "data_year": "2026",
-  "last_verified_iso": "2026-12-01",
-  "schema_version": "2.0.0",
+  "last_verified_iso": "2026-12-02",
+  "schema_version": "2.1.0",
   "provenance_summary": "Exact statutory thresholds, citations, and formulas verified directly against U.S.C., C.F.R., I.R.C., CMS WCMSA Reference Guide, and UK HSE40 statutory guidance.",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "license_spdx": "CC-BY-4.0",
@@ -46,7 +46,7 @@
       "statutory_ceiling_amount": 500000,
       "formula_or_threshold_rule": "10% of retirement plan funds handled in preceding reporting year (min $1,000; max $500,000 per plan without employer securities).",
       "provenance_tier": "statutory_exact",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/bonds/erisa-fidelity"
     },
     {
@@ -63,7 +63,7 @@
       "statutory_ceiling_amount": 1000000,
       "formula_or_threshold_rule": "10% of plan funds handled for retirement plans holding employer securities (statutory maximum increased from $500,000 to $1,000,000).",
       "provenance_tier": "statutory_exact",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/bonds/erisa-fidelity"
     },
     {
@@ -80,7 +80,7 @@
       "statutory_ceiling_amount": 75000,
       "formula_or_threshold_rule": "Flat $75,000 continuous surety bond required for interstate property brokers and freight forwarders; 7-business-day operating authority suspension if available security drops below $75,000.",
       "provenance_tier": "statutory_exact",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/bonds/freight-broker-bmc-84"
     },
     {
@@ -97,7 +97,7 @@
       "statutory_ceiling_amount": 75000,
       "formula_or_threshold_rule": "Flat $75,000 cash or readily available assets held in trust with an eligible financial institution in lieu of Form BMC-84 surety bond.",
       "provenance_tier": "statutory_exact",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/compare/bmc-84-vs-bmc-85"
     },
     {
@@ -114,7 +114,7 @@
       "statutory_ceiling_amount": null,
       "formula_or_threshold_rule": "Mandatory performance bond and payment bond (each typically 100% of original contract price) on federal public building or public work construction contracts exceeding $150,000.",
       "provenance_tier": "statutory_exact",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/bonds/performance-bid"
     },
     {
@@ -131,7 +131,7 @@
       "statutory_ceiling_amount": null,
       "formula_or_threshold_rule": "10% of rolling 12-month duties, taxes, and fees paid to CBP (floor $50,000; rounded up in $10,000 increments up to $100,000 and $100,000 increments above $100,000).",
       "provenance_tier": "statutory_exact",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/bonds/customs"
     },
     {
@@ -148,7 +148,7 @@
       "statutory_ceiling_amount": null,
       "formula_or_threshold_rule": "Amounts received under workers' compensation acts as compensation for personal injuries or sickness are excluded from federal gross income (except Social Security offset portions).",
       "provenance_tier": "statutory_exact",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/settlement-calculator"
     },
     {
@@ -165,7 +165,7 @@
       "statutory_ceiling_amount": 250000,
       "formula_or_threshold_rule": "Voluntary CMS review threshold: total settlement >$25,000 if claimant is a current Medicare beneficiary, OR >$250,000 if reasonably expected to enroll in Medicare within 30 months.",
       "provenance_tier": "statutory_exact",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/compare/stipulated-award-vs-compromise-and-release"
     },
     {
@@ -182,7 +182,7 @@
       "statutory_ceiling_amount": null,
       "formula_or_threshold_rule": "Minimum £5,000,000 cover from an authorised insurer (£10M standard market policy); HSE civil fine up to £2,500 per uninsured day plus £1,000 for certificate display breach; 12% UK Insurance Premium Tax (IPT) applies.",
       "provenance_tier": "statutory_exact",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/uk"
     }
   ]

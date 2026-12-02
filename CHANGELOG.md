@@ -1,10 +1,39 @@
 # Changelog
 
-All notable factual corrections, statutory updates, and schema changes to **CompBond Open Data** are documented in this file. Release identifiers follow Calendar + Patch versioning (`vYYYY.MM.patch`).
+All notable factual corrections, new official datasets, statutory updates, and schema changes to **CompBond Open Data** are documented in this file. Release identifiers follow Calendar + Patch versioning (`vYYYY.MM.patch`).
 
 ---
 
-## [v2026.12.1] — 2026-12-01 (Academic & Schema v2.0.0 Release)
+## [v2026.12.2] — 2026-12-02 (Publication-Grade Longitudinal Panel, External Validity & Micro-Audit Release — Schema `2.1.0`)
+
+### Added — Three New Official Empirical Datasets (Corpus Expanded from 6 → 9 Tables, 259 → 798 Records)
+1. **7th Dataset — 2019–2026 51-Jurisdiction BLS QCEW Longitudinal Panel (`data/panel-bls-qcew-2019-2026.{csv,json}`, 408 rows · 25 columns)**:
+   - Balanced panel covering **all 50 US states + District of Columbia (`DC`, FIPS `"11"`) × 8 periods** (`2019–2025` annual averages + `2026 Q1`) compiled reproducibly from the official U.S. BLS QCEW Open Data API.
+   - Pairs All-Industry Total Covered SAWW/employment/wages (`own=0, ind=10, agg=50`) with Private Construction payroll exposure (`own=5, ind=23, agg=54`) and derived construction payroll/employment shares.
+   - Implements federal statistical best practice for BLS CIPSEA secondary disclosure suppression (`disclosure_code = "N"`): adds `construction_disclosure_suppressed` boolean and codes all 27 suppressed cells (`2025` & `2026 Q1`) strictly as `null` (`""` in CSV) while retaining disclosed establishment counts — preventing fake `$0` bias in panel regressions.
+2. **8th Dataset — Oregon DCBS CY 2024 Official Workers' Comp Premium Rate Ranking (`data/oregon-dcbs-wc-rate-ranking-2024.{csv,json}`, 51 rows · 16 columns)**:
+   - Verbatim machine-readable digitization of Table 1 from **Oregon DCBS Report `440-2083`** (*2024 Oregon Workers' Compensation Premium Rate Ranking*, 51 jurisdictions incl. DC; study median `$1.09` per `$100` payroll; range `$0.50` ND Rank #51 to `$2.52` HI Rank #1).
+   - Joined directly into `state-wc-2026` (`oregon_dcbs_2024_rank`, `oregon_dcbs_2024_index_usd`, `oregon_dcbs_2024_pct_median`), establishing audited external convergent validity of CompBond's `rate_multiplier` (**Pearson $r = 0.8269$**, **midrank Spearman $\rho = 0.8472$** across $n = 50$ states).
+3. **9th Dataset — BLS SOII 2021–2025 Occupational Injury & Illness Incidence Rates (`data/bls-soii-injury-rates-2021-2025.{csv,json}`, 80 rows · 15 columns)**:
+   - Official U.S. BLS Survey of Occupational Injuries and Illnesses (`area_code = 100`, Private Industry) annual incidence rates per 100 FTE workers (`TRC`, `DART`, `DAFW`) across **16 core NAICS industries × 5 years (`2021–2025`)** with exact official BLS Series IDs (`ISU...31100`, `ISU...32100`, `ISU...33100`) and a direct crosswalk (`mapped_compbond_class_codes`) to CompBond's 4-digit class codes.
+
+### Upgraded — Micro-Level Academic Precision Across Core 50-State Tables (Schema `2.1.0`)
+- **`state-wc-2026` (25 → 28 columns)**: Joined official `oregon_dcbs_2024_rank`, `oregon_dcbs_2024_index_usd`, and `oregon_dcbs_2024_pct_median` with automated 1:1 cross-table parity verification.
+- **`state-bonds-2026` (29 → 36 columns)**: Added 7 hand-audited quantitative variables: `contractor_bond_min_usd`, `contractor_bond_max_usd`, `contractor_is_tiered` (`40/50` tiered regimes), `dealer_bond_min_usd`, `dealer_bond_max_usd`, `notary_bond_required` (`30/50` mandatory states), and `notary_bond_usd` (strictly `null` when not required; median `$10,000`, max `$50,000`).
+- **`state-settlement-2026` (33 → 37 columns)**:
+  - Added exact published cent-precision ceilings `max_weekly_ttd_exact_usd` (`$654.63` MS to `$2,431.00` IA; median `$1,305.25`) and `max_weekly_ppd_exact_usd`.
+  - Added `is_monthly_converted` boolean identifying all **4** monthly-statute jurisdictions (**`AZ, NV, WA, WY`**; caught Nevada `NRS 616C.475` `$5,691.79/mo` → `$1,313.49/wk` in addition to AZ/WA/WY).
+  - Added `wage_base_type` enum distinguishing all **6** spendable/after-tax states (**`AK, CT, IA, ME, MI, RI`**) from the **44** gross-AWW states (correcting NH as 60% gross AWW and adding ME as 80% after-tax).
+
+### Verification, Schemas & Documentation
+- Expanded Draft 2020-12 JSON Schema suite (`schemas/*.schema.json`) to **9 schemas** with `additionalProperties: false`.
+- Upgraded `scripts/validate_datasets.py` to audit all **9 tables (798 records)**, **18 SHA-256 digests**, Oregon DCBS monotonicity/parity, BLS QCEW CIPSEA null invariants, BLS SOII OSHA hierarchy (`DAFW <= DART <= TRC`), exact-cent rounding bounds, and bond numeric/nullability invariants.
+- Upgraded `examples/analyze_2026_benchmarks.py` with midrank-adjusted Spearman $\rho$ (matching R/SciPy), 6-year BLS SAWW CAGR (`4.85%/yr`), CIPSEA-clean construction payroll shares, and 2025 BLS SOII injury rankings.
+- Updated `datapackage.json` (9 resources with composite primary keys and foreign keys), `CODEBOOK.md`, `METHODOLOGY.md`, `CITATION.cff`, `CHECKSUMS.sha256` (18 entries), and `README.md`.
+
+---
+
+## [v2026.12.1] — 2026-12-01 (Academic & Schema `2.0.0` Release)
 
 ### Statutory Fact-Check & 50-State Data Corrections (`state-settlement-2026`)
 Completed a full 50-state verification audit against active 2026 state labor department rate bulletins as of `2026-12-01`:
@@ -24,22 +53,14 @@ Completed a full 50-state verification audit against active 2026 state labor dep
 - Updated remaining active 2026 statutory rate windows across all 50 states and added `rate_effective_period` to every record.
 
 ### Added (Schema `2.0.0` & Academic Infrastructure)
-- **New 5th Normalized Dataset**: `data/federal-and-intl-statutes-2026.{csv,json}` (9 records covering ERISA § 412 standard & employer securities, FMCSA BMC-84 & BMC-85, Federal Miller Act, US CBP Activity Code 1 Continuous Bond, IRC § 104(a)(1), CMS WCMSA thresholds, and UK Employers' Liability Act 1969).
-- **Standard Academic Geographic Keys**: Added US Census 2-digit `state_fips` (`01`–`56`), `iso_3166_2` (`US-AL`–`US-WY`), `census_region`, and `census_division` to all three 50-state tables.
-- **Primary Statutory & Regulatory Provenance**: Joined `wc_statute`, `official_form_code`, `uninsured_penalty`, `verification_portal`, `contractor_statute`, `dealer_statute`, `dealer_bond_form`, `bonded_title_statute`, `bonded_title_forms`, `bonded_title_duration`, `notice_deadline`, `filing_limitation`, `attorney_fee_cap`, `provenance_tier`, and `last_verified_iso` directly into the exported tables.
-- **Formal Validation & Documentation Suite**:
-  - `schemas/*.schema.json` (5 JSON Schema Draft 2020-12 files with `additionalProperties: false`).
-  - `CODEBOOK.md` (complete variable dictionary across all 5 tables).
-  - `METHODOLOGY.md` (*Nature Scientific Data*-style Data Descriptor).
-  - `CHECKSUMS.sha256` (cryptographic SHA-256 manifest for all 10 data files).
-  - `scripts/validate_datasets.py` (zero-dependency automated audit suite).
-  - `examples/analyze_2026_benchmarks.py` (reproducible econometric summary generator).
-  - `docs/github-actions-validate.yml` (ready-to-enable GitHub Actions CI workflow running schema, parity, integrity, and checksum verification).
+- **New 5th & 6th Normalized Datasets**: `data/federal-and-intl-statutes-2026.{csv,json}` (9 records) and `data/bls-saww-2026.{csv,json}` (50-state quarterly BLS QCEW SAWW & TTD adequacy ratio).
+- **Standard Academic Geographic Keys**: Added US Census 2-digit `state_fips` (`01`–`56`), `iso_3166_2` (`US-AL`–`US-WY`), `census_region`, and `census_division` to all state tables.
+- **Primary Statutory & Regulatory Provenance**: Joined statutory citations, official agency form numbers, penalties, filing deadlines, attorney fee caps, and epistemic provenance metadata directly into exported tables.
+- **Formal Validation & Documentation Suite**: Draft 2020-12 JSON Schemas, `CODEBOOK.md`, `METHODOLOGY.md`, `CHECKSUMS.sha256`, `scripts/validate_datasets.py`, `examples/analyze_2026_benchmarks.py`, and `docs/github-actions-validate.yml`.
 
 ### Changed (Breaking Schema Normalization)
-- **100% 1NF CSV ↔ JSON Parity**: Standardized JSON `records` from legacy TypeScript `camelCase` keys to canonical `snake_case` keys matching CSV column names, order, and atomic scalar values 1:1.
+- **100% 1NF CSV ↔ JSON Parity**: Standardized JSON `records` from legacy `camelCase` keys to canonical `snake_case` keys matching CSV headers 1:1.
 - **Scholarly Prose Hygiene**: Removed informal exclamation marks from structured text fields across all exported datasets.
-- Updated `datapackage.json` to Frictionless Data Package v2.0.0 covering all 5 tables with explicit primary and foreign keys.
 
 ---
 

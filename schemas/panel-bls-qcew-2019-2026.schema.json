@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Re-Min/compbond-open-data/main/schemas/panel-bls-qcew-2019-2026.schema.json",
+  "title": "CompBond 2019–2026 51-Jurisdiction BLS QCEW Longitudinal Panel",
+  "description": "Schema validating the balanced 8-period x 51-jurisdiction (408-row) longitudinal panel of official BLS QCEW All-Industry SAWW and Construction (NAICS 23) payroll exposure.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dataset", "dataset_id", "release_version", "schema_version", "jurisdiction_count",
+    "period_count", "periods", "source_agency", "synced_at_iso", "license", "license_spdx",
+    "publisher", "repository_url", "disclaimer", "record_count", "fields", "records"
+  ],
+  "properties": {
+    "dataset": { "type": "string", "minLength": 1 },
+    "dataset_id": { "const": "panel-bls-qcew-2019-2026" },
+    "release_version": { "type": "string", "pattern": "^[0-9]{4}\\.[0-9]{2}\\.[0-9]+$" },
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "jurisdiction_count": { "const": 51 },
+    "period_count": { "const": 8 },
+    "periods": { "type": "array", "minItems": 8, "maxItems": 8, "items": { "type": "string" } },
+    "source_agency": { "type": "string", "minLength": 5 },
+    "synced_at_iso": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "license": { "const": "https://creativecommons.org/licenses/by/4.0/" },
+    "license_spdx": { "const": "CC-BY-4.0" },
+    "publisher": { "type": "string", "minLength": 1 },
+    "repository_url": { "type": "string", "pattern": "^https://" },
+    "disclaimer": { "type": "string", "minLength": 10 },
+    "record_count": { "type": "integer", "minimum": 408, "maximum": 408 },
+    "fields": { "type": "array", "items": { "type": "string" }, "minItems": 25, "maxItems": 25 },
+    "records": {
+      "type": "array",
+      "minItems": 408,
+      "maxItems": 408,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "state_code", "state_fips", "iso_3166_2", "state_name", "census_region", "census_division",
+          "year", "period_type", "period_label",
+          "total_covered_avg_weekly_wage_usd", "total_covered_yoy_wage_chg_pct",
+          "total_covered_employment", "total_covered_establishments", "total_covered_wages_usd",
+          "construction_disclosure_suppressed",
+          "construction_avg_weekly_wage_usd", "construction_yoy_wage_chg_pct",
+          "construction_employment", "construction_establishments", "construction_wages_usd",
+          "construction_payroll_share_pct", "construction_employment_share_pct",
+          "provenance_tier", "synced_at_iso", "source_api_url"
+        ],
+        "properties": {
+          "state_code": { "type": "string", "pattern": "^[A-Z]{2}$" },
+          "state_fips": { "type": "string", "pattern": "^[0-9]{2}$" },
+          "iso_3166_2": { "type": "string", "pattern": "^US-[A-Z]{2}$" },
+          "state_name": { "type": "string", "minLength": 3 },
+          "census_region": { "type": "string", "enum": ["Northeast", "Midwest", "South", "West"] },
+          "census_division": { "type": "string", "minLength": 5 },
+          "year": { "type": "integer", "minimum": 2019, "maximum": 2026 },
+          "period_type": { "type": "string", "enum": ["annual", "quarterly"] },
+          "period_label": { "type": "string", "minLength": 4 },
+          "total_covered_avg_weekly_wage_usd": { "type": "integer", "minimum": 500, "maximum": 5000 },
+          "total_covered_yoy_wage_chg_pct": { "type": ["number", "null"], "minimum": -50, "maximum": 50 },
+          "total_covered_employment": { "type": "integer", "minimum": 50000 },
+          "total_covered_establishments": { "type": "integer", "minimum": 5000 },
+          "total_covered_wages_usd": { "type": "integer", "minimum": 1000000000 },
+          "construction_disclosure_suppressed": { "type": "boolean" },
+          "construction_avg_weekly_wage_usd": { "type": ["integer", "null"], "minimum": 500, "maximum": 5000 },
+          "construction_yoy_wage_chg_pct": { "type": ["number", "null"], "minimum": -50, "maximum": 50 },
+          "construction_employment": { "type": ["integer", "null"], "minimum": 1000 },
+          "construction_establishments": { "type": "integer", "minimum": 100 },
+          "construction_wages_usd": { "type": ["integer", "null"], "minimum": 50000000 },
+          "construction_payroll_share_pct": { "type": ["number", "null"], "minimum": 0.1, "maximum": 30 },
+          "construction_employment_share_pct": { "type": ["number", "null"], "minimum": 0.1, "maximum": 30 },
+          "provenance_tier": { "const": "bls_official_qcew" },
+          "synced_at_iso": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "source_api_url": { "type": "string", "pattern": "^https://data\\.bls\\.gov/" }
+        }
+      }
+    }
+  }
+}

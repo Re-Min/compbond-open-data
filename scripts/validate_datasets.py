@@ -1,16 +1,22 @@
 #!/usr/bin/env python3
 """
-CompBond Open Data — Automated Academic Quality & Integrity Validator
-=====================================================================
+CompBond Open Data — Publication-Grade Automated Academic Quality & Integrity Validator
+=======================================================================================
 
 Zero-dependency Python 3 verification suite enforcing:
-  1. JSON Schema Draft 2020-12 structural compliance for all 5 datasets.
+  1. JSON Schema Draft 2020-12 structural compliance for all 9 datasets (798 records).
   2. Exact 100% 1NF CSV <-> JSON parity (columns, order, row count, and cell values).
-  3. 50-state referential integrity (exact US Census FIPS 01-56, ISO 3166-2, Regions/Divisions).
-  4. Domain & actuarial invariants (rate ordering, bureau counts 35/11/4, PPD <= TTD, derived caps).
-  5. Scholarly prose hygiene (zero exclamation marks, no leading/trailing whitespace or null strings).
-  6. SHA-256 cryptographic digest verification against CHECKSUMS.sha256.
-  7. Frictionless Data Package (datapackage.json) schema synchronization.
+  3. 50-state & 51-jurisdiction (incl. DC FIPS 11) cross-table referential integrity.
+  4. Strict actuarial, statutory, and econometric invariants:
+     - Bureau governance split (35 NCCI / 11 Independent / 4 Monopolistic = 50).
+     - Settlement exact cents rounding, PPD <= TTD, and scheduled max arithmetic.
+     - Bond min <= max & notary boolean/integer nullability consistency.
+     - Oregon DCBS 51-jurisdiction rank monotonicity & 1:1 parity with state-wc-2026.
+     - BLS QCEW balanced panel (51 x 8 = 408) & 2026 Q1 parity with bls-saww-2026.
+     - BLS SOII OSHA recordkeeping subset identity (DAFW <= DART <= TRC).
+  5. Scholarly prose hygiene (zero exclamation marks, no leading/trailing whitespace).
+  6. Cryptographic SHA-256 verification for all 18 data files against CHECKSUMS.sha256.
+  7. Frictionless Data Package (datapackage.json) 9-resource schema parity.
 """
 
 from __future__ import annotations
@@ -37,9 +43,12 @@ DATASETS = [
     "state-settlement-2026",
     "federal-and-intl-statutes-2026",
     "bls-saww-2026",
+    "panel-bls-qcew-2019-2026",
+    "oregon-dcbs-wc-rate-ranking-2024",
+    "bls-soii-injury-rates-2021-2025",
 ]
 
-STATE_DATASETS = [
+STATE_50_DATASETS = [
     "state-wc-2026",
     "state-bonds-2026",
     "state-settlement-2026",
@@ -58,6 +67,8 @@ EXPECTED_50_STATES = {
     "SD": "46", "TN": "47", "TX": "48", "UT": "49", "VT": "50",
     "VA": "51", "WA": "53", "WV": "54", "WI": "55", "WY": "56",
 }
+
+EXPECTED_51_JURISDICTIONS = {**EXPECTED_50_STATES, "DC": "11"}
 
 
 class ValidationErrorCollector:
@@ -158,11 +169,11 @@ def values_match(json_val: Any, csv_str: str) -> bool:
 
 def validate_csv_json_parity(
     dataset_id: str, json_payload: dict[str, Any], ec: ValidationErrorCollector
-) -> list[dict[str, str]]:
+) -> None:
     csv_path = DATA_DIR / f"{dataset_id}.csv"
     ec.check(csv_path.exists(), f"{dataset_id}: missing CSV file {csv_path}")
     if not csv_path.exists():
-        return []
+        return
 
     with csv_path.open("r", encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f)
@@ -174,7 +185,7 @@ def validate_csv_json_parity(
 
     ec.check(
         csv_fields == json_fields,
-        f"{dataset_id}: CSV headers != JSON fields ({csv_fields} vs {json_fields})",
+        f"{dataset_id}: CSV headers != JSON fields ({len(csv_fields)} vs {len(json_fields)})",
     )
     ec.check(
         len(csv_rows) == len(json_records) == json_payload["record_count"],
@@ -182,16 +193,12 @@ def validate_csv_json_parity(
     )
 
     for idx, (jrec, crow) in enumerate(zip(json_records, csv_rows)):
-        ec.check(
-            list(jrec.keys()) == json_fields,
-            f"{dataset_id}[{idx}]: record key order mismatch",
-        )
+        ec.check(list(jrec.keys()) == json_fields, f"{dataset_id}[{idx}]: record key order mismatch")
         for col in json_fields:
             if not values_match(jrec.get(col), crow.get(col, "")):
                 ec.add(
                     f"{dataset_id}[{idx}].{col}: CSV/JSON mismatch (json={jrec.get(col)!r} vs csv={crow.get(col)!r})"
                 )
-    return csv_rows
 
 
 def validate_prose_hygiene(dataset_id: str, records: list[dict[str, Any]], ec: ValidationErrorCollector) -> None:
@@ -209,107 +216,156 @@ def validate_prose_hygiene(dataset_id: str, records: list[dict[str, Any]], ec: V
 def validate_domain_invariants(loaded: dict[str, dict[str, Any]], ec: ValidationErrorCollector) -> None:
     # 1. Class codes invariants
     cc_recs = loaded["class-codes-2026"]["records"]
-    codes = [r["code"] for r in cc_recs]
-    ec.check(len(set(codes)) == 50, f"class-codes-2026: expected 50 unique codes, got {len(set(codes))}")
+    ec.check(len({r["code"] for r in cc_recs}) == 50, "class-codes-2026: expected 50 unique codes")
     for r in cc_recs:
         ec.check(
             r["rate_low_per_100"] <= r["benchmark_mid_per_100"] <= r["rate_high_per_100"],
-            f"class-codes-2026[{r['code']}]: invalid rate ordering {r['rate_low_per_100']} / {r['benchmark_mid_per_100']} / {r['rate_high_per_100']}",
+            f"class-codes-2026[{r['code']}]: invalid rate ordering",
         )
 
     # 2. Cross-table 50-state referential integrity
     geo_snapshots: dict[str, dict[str, tuple[str, str, str, str, str, str]]] = {}
-    for ds_id in STATE_DATASETS:
-        recs = loaded[ds_id]["records"]
+    for ds_id in STATE_50_DATASETS:
         state_map: dict[str, tuple[str, str, str, str, str, str]] = {}
-        for r in recs:
+        for r in loaded[ds_id]["records"]:
             sc = r["state_code"]
             ec.check(sc in EXPECTED_50_STATES, f"{ds_id}: unexpected state_code {sc!r}")
-            expected_fips = EXPECTED_50_STATES.get(sc)
-            ec.check(
-                r["state_fips"] == expected_fips,
-                f"{ds_id}[{sc}]: FIPS mismatch (got {r['state_fips']!r}, expected {expected_fips!r})",
-            )
-            ec.check(
-                r["iso_3166_2"] == f"US-{sc}",
-                f"{ds_id}[{sc}]: ISO 3166-2 mismatch (got {r['iso_3166_2']!r})",
-            )
+            ec.check(r["state_fips"] == EXPECTED_50_STATES.get(sc), f"{ds_id}[{sc}]: FIPS mismatch")
+            ec.check(r["iso_3166_2"] == f"US-{sc}", f"{ds_id}[{sc}]: ISO 3166-2 mismatch")
             state_map[sc] = (
-                r["state_fips"],
-                r["iso_3166_2"],
-                r["state_name"],
-                r["slug"],
-                r["census_region"],
-                r["census_division"],
+                r["state_fips"], r["iso_3166_2"], r["state_name"],
+                r["slug"], r["census_region"], r["census_division"],
             )
-        ec.check(
-            set(state_map.keys()) == set(EXPECTED_50_STATES.keys()),
-            f"{ds_id}: state set mismatch (missing={set(EXPECTED_50_STATES) - set(state_map)})",
-        )
+        ec.check(set(state_map.keys()) == set(EXPECTED_50_STATES.keys()), f"{ds_id}: missing states")
         geo_snapshots[ds_id] = state_map
 
     base_geo = geo_snapshots["state-wc-2026"]
-    for ds_id in ("state-bonds-2026", "state-settlement-2026", "bls-saww-2026"):
-        ec.check(
-            geo_snapshots[ds_id] == base_geo,
-            f"{ds_id}: geographic keys do not match state-wc-2026 1:1",
-        )
+    for ds_id in STATE_50_DATASETS[1:]:
+        ec.check(geo_snapshots[ds_id] == base_geo, f"{ds_id}: geographic keys != state-wc-2026")
 
-    # Verify BLS SAWW TTD values match state-settlement-2026 1:1
-    settle_ttd = {r["state_code"]: r["max_weekly_ttd_usd"] for r in loaded["state-settlement-2026"]["records"]}
-    for r in loaded["bls-saww-2026"]["records"]:
-        sc = r["state_code"]
-        ec.check(
-            r["statutory_max_ttd_usd"] == settle_ttd.get(sc),
-            f"bls-saww-2026[{sc}]: statutory_max_ttd_usd != state-settlement-2026",
-        )
-        expected_ratio = round((r["statutory_max_ttd_usd"] / r["bls_avg_weekly_wage_usd"]) * 100.0, 1)
-        ec.check(
-            math.isclose(r["ttd_cap_to_bls_saww_pct"], expected_ratio, abs_tol=0.11),
-            f"bls-saww-2026[{sc}]: ttd_cap_to_bls_saww_pct mismatch ({r['ttd_cap_to_bls_saww_pct']} vs {expected_ratio})",
-        )
-
-    # 3. Bureau classification distribution (35 NCCI, 11 Independent, 4 Monopolistic)
+    # 3. Bureau counts (35 NCCI, 11 Independent, 4 Monopolistic)
     wc_recs = loaded["state-wc-2026"]["records"]
-    ncci = sum(1 for r in wc_recs if r["bureau_type"] == "NCCI")
-    indep = sum(1 for r in wc_recs if r["bureau_type"] == "Independent Bureau")
-    mono = sum(1 for r in wc_recs if r["bureau_type"] == "Monopolistic State Fund")
-    ec.check((ncci, indep, mono) == (35, 11, 4), f"state-wc-2026: bureau counts {(ncci, indep, mono)} != (35, 11, 4)")
+    b_counts = (
+        sum(1 for r in wc_recs if r["bureau_type"] == "NCCI"),
+        sum(1 for r in wc_recs if r["bureau_type"] == "Independent Bureau"),
+        sum(1 for r in wc_recs if r["bureau_type"] == "Monopolistic State Fund"),
+    )
+    ec.check(b_counts == (35, 11, 4), f"state-wc-2026: bureau split {b_counts} != (35, 11, 4)")
 
-    # 4. Settlement statutory arithmetic invariants
-    st_recs = loaded["state-settlement-2026"]["records"]
-    for r in st_recs:
+    # 4. Oregon DCBS CY 2024 (51 jurisdictions incl. DC) + 1:1 parity with state-wc-2026
+    or_recs = loaded["oregon-dcbs-wc-rate-ranking-2024"]["records"]
+    or_by_code = {r["state_code"]: r for r in or_recs}
+    ec.check(set(or_by_code.keys()) == set(EXPECTED_51_JURISDICTIONS.keys()), "oregon-dcbs: expected 51 jurisdictions")
+    ec.check([r["rank_2024"] for r in or_recs] == list(range(1, 52)), "oregon-dcbs: rank_2024 must be 1..51")
+    for prev, curr in zip(or_recs, or_recs[1:]):
+        ec.check(
+            prev["index_rate_per_100_payroll_usd"] >= curr["index_rate_per_100_payroll_usd"],
+            f"oregon-dcbs: index rate not monotonically non-increasing between {prev['state_code']} and {curr['state_code']}",
+        )
+    for r in wc_recs:
         sc = r["state_code"]
+        or_row = or_by_code.get(sc)
+        if or_row:
+            ec.check(r["oregon_dcbs_2024_rank"] == or_row["rank_2024"], f"state-wc[{sc}]: Oregon rank drift")
+            ec.check(
+                math.isclose(r["oregon_dcbs_2024_index_usd"], or_row["index_rate_per_100_payroll_usd"], abs_tol=1e-6),
+                f"state-wc[{sc}]: Oregon index drift",
+            )
+
+    # 5. State bonds parsed numeric invariants
+    for r in loaded["state-bonds-2026"]["records"]:
+        sc = r["state_code"]
+        cmin, cmax = r["contractor_bond_min_usd"], r["contractor_bond_max_usd"]
+        if cmin is not None and cmax is not None:
+            ec.check(cmin <= cmax, f"state-bonds[{sc}]: contractor min > max")
+        ec.check(r["dealer_bond_min_usd"] <= r["dealer_bond_max_usd"], f"state-bonds[{sc}]: dealer min > max")
         ec.check(
-            r["max_weekly_ppd_usd"] <= r["max_weekly_ttd_usd"],
-            f"state-settlement-2026[{sc}]: PPD ({r['max_weekly_ppd_usd']}) > TTD ({r['max_weekly_ttd_usd']})",
-        )
-        ec.check(
-            r["arm_scheduled_max_usd"] == r["arm_weeks"] * r["max_weekly_ppd_usd"],
-            f"state-settlement-2026[{sc}]: arm_scheduled_max_usd arithmetic mismatch",
-        )
-        ec.check(
-            r["leg_scheduled_max_usd"] == r["leg_weeks"] * r["max_weekly_ppd_usd"],
-            f"state-settlement-2026[{sc}]: leg_scheduled_max_usd arithmetic mismatch",
-        )
-        ec.check(
-            r["hand_scheduled_max_usd"] == r["hand_weeks"] * r["max_weekly_ppd_usd"],
-            f"state-settlement-2026[{sc}]: hand_scheduled_max_usd arithmetic mismatch",
+            (r["notary_bond_usd"] is not None) == r["notary_bond_required"],
+            f"state-bonds[{sc}]: notary_bond_usd nullability != notary_bond_required",
         )
 
-    # 5. Federal & Intl invariants
+    # 6. State settlement exact cents & derived scheduled caps
+    settle_ttd: dict[str, int] = {}
+    for r in loaded["state-settlement-2026"]["records"]:
+        sc = r["state_code"]
+        settle_ttd[sc] = r["max_weekly_ttd_usd"]
+        ec.check(r["max_weekly_ppd_usd"] <= r["max_weekly_ttd_usd"], f"state-settlement[{sc}]: PPD > TTD")
+        ec.check(r["max_weekly_ppd_exact_usd"] <= r["max_weekly_ttd_exact_usd"], f"state-settlement[{sc}]: exact PPD > TTD")
+        ec.check(
+            abs(r["max_weekly_ttd_exact_usd"] - r["max_weekly_ttd_usd"]) <= 0.51,
+            f"state-settlement[{sc}]: exact TTD diverges from rounded integer by >$0.51",
+        )
+        ec.check(
+            abs(r["max_weekly_ppd_exact_usd"] - r["max_weekly_ppd_usd"]) <= 0.51,
+            f"state-settlement[{sc}]: exact PPD diverges from rounded integer by >$0.51",
+        )
+        ec.check(r["arm_scheduled_max_usd"] == r["arm_weeks"] * r["max_weekly_ppd_usd"], f"state-settlement[{sc}]: arm max mismatch")
+        ec.check(r["leg_scheduled_max_usd"] == r["leg_weeks"] * r["max_weekly_ppd_usd"], f"state-settlement[{sc}]: leg max mismatch")
+        ec.check(r["hand_scheduled_max_usd"] == r["hand_weeks"] * r["max_weekly_ppd_usd"], f"state-settlement[{sc}]: hand max mismatch")
+
+    # 7. BLS SAWW 2026 Q1 parity with settlement & 2019-2026 panel
+    bls_2026 = {r["state_code"]: r for r in loaded["bls-saww-2026"]["records"]}
+    for sc, r in bls_2026.items():
+        ec.check(r["statutory_max_ttd_usd"] == settle_ttd[sc], f"bls-saww[{sc}]: TTD mismatch vs state-settlement-2026")
+        expected_ratio = round((r["statutory_max_ttd_usd"] / r["bls_avg_weekly_wage_usd"]) * 100.0, 1)
+        ec.check(math.isclose(r["ttd_cap_to_bls_saww_pct"], expected_ratio, abs_tol=0.11), f"bls-saww[{sc}]: ratio mismatch")
+
+    panel_recs = loaded["panel-bls-qcew-2019-2026"]["records"]
+    panel_keys = {(r["state_code"], r["year"]) for r in panel_recs}
+    ec.check(len(panel_keys) == 51 * 8, f"panel-bls-qcew: expected 408 unique (state, year) cells, got {len(panel_keys)}")
+    for r in panel_recs:
+        sc = r["state_code"]
+        ec.check(r["state_fips"] == EXPECTED_51_JURISDICTIONS.get(sc), f"panel-bls-qcew[{sc}]: FIPS mismatch")
+        if r["construction_disclosure_suppressed"]:
+            for col in (
+                "construction_avg_weekly_wage_usd",
+                "construction_yoy_wage_chg_pct",
+                "construction_employment",
+                "construction_wages_usd",
+                "construction_payroll_share_pct",
+                "construction_employment_share_pct",
+            ):
+                ec.check(
+                    r[col] is None,
+                    f"panel-bls-qcew[{sc},{r['year']}]: CIPSEA-suppressed row must have {col}=null",
+                )
+        else:
+            ec.check(
+                r["construction_employment"] is not None and r["construction_employment"] < r["total_covered_employment"],
+                f"panel-bls-qcew[{sc},{r['year']}]: disclosed con emp invalid or >= total",
+            )
+            ec.check(
+                r["construction_wages_usd"] is not None and r["construction_wages_usd"] < r["total_covered_wages_usd"],
+                f"panel-bls-qcew[{sc},{r['year']}]: disclosed con wages invalid or >= total",
+            )
+            ec.check(
+                r["construction_avg_weekly_wage_usd"] is not None and r["construction_avg_weekly_wage_usd"] >= 500,
+                f"panel-bls-qcew[{sc},{r['year']}]: disclosed con avg weekly wage missing or < 500",
+            )
+        if r["year"] == 2026 and sc in bls_2026:
+            ec.check(
+                r["total_covered_avg_weekly_wage_usd"] == bls_2026[sc]["bls_avg_weekly_wage_usd"],
+                f"panel-bls-qcew[{sc},2026]: SAWW mismatch vs bls-saww-2026",
+            )
+
+    # 8. BLS SOII OSHA recordkeeping hierarchy invariant: DAFW <= DART <= TRC
+    for r in loaded["bls-soii-injury-rates-2021-2025"]["records"]:
+        trc, dart, dafw = r["trc_rate_per_100_fte"], r["dart_rate_per_100_fte"], r["dafw_rate_per_100_fte"]
+        if trc is not None and dart is not None:
+            ec.check(dart <= trc + 1e-6, f"bls-soii[{r['naics_code']},{r['year']}]: DART ({dart}) > TRC ({trc})")
+        if dart is not None and dafw is not None:
+            ec.check(dafw <= dart + 1e-6, f"bls-soii[{r['naics_code']},{r['year']}]: DAFW ({dafw}) > DART ({dart})")
+
+    # 9. Federal & Intl invariants
     fed_recs = loaded["federal-and-intl-statutes-2026"]["records"]
-    fed_ids = [r["statute_id"] for r in fed_recs]
-    ec.check(len(set(fed_ids)) == 9, f"federal-and-intl-statutes-2026: expected 9 unique statute_ids, got {len(set(fed_ids))}")
+    ec.check(len({r["statute_id"] for r in fed_recs}) == 9, "federal-and-intl: expected 9 unique statute_ids")
     for r in fed_recs:
-        ceil = r["statutory_ceiling_amount"]
-        floor = r["statutory_floor_amount"]
-        if ceil is not None:
-            ec.check(ceil >= floor, f"federal-and-intl-statutes-2026[{r['statute_id']}]: ceiling < floor")
+        if r["statutory_ceiling_amount"] is not None:
+            ec.check(r["statutory_ceiling_amount"] >= r["statutory_floor_amount"], f"federal[{r['statute_id']}]: ceiling < floor")
 
 
 def validate_checksums(ec: ValidationErrorCollector) -> int:
-    ec.check(CHECKSUMS_PATH.exists(), "Missing CHECKSUMS.sha256 at repository root")
+    ec.check(CHECKSUMS_PATH.exists(), "Missing CHECKSUMS.sha256")
     if not CHECKSUMS_PATH.exists():
         return 0
     lines = [ln.strip() for ln in CHECKSUMS_PATH.read_text(encoding="utf-8").splitlines() if ln.strip()]
@@ -342,13 +398,11 @@ def validate_datapackage(loaded: dict[str, dict[str, Any]], ec: ValidationErrorC
         ec.check(res is not None, f"datapackage.json: missing resource {ds_id}")
         if not res:
             continue
-        res_path = ROOT / res["path"]
-        ec.check(res_path.exists(), f"datapackage.json: resource path does not exist: {res['path']}")
+        ec.check((ROOT / res["path"]).exists(), f"datapackage.json: missing file {res['path']}")
         dp_fields = [f["name"] for f in res.get("schema", {}).get("fields", [])]
-        json_fields = loaded[ds_id]["fields"]
         ec.check(
-            dp_fields == json_fields,
-            f"datapackage.json[{ds_id}]: schema fields mismatch ({len(dp_fields)} vs {len(json_fields)})",
+            dp_fields == loaded[ds_id]["fields"],
+            f"datapackage.json[{ds_id}]: schema fields mismatch ({len(dp_fields)} vs {len(loaded[ds_id]['fields'])})",
         )
 
 
@@ -387,9 +441,9 @@ def main() -> int:
     total_rows = sum(loaded[d]["record_count"] for d in DATASETS)
     print(
         f"ALL CHECKS PASSED: {len(DATASETS)} datasets ({total_rows} records), "
-        f"100% CSV<->JSON 1NF parity, 50-state FIPS/ISO referential integrity, "
-        f"Draft 2020-12 JSON Schema compliance, datapackage.json parity, and "
-        f"{checksum_count} SHA-256 digests verified."
+        f"100% CSV<->JSON 1NF parity, 50-state & 51-jurisdiction FIPS referential integrity, "
+        f"Oregon DCBS & BLS QCEW/SOII empirical invariants, Draft 2020-12 JSON Schema compliance, "
+        f"datapackage.json parity, and {checksum_count} SHA-256 digests verified."
     )
     return 0
 

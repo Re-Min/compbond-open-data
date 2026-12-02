@@ -1,23 +1,29 @@
 cff-version: 1.2.0
-message: "If you use these datasets in research, journalism, actuarial modeling, or software, please cite this release using the metadata below."
-title: "CompBond 2026 US Workers' Compensation, Surety Bond & Federal Statutory Open Datasets"
-version: "2026.12.1"
-date-released: "2026-12-01"
+message: "If you use these datasets in academic research, journalism, actuarial modeling, or software, please cite this release using the metadata below."
+title: "CompBond 2026 US Workers' Compensation, Surety Bond, Longitudinal BLS & Oregon DCBS Open Datasets"
+version: "2026.12.2"
+date-released: "2026-12-02"
 license: "CC-BY-4.0"
 license-url: "https://creativecommons.org/licenses/by/4.0/"
 type: dataset
 repository-code: "https://github.com/Re-Min/compbond-open-data"
 url: "https://compbond.com/methodology"
 abstract: >-
-  Publication-grade, strictly First Normal Form (1NF) open reference datasets
-  documenting 2026 US workers' compensation occupational class code benchmarks
-  (50 core codes), all 50 US states' rating bureaus, primary statutes, ghost
-  policy rules, statutory surety bond requirements (contractor license, auto
-  dealer, bonded vehicle title, and notary), active 2026 weekly TTD/PPD benefit
-  ceilings and scheduled limb weeks, and 9 core US federal and UK statutory
-  thresholds. Standardized with US Census 2-digit FIPS codes, ISO 3166-2
-  identifiers, Draft 2020-12 JSON Schemas, Frictionless Data Package metadata,
-  and SHA-256 checksums.
+  Publication-grade, strictly First Normal Form (1NF) open empirical dataset
+  suite comprising 9 tables and 798 observations: 50 core US workers'
+  compensation occupational class code benchmarks, all 50 US states' rating
+  bureaus, primary statutes, ghost policy rules, statutory surety bond limits
+  with hand-audited numeric min/max bounds and notary mandate flags, active
+  2026 weekly TTD/PPD benefit ceilings with exact published cent precision and
+  spendable/monthly regime flags, 9 core US federal and UK statutory programs,
+  a quarterly BLS QCEW SAWW adequacy snapshot, a balanced 2019–2026
+  51-jurisdiction BLS QCEW longitudinal panel (408 rows with CIPSEA disclosure
+  suppression coding), the verbatim Oregon DCBS CY 2024 Premium Rate Ranking
+  (Report 440-2083, 51 jurisdictions), and 2021–2025 official BLS SOII
+  occupational injury incidence rates (16 NAICS industries x 5 years).
+  Standardized with US Census 2-digit FIPS codes, ISO 3166-2 identifiers,
+  Draft 2020-12 JSON Schemas, Frictionless Data Package v2.1.0 metadata, and
+  SHA-256 verification.
 authors:
   - name: "Shuoyang"
     affiliation: "Prepflora Ltd (CompBond)"
@@ -32,6 +38,10 @@ keywords:
   - class-codes
   - labor-economics
   - insurance-regulation
+  - bls-qcew
+  - bls-soii
+  - oregon-dcbs
+  - longitudinal-panel
   - us-census-fips
   - ttd-ppd
   - erisa-412

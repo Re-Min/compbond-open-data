@@ -1,0 +1,52 @@
+state_code,state_fips,iso_3166_2,state_name,census_region,census_division,study_year,rank_2024,rank_2022,rank_shift_2022_to_2024,index_rate_per_100_payroll_usd,pct_of_study_median,study_median_rate_usd,rate_effective_date_iso,provenance_tier,source_report_url
+HI,15,US-HI,Hawaii,West,Pacific,2024,1,2,1,2.52,231,1.09,2023-01-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+NJ,34,US-NJ,New Jersey,Northeast,Middle Atlantic,2024,2,1,-1,2.16,198,1.09,2024-01-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+NY,36,US-NY,New York,Northeast,Middle Atlantic,2024,3,4,1,1.98,182,1.09,2023-10-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+CA,06,US-CA,California,West,Pacific,2024,4,3,-1,1.86,170,1.09,2023-09-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+VT,50,US-VT,Vermont,Northeast,New England,2024,5,6,1,1.60,147,1.09,2023-04-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+CT,09,US-CT,Connecticut,Northeast,New England,2024,6,10,4,1.48,135,1.09,2024-01-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+WI,55,US-WI,Wisconsin,Midwest,East North Central,2024,7,8,1,1.42,130,1.09,2023-10-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+WY,56,US-WY,Wyoming,West,Mountain,2024,8,7,-1,1.41,130,1.09,2024-01-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+LA,22,US-LA,Louisiana,South,West South Central,2024,9,5,-4,1.41,129,1.09,2023-05-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+RI,44,US-RI,Rhode Island,Northeast,New England,2024,10,11,1,1.38,127,1.09,2023-08-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+ME,23,US-ME,Maine,Northeast,New England,2024,11,9,-2,1.37,125,1.09,2023-04-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+WA,53,US-WA,Washington,West,Pacific,2024,12,24,12,1.35,123,1.09,2024-01-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+IL,17,US-IL,Illinois,Midwest,East North Central,2024,13,19,6,1.34,123,1.09,2024-01-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+MT,30,US-MT,Montana,West,Mountain,2024,14,15,1,1.34,122,1.09,2023-07-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+OK,40,US-OK,Oklahoma,South,West South Central,2024,15,17,2,1.33,122,1.09,2023-01-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+MO,29,US-MO,Missouri,Midwest,West North Central,2024,16,13,-3,1.31,120,1.09,2024-01-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+MN,27,US-MN,Minnesota,Midwest,West North Central,2024,17,12,-5,1.25,114,1.09,2024-01-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+NH,33,US-NH,New Hampshire,Northeast,New England,2024,18,18,0,1.22,112,1.09,2023-01-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+IA,19,US-IA,Iowa,Midwest,West North Central,2024,19,14,-5,1.21,110,1.09,2024-01-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+AK,02,US-AK,Alaska,West,Pacific,2024,20,21,1,1.16,106,1.09,2024-01-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+PA,42,US-PA,Pennsylvania,Northeast,Middle Atlantic,2024,21,26,5,1.14,105,1.09,2023-04-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+SD,46,US-SD,South Dakota,Midwest,West North Central,2024,22,25,3,1.13,103,1.09,2023-07-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+NE,31,US-NE,Nebraska,Midwest,West North Central,2024,23,29,6,1.12,103,1.09,2023-02-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+AL,01,US-AL,Alabama,South,East South Central,2024,24,20,-4,1.11,101,1.09,2023-03-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+ID,16,US-ID,Idaho,West,Mountain,2024,25,16,-9,1.10,101,1.09,2024-01-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+GA,13,US-GA,Georgia,South,South Atlantic,2024,26,31,5,1.09,100,1.09,2023-03-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+NM,35,US-NM,New Mexico,West,Mountain,2024,27,27,0,1.05,96,1.09,2024-01-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+CO,08,US-CO,Colorado,West,Mountain,2024,28,41,13,1.05,96,1.09,2024-01-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+SC,45,US-SC,South Carolina,South,South Atlantic,2024,29,22,-7,1.03,94,1.09,2023-04-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+FL,12,US-FL,Florida,South,South Atlantic,2024,30,28,-2,1.00,92,1.09,2024-01-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+MA,25,US-MA,Massachusetts,Northeast,New England,2024,31,32,1,0.97,89,1.09,2023-07-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+DE,10,US-DE,Delaware,South,South Atlantic,2024,32,23,-9,0.97,89,1.09,2023-12-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+NC,37,US-NC,North Carolina,South,South Atlantic,2024,33,30,-3,0.95,87,1.09,2023-04-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+MS,28,US-MS,Mississippi,South,East South Central,2024,34,39,5,0.94,86,1.09,2023-03-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+KS,20,US-KS,Kansas,Midwest,West North Central,2024,35,35,0,0.91,83,1.09,2024-01-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+MI,26,US-MI,Michigan,Midwest,East North Central,2024,36,38,2,0.90,82,1.09,2023-01-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+MD,24,US-MD,Maryland,South,South Atlantic,2024,37,33,-4,0.89,82,1.09,2024-01-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+OR,41,US-OR,Oregon,West,Pacific,2024,38,42,4,0.89,82,1.09,2024-01-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+TN,47,US-TN,Tennessee,South,East South Central,2024,39,34,-5,0.80,73,1.09,2023-03-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+TX,48,US-TX,Texas,South,West South Central,2024,40,43,3,0.78,72,1.09,2023-07-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+KY,21,US-KY,Kentucky,South,East South Central,2024,41,46,5,0.76,70,1.09,2024-01-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+NV,32,US-NV,Nevada,West,Mountain,2024,42,37,-5,0.73,67,1.09,2023-09-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+DC,11,US-DC,District of Columbia,South,South Atlantic,2024,43,40,-3,0.73,67,1.09,2023-11-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+VA,51,US-VA,Virginia,South,South Atlantic,2024,44,36,-8,0.73,67,1.09,2023-04-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+IN,18,US-IN,Indiana,Midwest,East North Central,2024,45,48,3,0.71,65,1.09,2024-01-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+AZ,04,US-AZ,Arizona,West,Mountain,2024,46,44,-2,0.70,64,1.09,2024-01-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+OH,39,US-OH,Ohio,Midwest,East North Central,2024,47,47,0,0.68,63,1.09,2023-07-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+UT,49,US-UT,Utah,West,Mountain,2024,48,45,-3,0.63,57,1.09,2024-01-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+WV,54,US-WV,West Virginia,South,South Atlantic,2024,49,50,1,0.54,49,1.09,2023-11-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+AR,05,US-AR,Arkansas,South,West South Central,2024,50,49,-1,0.53,48,1.09,2023-07-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf
+ND,38,US-ND,North Dakota,Midwest,West North Central,2024,51,51,0,0.50,45,1.09,2023-07-01,oregon_dcbs_official,https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf

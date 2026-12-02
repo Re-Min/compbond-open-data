@@ -43,8 +43,8 @@
     "fields": {
       "type": "array",
       "items": { "type": "string" },
-      "minItems": 33,
-      "maxItems": 33
+      "minItems": 37,
+      "maxItems": 37
     },
     "records": {
       "type": "array",
@@ -64,8 +64,12 @@
           "wc_statute",
           "rate_effective_period",
           "wage_replacement_rate",
+          "wage_base_type",
+          "is_monthly_converted",
           "max_weekly_ttd_usd",
+          "max_weekly_ttd_exact_usd",
           "max_weekly_ppd_usd",
+          "max_weekly_ppd_exact_usd",
           "waiting_period_days",
           "arm_weeks",
           "leg_weeks",
@@ -115,8 +119,12 @@
           "wc_statute": { "type": "string", "minLength": 4 },
           "rate_effective_period": { "type": "string", "minLength": 10 },
           "wage_replacement_rate": { "type": "number", "minimum": 0.5, "maximum": 0.9 },
+          "wage_base_type": { "type": "string", "enum": ["gross_aww", "spendable_after_tax"] },
+          "is_monthly_converted": { "type": "boolean" },
           "max_weekly_ttd_usd": { "type": "integer", "minimum": 400, "maximum": 4000 },
+          "max_weekly_ttd_exact_usd": { "type": "number", "minimum": 400, "maximum": 4000 },
           "max_weekly_ppd_usd": { "type": "integer", "minimum": 150, "maximum": 4000 },
+          "max_weekly_ppd_exact_usd": { "type": "number", "minimum": 150, "maximum": 4000 },
           "waiting_period_days": { "type": "integer", "minimum": 1, "maximum": 14 },
           "arm_weeks": { "type": "integer", "minimum": 100, "maximum": 600 },
           "leg_weeks": { "type": "integer", "minimum": 100, "maximum": 600 },

@@ -1,10 +1,10 @@
 {
   "dataset": "2026 US Workers' Compensation Core Class Codes (50 Codes)",
   "dataset_id": "class-codes-2026",
-  "release_version": "2026.12.1",
+  "release_version": "2026.12.2",
   "data_year": "2026",
-  "last_verified_iso": "2026-12-01",
-  "schema_version": "2.0.0",
+  "last_verified_iso": "2026-12-02",
+  "schema_version": "2.1.0",
   "provenance_summary": "Publicly observable US benchmark rate ranges per $100 payroll compiled from state DOI filings, independent rating bureaus (CA WCIRB, NY NYCIRB, PA PCRB), and monopolistic state funds; bureau cross-reference codes are regulatory classifications.",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "license_spdx": "CC-BY-4.0",
@@ -50,7 +50,7 @@
       "included_roles": "office admin; bookkeeper; accounting; receptionist; remote worker; data entry; hr; software developer; dispatcher; customer service; payroll clerk",
       "audit_trap": "Auditors reclassify 8810 payroll into your highest governing trade code if clerical staff regularly walk through the shop, warehouse, or job sites without physical partition.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/8810"
     },
     {
@@ -69,7 +69,7 @@
       "included_roles": "outside sales; account executive; estimator; field sales; business development; real estate agent; consultant; project bidding; sales rep",
       "audit_trap": "Do not put delivery drivers or installers under 8742; carrying samples for sale or helping unload job materials voids outside-sales eligibility at audit.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/8742"
     },
     {
@@ -88,7 +88,7 @@
       "included_roles": "roofer; roofing; shingles; flat roof; metal roof; solar roof install; roof repair; gutter and roof; waterproofing; tpo roofing",
       "audit_trap": "Highest-scrutiny code in workers' comp. California splits roofing by hourly wage threshold (5552 low-wage vs. 5553 high-wage); missing subcontractor COIs get audited at full 5551 rates.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/5551"
     },
     {
@@ -107,7 +107,7 @@
       "included_roles": "carpenter; framing; residential remodeler; deck builder; siding; handyman; general contractor residential; home builder; cabinet install",
       "audit_trap": "Commercial or multi-family projects over two units cannot stay in 5645 and will be moved to higher-rated 5403/5437 at audit unless project payroll is segregated.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/5645"
     },
     {
@@ -126,7 +126,7 @@
       "included_roles": "commercial carpentry; commercial framing; general contractor; tenant buildout; structural wood; commercial remodeling",
       "audit_trap": "Without time-card payroll separation, interior trim work (5437) performed by the same crew defaults into the higher 5403 carpentry rate.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/5403"
     },
     {
@@ -145,7 +145,7 @@
       "included_roles": "plumber; plumbing; pipefitter; water heater; drain cleaning; sewer line; gas pipe; boiler repair; mechanical plumbing",
       "audit_trap": "Major excavation/trenching for municipal water mains (6306) or automatic fire sprinkler installation (5188) must be separated from standard 5183 plumbing payroll.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/5183"
     },
     {
@@ -164,7 +164,7 @@
       "included_roles": "electrician; electrical contractor; wiring; breaker panel; ev charger; solar electrician; low voltage; lighting install; generator hookup",
       "audit_trap": "High-voltage utility line work outside buildings (7538) carries dramatically higher rates; keep interior building electrical payroll clearly documented.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/5190"
     },
     {
@@ -183,7 +183,7 @@
       "included_roles": "hvac; air conditioning; heating; furnace; heat pump; refrigeration; ductwork; ac repair; mechanical contractor",
       "audit_trap": "Shop-only sheet metal fabrication (3066) vs. field installation (5537) must be separated on payroll journals or auditors assign all wages to field HVAC.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/5537"
     },
     {
@@ -202,7 +202,7 @@
       "included_roles": "painter; painting; exterior painting; interior painting; commercial painting; pressure washing; staining; coating; wallpaper",
       "audit_trap": "Bridge painting, steel tank painting, or elevated structural steel coating triggers specialized high-elevation codes—never lump into standard 5474.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/5474"
     },
     {
@@ -221,7 +221,7 @@
       "included_roles": "concrete; cement; driveway; sidewalk; slab; patio; foundation; flatwork; stamped concrete",
       "audit_trap": "Elevated structural concrete walls/bridges (5213) cost significantly more than flatwork (5221); document flatwork job tickets to preserve the lower classification.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/5221"
     },
     {
@@ -240,7 +240,7 @@
       "included_roles": "trucking; truck driver; freight hauling; owner operator; flatbed; hotshot; dump truck; box truck; motor carrier; logistics",
       "audit_trap": "Independent owner-operator 1099 drivers lacking their own workers' comp policy or valid occupational accident coverage are routinely added to your 7219 audit payroll.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/7219"
     },
     {
@@ -259,7 +259,7 @@
       "included_roles": "janitorial; cleaning business; commercial cleaning; maid service; house cleaning; carpet cleaning; office cleaning; custodian",
       "audit_trap": "Exterior window washing above ground floor (9170) or heavy exterior pressure washing will reclassify cleaning staff into higher-hazard codes.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/9014"
     },
     {
@@ -278,7 +278,7 @@
       "included_roles": "building maintenance; property maintenance; apartment maintenance; handyman employee; hoa maintenance; facilities maintenance; superintendent",
       "audit_trap": "Major renovation or structural repair crews hired by property owners do not qualify for 9015 and get rated under construction trade codes.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/9015"
     },
     {
@@ -297,7 +297,7 @@
       "included_roles": "landscaping; lawn care; lawn mowing; gardening; irrigation; hardscaping; snow removal; groundskeeping; turf",
       "audit_trap": "Tree trimming above ground using ladders, bucket trucks, or chainsaws triggers arborist code 0106 (often 2x–3x the rate of 0042).",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/0042"
     },
     {
@@ -316,7 +316,7 @@
       "included_roles": "tree service; arborist; tree trimming; tree removal; stump grinding; chainsaw; forestry; brush clearing",
       "audit_trap": "Never report tree removal under 0042 Landscaping; insurers routinely inspect websites/trucks and re-rate entire annual payroll to 0106.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/0106"
     },
     {
@@ -335,7 +335,7 @@
       "included_roles": "drywall; sheetrock; wallboard; taping; mudding; interior framing drywall; acoustical ceiling",
       "audit_trap": "Metal stud framing performed separately from drywall installation can trigger carpentry/steel framing classifications unless documented.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/5445"
     },
     {
@@ -354,7 +354,7 @@
       "included_roles": "finish carpentry; cabinets; hardwood flooring; trim carpentry; crown molding; interior doors; countertop install; flooring",
       "audit_trap": "Requires strict hourly payroll segregation; if a finish carpenter spends even one day framing exterior walls without separate timecards, all wages shift to 5645/5403.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/5437"
     },
     {
@@ -373,7 +373,7 @@
       "included_roles": "tile setter; ceramic tile; marble; granite; stone flooring; bathroom remodel tile; backsplash",
       "audit_trap": "Exterior structural stonework or bricklaying belongs under Masonry (5022), not interior tile (5348).",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/5348"
     },
     {
@@ -392,7 +392,7 @@
       "included_roles": "carpet install; vinyl flooring; lvp; laminate flooring; flooring contractor; resilient floor",
       "audit_trap": "Sanding and refinishing nailed hardwood floors typically falls under 5437 rather than resilient floor covering 5478.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/5478"
     },
     {
@@ -411,7 +411,7 @@
       "included_roles": "masonry; bricklayer; block wall; stone mason; chimney; retaining wall; pavers",
       "audit_trap": "High scaffolding or demolition exposure requires clear job logs; uninsured 1099 masonry helpers are a top audit adjustment trigger.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/5022"
     },
     {
@@ -430,7 +430,7 @@
       "included_roles": "garage door; window install; commercial doors; storefront glass; overhead door; sash erection",
       "audit_trap": "Wood residential window installation often qualifies for 5645/5437, whereas steel garage doors and commercial curtain walls fall under 5102 or 5462.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/5102"
     },
     {
@@ -449,7 +449,7 @@
       "included_roles": "stucco; plastering; eifs; exterior finish; lath",
       "audit_trap": "Exterior stucco performed on scaffolding carries much higher rates than interior drywall (5445); keep interior vs. exterior payroll split.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/5480"
     },
     {
@@ -468,7 +468,7 @@
       "included_roles": "asphalt; paving; road construction; parking lot striping; sealcoating; blacktop",
       "audit_trap": "Subsurface clearing, grading, and heavy earthmoving before paving belongs in Excavation (6217) rather than paving (5506).",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/5506"
     },
     {
@@ -487,7 +487,7 @@
       "included_roles": "project manager; construction manager; gc owner; superintendent; construction executive; jobsite supervisor",
       "audit_trap": "Strict eligibility rule: the PM/owner must supervise via foremen or subcontractors and perform ZERO direct hands-on trade work or tool use.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/5606"
     },
     {
@@ -506,7 +506,7 @@
       "included_roles": "excavation; grading; earthmoving; site prep; bulldozing; land clearing; backhoe; trenching; bobcat",
       "audit_trap": "Deep sewer/utility trenching over 8 feet or blasting/rock excavation moves to higher-hazard codes (6306/6204).",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/6217"
     },
     {
@@ -525,7 +525,7 @@
       "included_roles": "sewer construction; storm drain; underground utility; septic install; culvert; pipeline",
       "audit_trap": "Residential shallow septic tank cleaning/pumping vs. deep trench sewer construction are rated separately; maintain trench depth records.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/6306"
     },
     {
@@ -544,7 +544,7 @@
       "included_roles": "fence; fencing; chain link; wood fence; vinyl fence; gate installation; guardrail",
       "audit_trap": "Highway steel guardrail erection is separately classified; keep residential/commercial perimeter fencing distinct.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/6400"
     },
     {
@@ -563,7 +563,7 @@
       "included_roles": "millwright; machinery install; industrial repair; conveyor; heavy equipment mechanic; rigging",
       "audit_trap": "In-shop machinery repair without field travel may qualify for a lower shop code (3632) if payroll is kept separate.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/3724"
     },
     {
@@ -582,7 +582,7 @@
       "included_roles": "delivery driver; courier; messenger; van driver; last mile delivery; route driver; parts delivery",
       "audit_trap": "If your governing class code already says '& Drivers' (e.g. 5183 Plumbing & Drivers), drivers CANNOT be split out into 7380.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/7380"
     },
     {
@@ -601,7 +601,7 @@
       "included_roles": "telecom; fiber optic; cable install; internet technician; satellite; cell tower; broadband",
       "audit_trap": "Purely indoor low-voltage data cabling inside office buildings can qualify for lower-rated Electrical Wiring (5190) instead of outdoor 7600.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/7600"
     },
     {
@@ -620,7 +620,7 @@
       "included_roles": "law firm; attorney; lawyer; paralegal; legal office; litigation; legal services",
       "audit_trap": "Because 8820 already includes clerical and messengers, you do not separate paralegals or legal admins into 8810.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/8820"
     },
     {
@@ -639,7 +639,7 @@
       "included_roles": "doctor; physician; medical clinic; dentist; dental office; chiropractor; physical therapy; optometrist; urgent care",
       "audit_trap": "Inpatient hospitals (8833) and home-health aides visiting residences (8835) carry dramatically higher rates and cannot be billed under 8832.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/8832"
     },
     {
@@ -658,7 +658,7 @@
       "included_roles": "nursing home; assisted living; senior care; cna; skilled nursing; memory care; long term care",
       "audit_trap": "Patient-lifting musculoskeletal claims drive high E-Mod scores; implementing safe-patient handling programs rapidly lowers EMR below 1.0.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/8829"
     },
     {
@@ -677,7 +677,7 @@
       "included_roles": "veterinarian; vet clinic; animal hospital; vet tech; pet boarding; dog grooming",
       "audit_trap": "Standalone dog grooming/daycare without a licensed veterinarian is often rated differently (8831 or 9586/0917 depending on state).",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/8831"
     },
     {
@@ -696,7 +696,7 @@
       "included_roles": "cpa; accountant; auditor; tax preparer; bookkeeping firm; financial advisor; management consultant",
       "audit_trap": "Staff who never travel to client sites remain in 8810; traveling audit teams belong in 8803 (often slightly lower or comparable to 8810).",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/8803"
     },
     {
@@ -715,7 +715,7 @@
       "included_roles": "school; preschool; daycare; childcare; teacher; college; tutoring; academy",
       "audit_trap": "School bus drivers, cafeteria cooks, and campus janitors must be split into 9101 (All Other Employees) rather than professional code 8868.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/8868"
     },
     {
@@ -734,7 +734,7 @@
       "included_roles": "home inspector; property appraiser; building inspector; insurance adjuster; environmental inspector; energy auditor",
       "audit_trap": "Inspectors who also perform physical repairs or mold remediation void 8720 and get reclassified into construction/remediation trades.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/8720"
     },
     {
@@ -753,7 +753,7 @@
       "included_roles": "restaurant; cafe; coffee shop; bar; bakery cafe; catering; food truck; pizzeria; fast food",
       "audit_trap": "Tips/gratuities are generally excluded from auditable payroll in most states ONLY if your payroll register tracks reported tips separately from base wages.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/9079"
     },
     {
@@ -772,7 +772,7 @@
       "included_roles": "hotel; motel; resort; hospitality; housekeeping; short term rental management; inn",
       "audit_trap": "Separate on-site hotel restaurant operations may qualify for 9079 depending on state bureau rules; verify front-desk clerical split eligibility.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/9052"
     },
     {
@@ -791,7 +791,7 @@
       "included_roles": "property manager; leasing agent; real estate management; hoa manager; asset manager",
       "audit_trap": "If a leasing agent also touches maintenance/turnover cleaning, auditors reclassify their wages into 9015 Building Maintenance.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/9012"
     },
     {
@@ -810,7 +810,7 @@
       "included_roles": "rv park; campground; recreation park; golf grounds; athletic field",
       "audit_trap": "Amusement rides or zip-lines are excluded and require specialty entertainment classifications.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/9102"
     },
     {
@@ -829,7 +829,7 @@
       "included_roles": "hair salon; barbershop; nail salon; day spa; esthetician; beauty parlor; massage spa",
       "audit_trap": "Booth renters treated as 1099 contractors must have genuine lease agreements and independent business licenses or auditors include them in payroll.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/9586"
     },
     {
@@ -848,7 +848,7 @@
       "included_roles": "auto repair; mechanic; tire shop; oil change; car dealership service; auto body; brake shop; diesel mechanic",
       "audit_trap": "Standalone car dealerships should separate auto salespersons into 8748 and clerical office staff into 8810 to avoid paying mechanic rates on the whole team.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/8380"
     },
     {
@@ -867,7 +867,7 @@
       "included_roles": "car salesman; auto dealer; used car dealer; dealership sales; f&i manager; vehicle sales",
       "audit_trap": "Lot porters, detailers, and mechanics belong in 8380; keep dealership sales payroll separated from service bay payroll.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/8748"
     },
     {
@@ -886,7 +886,7 @@
       "included_roles": "retail store; boutique; convenience store; gift shop; electronics store; pet store; liquor store; vape shop",
       "audit_trap": "Purely online e-commerce fulfillment warehouses with no walk-in retail storefront are typically rated under 8018 Wholesale Store instead of 8017.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/8017"
     },
     {
@@ -905,7 +905,7 @@
       "included_roles": "wholesale; ecommerce warehouse; fulfillment center; amazon fba prep; distributor; supply house; order packing",
       "audit_trap": "Office/marketing staff working in a separate suite from the packing floor should be split into 8810 to avoid paying warehouse rates on high-salary executives.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/8018"
     },
     {
@@ -924,7 +924,7 @@
       "included_roles": "grocery store; supermarket; convenience store; gas station; mini mart; deli market",
       "audit_trap": "Full-service automotive repair bays attached to gas stations must be classified under 8380 rather than 8006.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/8006"
     },
     {
@@ -943,7 +943,7 @@
       "included_roles": "department store; big box retail; general merchandise; discount store",
       "audit_trap": "Requires meeting minimum department variety and annual revenue thresholds; smaller single-line stores default to 8017.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/8039"
     },
     {
@@ -962,7 +962,7 @@
       "included_roles": "lumberyard; building supply; roofing supply; timber dealer; hardware supply yard",
       "audit_trap": "Hardware stores selling small retail goods without bulk lumber/forklift delivery belong in lower-rated 8010/8017 instead of 8232.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/8232"
     },
     {
@@ -981,7 +981,7 @@
       "included_roles": "3pl warehouse; storage warehouse; cross dock; pallet storage; cold storage; distribution center; forklift",
       "audit_trap": "If you store ONLY your own wholesale inventory for resale, 8018 Wholesale Store is typically cheaper than third-party 8292 Storage Warehouse.",
       "provenance_tier": "public_benchmark_range",
-      "last_verified_iso": "2026-12-01",
+      "last_verified_iso": "2026-12-02",
       "canonical_url": "https://compbond.com/class-codes/8292"
     }
   ]
