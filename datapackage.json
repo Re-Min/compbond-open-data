@@ -1,10 +1,25 @@
 {
   "profile": "tabular-data-package",
-  "name": "compbond-us-workers-comp-surety-2026",
-  "title": "2026 US Workers' Compensation & Surety Bond Open Datasets",
-  "version": "2026.12.0",
-  "description": "Independent 2026 public statutory benchmark datasets covering 50 US workers' compensation class codes, 50-state bureaus and ghost policies, 50-state surety bond limits, and 50-state statutory injury settlement schedules.",
-  "homepage": "https://compbond.com/reports/2026-us-workers-comp-surety-index",
+  "name": "compbond-open-data",
+  "title": "CompBond 2026 US Workers' Compensation, Surety Bond & Federal Statutory Open Datasets",
+  "description": "Publication-grade, strictly 1NF CC BY 4.0 datasets covering 50 US workers' compensation class code benchmarks, all 50 states' rating bureaus, primary statutes, ghost policy rules, surety bond statutory limits, active 2026 TTD/PPD benefit ceilings, and 9 US federal & UK statutory programs — standardized with US Census FIPS codes, ISO 3166-2 identifiers, JSON Schemas, and SHA-256 verification.",
+  "version": "2026.12.1",
+  "homepage": "https://compbond.com/methodology",
+  "id": "https://github.com/Re-Min/compbond-open-data",
+  "created": "2026-12-01",
+  "keywords": [
+    "workers-compensation",
+    "surety-bonds",
+    "class-codes",
+    "us-insurance",
+    "actuarial-science",
+    "labor-economics",
+    "statutory-limits",
+    "ttd-ppd",
+    "us-census-fips",
+    "open-data",
+    "cc-by-4-0"
+  ],
   "licenses": [
     {
       "name": "CC-BY-4.0",
@@ -14,135 +29,239 @@
   ],
   "contributors": [
     {
-      "title": "Shuoyang (CompBond / Prepflora Ltd)",
+      "title": "Shuoyang",
       "role": "author",
+      "organization": "Prepflora Ltd (CompBond)",
       "path": "https://compbond.com/authors/shuoyang"
     },
     {
       "title": "Prepflora Ltd (UK Company No. 17274007)",
       "role": "publisher",
-      "path": "https://compbond.com/about"
+      "path": "https://find-and-update.company-information.service.gov.uk/company/17274007"
     }
   ],
-  "keywords": [
-    "workers-compensation",
-    "surety-bonds",
-    "class-codes",
-    "us-states",
-    "statutory-rates",
-    "ttd-ppd-settlement"
+  "sources": [
+    {
+      "title": "CompBond Statutory Reference Desk & Open Data Feeds",
+      "path": "https://compbond.com/methodology"
+    },
+    {
+      "title": "CompBond 2026 US Workers' Compensation & Surety Bond 50-State Cost Index",
+      "path": "https://compbond.com/reports/2026-us-workers-comp-surety-index"
+    }
   ],
   "resources": [
     {
       "name": "class-codes-2026",
+      "profile": "tabular-data-resource",
       "path": "data/class-codes-2026.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "title": "50 Core US Workers' Compensation Class Codes (2026)",
+      "title": "2026 US Workers' Compensation Core Class Codes (50 Codes)",
+      "description": "50 core 4-digit US workers' comp classifications with public benchmark rate intervals per $100 payroll, CA WCIRB / NY NYCIRB / PA PCRB code cross-references, split-eligibility flags, and payroll audit hazards.",
       "schema": {
+        "primaryKey": "code",
         "fields": [
-          { "name": "code", "type": "string" },
-          { "name": "title", "type": "string" },
-          { "name": "short_title", "type": "string" },
-          { "name": "category", "type": "string" },
-          { "name": "risk_tier", "type": "string" },
-          { "name": "rate_low_per_100", "type": "number" },
-          { "name": "rate_high_per_100", "type": "number" },
-          { "name": "benchmark_mid_per_100", "type": "number" },
-          { "name": "ca_wcirb_code", "type": "string" },
-          { "name": "ny_nycirb_code", "type": "string" },
-          { "name": "pa_pcrb_code", "type": "string" },
-          { "name": "split_eligible", "type": "string" },
-          { "name": "included_roles", "type": "string" },
-          { "name": "audit_trap", "type": "string" },
-          { "name": "canonical_url", "type": "string" }
+          { "name": "code", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^[0-9]{4}$" } },
+          { "name": "title", "type": "string", "constraints": { "required": true } },
+          { "name": "short_title", "type": "string", "constraints": { "required": true } },
+          { "name": "category", "type": "string", "constraints": { "required": true } },
+          { "name": "risk_tier", "type": "string", "constraints": { "required": true, "enum": ["Low", "Moderate", "High", "Very High"] } },
+          { "name": "rate_low_per_100", "type": "number", "constraints": { "required": true, "minimum": 0.01 } },
+          { "name": "rate_high_per_100", "type": "number", "constraints": { "required": true, "minimum": 0.05 } },
+          { "name": "benchmark_mid_per_100", "type": "number", "constraints": { "required": true, "minimum": 0.02 } },
+          { "name": "ca_wcirb_code", "type": "string", "constraints": { "required": true } },
+          { "name": "ny_nycirb_code", "type": "string", "constraints": { "required": true } },
+          { "name": "pa_pcrb_code", "type": "string", "constraints": { "required": true } },
+          { "name": "split_eligible", "type": "boolean", "constraints": { "required": true } },
+          { "name": "included_roles", "type": "string", "constraints": { "required": true } },
+          { "name": "audit_trap", "type": "string", "constraints": { "required": true } },
+          { "name": "provenance_tier", "type": "string", "constraints": { "required": true } },
+          { "name": "last_verified_iso", "type": "date", "constraints": { "required": true } },
+          { "name": "canonical_url", "type": "string", "format": "uri", "constraints": { "required": true } }
         ]
       }
     },
     {
       "name": "state-wc-2026",
+      "profile": "tabular-data-resource",
       "path": "data/state-wc-2026.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "title": "50-State Workers' Comp Rating Bureaus, Cost Indices & Ghost Policies (2026)",
+      "title": "2026 50-State US Workers' Compensation Bureaus, Statutes & Ghost Policy Rules",
+      "description": "All 50 US states' rating bureau regimes (35 NCCI, 11 Independent Bureaus, 4 Monopolistic Funds), US Census FIPS and ISO 3166-2 keys, primary WC statutes, composite rate indices, ghost policy legality, official form codes, and uninsured penalties.",
       "schema": {
+        "primaryKey": "state_code",
         "fields": [
-          { "name": "state_code", "type": "string" },
-          { "name": "state_name", "type": "string" },
-          { "name": "slug", "type": "string" },
-          { "name": "bureau_type", "type": "string" },
-          { "name": "bureau_name", "type": "string" },
-          { "name": "state_agency", "type": "string" },
-          { "name": "agency_url", "type": "string" },
-          { "name": "coverage_threshold", "type": "string" },
-          { "name": "rate_multiplier", "type": "number" },
-          { "name": "ghost_policy_status", "type": "string" },
-          { "name": "ghost_policy_cost_range", "type": "string" },
-          { "name": "exemption_rule", "type": "string" },
-          { "name": "exemption_fee_note", "type": "string" },
-          { "name": "canonical_url", "type": "string" }
+          { "name": "state_code", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^[A-Z]{2}$" } },
+          { "name": "state_fips", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^[0-9]{2}$" } },
+          { "name": "iso_3166_2", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^US-[A-Z]{2}$" } },
+          { "name": "state_name", "type": "string", "constraints": { "required": true } },
+          { "name": "slug", "type": "string", "constraints": { "required": true, "unique": true } },
+          { "name": "census_region", "type": "string", "constraints": { "required": true, "enum": ["Northeast", "Midwest", "South", "West"] } },
+          { "name": "census_division", "type": "string", "constraints": { "required": true } },
+          { "name": "bureau_type", "type": "string", "constraints": { "required": true, "enum": ["NCCI", "Independent Bureau", "Monopolistic State Fund"] } },
+          { "name": "bureau_name", "type": "string", "constraints": { "required": true } },
+          { "name": "state_agency", "type": "string", "constraints": { "required": true } },
+          { "name": "agency_url", "type": "string", "format": "uri", "constraints": { "required": true } },
+          { "name": "wc_statute", "type": "string", "constraints": { "required": true } },
+          { "name": "coverage_threshold", "type": "string", "constraints": { "required": true } },
+          { "name": "rate_multiplier", "type": "number", "constraints": { "required": true, "minimum": 0.5, "maximum": 2.0 } },
+          { "name": "ghost_policy_status", "type": "string", "constraints": { "required": true, "enum": ["Allowed", "Restricted", "Not Needed / Optional", "Monopolistic Fund"] } },
+          { "name": "ghost_policy_cost_range", "type": "string", "constraints": { "required": true } },
+          { "name": "exemption_rule", "type": "string", "constraints": { "required": true } },
+          { "name": "official_form_code", "type": "string", "constraints": { "required": true } },
+          { "name": "exemption_fee_note", "type": "string", "constraints": { "required": true } },
+          { "name": "uninsured_penalty", "type": "string", "constraints": { "required": true } },
+          { "name": "verification_portal", "type": "string", "constraints": { "required": true } },
+          { "name": "rate_index_provenance", "type": "string", "constraints": { "required": true } },
+          { "name": "statutory_provenance", "type": "string", "constraints": { "required": true } },
+          { "name": "last_verified_iso", "type": "date", "constraints": { "required": true } },
+          { "name": "canonical_url", "type": "string", "format": "uri", "constraints": { "required": true } }
         ]
       }
     },
     {
       "name": "state-bonds-2026",
+      "profile": "tabular-data-resource",
       "path": "data/state-bonds-2026.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "title": "50-State Statutory Surety Bond Limits (2026)",
+      "title": "2026 50-State US Surety Bond Statutory Limits, Statutes & Agency Forms",
+      "description": "50-state statutory contractor license, auto dealer, bonded vehicle title, and notary surety bond requirements with primary enabling statutes and official DMV/licensing board form numbers.",
       "schema": {
+        "primaryKey": "state_code",
+        "foreignKeys": [
+          {
+            "fields": "state_code",
+            "reference": { "resource": "state-wc-2026", "fields": "state_code" }
+          },
+          {
+            "fields": "state_fips",
+            "reference": { "resource": "state-wc-2026", "fields": "state_fips" }
+          }
+        ],
         "fields": [
-          { "name": "state_code", "type": "string" },
-          { "name": "state_name", "type": "string" },
-          { "name": "slug", "type": "string" },
-          { "name": "contractor_scope", "type": "string" },
-          { "name": "contractor_bond_amount", "type": "string" },
-          { "name": "contractor_bond_baseline_usd", "type": "number" },
-          { "name": "contractor_board", "type": "string" },
-          { "name": "contractor_board_url", "type": "string" },
-          { "name": "dealer_bond_amount", "type": "string" },
-          { "name": "dealer_bond_baseline_usd", "type": "number" },
-          { "name": "dealer_agency", "type": "string" },
-          { "name": "bonded_title_multiplier", "type": "string" },
-          { "name": "notary_bond_amount", "type": "string" },
-          { "name": "notary_term", "type": "string" },
-          { "name": "contractor_url", "type": "string" },
-          { "name": "auto_dealer_url", "type": "string" },
-          { "name": "bonded_title_url", "type": "string" }
+          { "name": "state_code", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^[A-Z]{2}$" } },
+          { "name": "state_fips", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^[0-9]{2}$" } },
+          { "name": "iso_3166_2", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^US-[A-Z]{2}$" } },
+          { "name": "state_name", "type": "string", "constraints": { "required": true } },
+          { "name": "slug", "type": "string", "constraints": { "required": true, "unique": true } },
+          { "name": "census_region", "type": "string", "constraints": { "required": true, "enum": ["Northeast", "Midwest", "South", "West"] } },
+          { "name": "census_division", "type": "string", "constraints": { "required": true } },
+          { "name": "contractor_scope", "type": "string", "constraints": { "required": true, "enum": ["Statewide", "Trade / Local", "Threshold-Based"] } },
+          { "name": "contractor_statute", "type": "string", "constraints": { "required": true } },
+          { "name": "contractor_bond_amount", "type": "string", "constraints": { "required": true } },
+          { "name": "contractor_bond_baseline_usd", "type": "integer", "constraints": { "required": true, "minimum": 1000 } },
+          { "name": "contractor_board", "type": "string", "constraints": { "required": true } },
+          { "name": "contractor_board_url", "type": "string", "format": "uri", "constraints": { "required": true } },
+          { "name": "dealer_statute", "type": "string", "constraints": { "required": true } },
+          { "name": "dealer_bond_form", "type": "string", "constraints": { "required": true } },
+          { "name": "dealer_bond_amount", "type": "string", "constraints": { "required": true } },
+          { "name": "dealer_bond_baseline_usd", "type": "integer", "constraints": { "required": true, "minimum": 5000 } },
+          { "name": "dealer_agency", "type": "string", "constraints": { "required": true } },
+          { "name": "bonded_title_statute", "type": "string", "constraints": { "required": true } },
+          { "name": "bonded_title_forms", "type": "string", "constraints": { "required": true } },
+          { "name": "bonded_title_multiplier", "type": "string", "constraints": { "required": true, "enum": ["1x (Fair Market Value)", "1.5x", "2x", "Not Offered / Court Order"] } },
+          { "name": "bonded_title_duration", "type": "string", "constraints": { "required": true } },
+          { "name": "notary_bond_amount", "type": "string", "constraints": { "required": true } },
+          { "name": "notary_term", "type": "string", "constraints": { "required": true } },
+          { "name": "provenance_tier", "type": "string", "constraints": { "required": true } },
+          { "name": "last_verified_iso", "type": "date", "constraints": { "required": true } },
+          { "name": "contractor_url", "type": "string", "format": "uri", "constraints": { "required": true } },
+          { "name": "auto_dealer_url", "type": "string", "format": "uri", "constraints": { "required": true } },
+          { "name": "bonded_title_url", "type": "string", "format": "uri", "constraints": { "required": true } }
         ]
       }
     },
     {
       "name": "state-settlement-2026",
+      "profile": "tabular-data-resource",
       "path": "data/state-settlement-2026.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "title": "50-State Statutory Injury Settlement & Body-Part PPD Schedules (2026)",
+      "title": "2026 50-State US Workers' Compensation Statutory Weekly Caps & Body-Part PPD Schedules",
+      "description": "Active 2026 statutory TTD/PPD weekly maximums, effective rate windows, waiting periods, 8 scheduled limb/sensory week schedules, derived extremity ceilings, claim deadlines, and attorney fee caps across all 50 states.",
       "schema": {
+        "primaryKey": "state_code",
+        "foreignKeys": [
+          {
+            "fields": "state_code",
+            "reference": { "resource": "state-wc-2026", "fields": "state_code" }
+          },
+          {
+            "fields": "state_fips",
+            "reference": { "resource": "state-wc-2026", "fields": "state_fips" }
+          }
+        ],
         "fields": [
-          { "name": "state_code", "type": "string" },
-          { "name": "state_name", "type": "string" },
-          { "name": "slug", "type": "string" },
-          { "name": "wage_replacement_rate", "type": "string" },
-          { "name": "max_weekly_ttd_usd", "type": "number" },
-          { "name": "max_weekly_ppd_usd", "type": "number" },
-          { "name": "waiting_period_days", "type": "string" },
-          { "name": "arm_weeks", "type": "number" },
-          { "name": "leg_weeks", "type": "number" },
-          { "name": "hand_weeks", "type": "number" },
-          { "name": "foot_weeks", "type": "number" },
-          { "name": "eye_weeks", "type": "number" },
-          { "name": "thumb_weeks", "type": "number" },
-          { "name": "index_finger_weeks", "type": "number" },
-          { "name": "hearing_both_ears_weeks", "type": "number" },
-          { "name": "impairment_system", "type": "string" },
-          { "name": "agency_name", "type": "string" },
-          { "name": "agency_url", "type": "string" },
-          { "name": "canonical_url", "type": "string" }
+          { "name": "state_code", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^[A-Z]{2}$" } },
+          { "name": "state_fips", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^[0-9]{2}$" } },
+          { "name": "iso_3166_2", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^US-[A-Z]{2}$" } },
+          { "name": "state_name", "type": "string", "constraints": { "required": true } },
+          { "name": "slug", "type": "string", "constraints": { "required": true, "unique": true } },
+          { "name": "census_region", "type": "string", "constraints": { "required": true, "enum": ["Northeast", "Midwest", "South", "West"] } },
+          { "name": "census_division", "type": "string", "constraints": { "required": true } },
+          { "name": "wc_statute", "type": "string", "constraints": { "required": true } },
+          { "name": "rate_effective_period", "type": "string", "constraints": { "required": true } },
+          { "name": "wage_replacement_rate", "type": "number", "constraints": { "required": true, "minimum": 0.5, "maximum": 0.9 } },
+          { "name": "max_weekly_ttd_usd", "type": "integer", "constraints": { "required": true, "minimum": 400 } },
+          { "name": "max_weekly_ppd_usd", "type": "integer", "constraints": { "required": true, "minimum": 150 } },
+          { "name": "waiting_period_days", "type": "integer", "constraints": { "required": true, "minimum": 1, "maximum": 14 } },
+          { "name": "arm_weeks", "type": "integer", "constraints": { "required": true, "minimum": 100 } },
+          { "name": "leg_weeks", "type": "integer", "constraints": { "required": true, "minimum": 100 } },
+          { "name": "hand_weeks", "type": "integer", "constraints": { "required": true, "minimum": 50 } },
+          { "name": "foot_weeks", "type": "integer", "constraints": { "required": true, "minimum": 50 } },
+          { "name": "eye_weeks", "type": "integer", "constraints": { "required": true, "minimum": 50 } },
+          { "name": "thumb_weeks", "type": "integer", "constraints": { "required": true, "minimum": 20 } },
+          { "name": "index_finger_weeks", "type": "integer", "constraints": { "required": true, "minimum": 15 } },
+          { "name": "hearing_both_ears_weeks", "type": "integer", "constraints": { "required": true, "minimum": 50 } },
+          { "name": "arm_scheduled_max_usd", "type": "integer", "constraints": { "required": true } },
+          { "name": "leg_scheduled_max_usd", "type": "integer", "constraints": { "required": true } },
+          { "name": "hand_scheduled_max_usd", "type": "integer", "constraints": { "required": true } },
+          { "name": "impairment_system", "type": "string", "constraints": { "required": true } },
+          { "name": "notice_deadline", "type": "string", "constraints": { "required": true } },
+          { "name": "filing_limitation", "type": "string", "constraints": { "required": true } },
+          { "name": "attorney_fee_cap", "type": "string", "constraints": { "required": true } },
+          { "name": "agency_name", "type": "string", "constraints": { "required": true } },
+          { "name": "agency_url", "type": "string", "format": "uri", "constraints": { "required": true } },
+          { "name": "provenance_tier", "type": "string", "constraints": { "required": true } },
+          { "name": "last_verified_iso", "type": "date", "constraints": { "required": true } },
+          { "name": "canonical_url", "type": "string", "format": "uri", "constraints": { "required": true } }
+        ]
+      }
+    },
+    {
+      "name": "federal-and-intl-statutes-2026",
+      "profile": "tabular-data-resource",
+      "path": "data/federal-and-intl-statutes-2026.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "2026 US Federal & UK Statutory Surety Bond, Tax, WCMSA & Compulsory EL Thresholds",
+      "description": "Normalized reference table of 9 exact US federal and UK statutory programs: ERISA Section 412 (standard & employer securities), FMCSA BMC-84 & BMC-85, Federal Miller Act, US CBP Activity Code 1 Continuous Bond, IRC § 104(a)(1), CMS WCMSA thresholds, and UK Employers' Liability Compulsory Insurance Act 1969.",
+      "schema": {
+        "primaryKey": "statute_id",
+        "fields": [
+          { "name": "statute_id", "type": "string", "constraints": { "required": true, "unique": true } },
+          { "name": "jurisdiction", "type": "string", "constraints": { "required": true, "enum": ["US Federal", "United Kingdom"] } },
+          { "name": "iso_3166_1", "type": "string", "constraints": { "required": true, "enum": ["US", "GB"] } },
+          { "name": "domain", "type": "string", "constraints": { "required": true } },
+          { "name": "program_name", "type": "string", "constraints": { "required": true } },
+          { "name": "primary_citation", "type": "string", "constraints": { "required": true } },
+          { "name": "administering_agency", "type": "string", "constraints": { "required": true } },
+          { "name": "official_agency_url", "type": "string", "format": "uri", "constraints": { "required": true } },
+          { "name": "currency", "type": "string", "constraints": { "required": true, "enum": ["USD", "GBP"] } },
+          { "name": "statutory_floor_amount", "type": "integer", "constraints": { "required": true, "minimum": 0 } },
+          { "name": "statutory_ceiling_amount", "type": "integer", "constraints": { "required": false, "minimum": 0 } },
+          { "name": "formula_or_threshold_rule", "type": "string", "constraints": { "required": true } },
+          { "name": "provenance_tier", "type": "string", "constraints": { "required": true } },
+          { "name": "last_verified_iso", "type": "date", "constraints": { "required": true } },
+          { "name": "canonical_url", "type": "string", "format": "uri", "constraints": { "required": true } }
         ]
       }
     }

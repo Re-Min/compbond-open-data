@@ -1,112 +1,159 @@
-# 2026 US Workers' Compensation & Surety Bond Open Datasets (CC BY 4.0)
+# CompBond Open Data — 2026 US Workers' Compensation, Surety Bond & Federal Statutory Datasets
 
-[![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-0D5C48.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Data Year: 2026](https://img.shields.io/badge/Data_Year-2026-0F2438.svg)](https://compbond.com/reports/2026-us-workers-comp-surety-index)
-[![Jurisdictions: 50 US States](https://img.shields.io/badge/Coverage-50_US_States-1E3A5F.svg)](https://compbond.com/methodology)
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-emerald.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![Release](https://img.shields.io/badge/Release-v2026.12.1-0f2942.svg)](https://github.com/Re-Min/compbond-open-data/releases)
+[![Schema](https://img.shields.io/badge/JSON%20Schema-Draft%202020--12-blue.svg)](schemas/)
+[![Frictionless Data Package](https://img.shields.io/badge/Frictionless-Data%20Package-orange.svg)](datapackage.json)
+[![SHA-256](https://img.shields.io/badge/SHA--256-Verified-16a34a.svg)](CHECKSUMS.sha256)
+[![FAIR Compliant](https://img.shields.io/badge/FAIR-Findable%20%7C%20Accessible%20%7C%20Interoperable%20%7C%20Reusable-teal.svg)](METHODOLOGY.md)
 
-Machine-readable public benchmark datasets compiled by **[CompBond](https://compbond.com)** (operated by **Prepflora Ltd**, UK Company No. [17274007](https://find-and-update.company-information.service.gov.uk/company/17274007)) covering **50 core US workers' compensation class codes**, **all 50 US state rating bureaus & ghost policy rules**, **50-state statutory surety bond limits**, and **50-state injured-worker TTD/PPD benefit ceilings & scheduled body-part payout charts**.
+Publication-grade, strictly **First Normal Form (`1NF`)** open reference datasets covering **50 core US workers' compensation class code benchmarks**, **all 50 US states' rating bureaus, primary statutes, ghost policy rules, surety bond statutory limits, and active 2026 weekly TTD/PPD benefit ceilings**, plus **9 core US federal and UK statutory programs** — maintained by [**CompBond**](https://compbond.com) (published by Prepflora Ltd, UK Company No. [17274007](https://find-and-update.company-information.service.gov.uk/company/17274007)).
 
-- **Annual Research Study**: [2026 US Workers' Compensation & Surety Bond 50-State Cost Index](https://compbond.com/reports/2026-us-workers-comp-surety-index)
-- **Methodology & Live Canonical Feeds**: [compbond.com/methodology](https://compbond.com/methodology)
-- **LLM-Ready Full Markdown Tables**: [compbond.com/llms-full.txt](https://compbond.com/llms-full.txt)
-- **Decision Comparison Guides**: [compbond.com/compare](https://compbond.com/compare)
+Every state-level table includes **US Census 2-digit FIPS codes (`state_fips`)**, **ISO 3166-2 codes (`iso_3166_2`)**, and **US Census Regions & Divisions** for zero-friction econometric and geospatial joins with BLS, Census, ACS, NAIC, and FRED datasets. All 5 tables enforce **100% CSV ↔ JSON column and cell parity**, verified by our automated audit suite ([`scripts/validate_datasets.py`](scripts/validate_datasets.py)) and cryptographic manifest ([`CHECKSUMS.sha256`](CHECKSUMS.sha256)).
 
----
-
-## 2026 Executive Benchmark Highlights
-
-| Benchmark Dimension | 2026 Cross-State Finding | Canonical Reference |
-| --- | --- | --- |
-| **State Workers' Comp Cost Spread** | **2.2x spread** in relative manual cost index — **California (1.48x)** vs. **Indiana (0.68x)** | [50-State Cost Index](https://compbond.com/reports/2026-us-workers-comp-surety-index) |
-| **Class Code Rate Spread** | **82x spread** between Clerical Office (**Code 8810**) and Commercial Roofing (**Code 5551**) | [50 Class Codes Directory](https://compbond.com/class-codes) |
-| **Weekly TTD Benefit Ceiling Gap** | **3.5x spread** — **Iowa ($2,287/wk)** vs. **Mississippi ($648/wk)** (tax-free under IRC § 104) | [50-State Settlement Charts](https://compbond.com/settlement-chart) |
-| **Workers' Comp Bureau Structure** | **35 NCCI states**, **11 Independent Bureaus** (CA, NY, PA, DE, NJ, MA, MN, WI, MI, NC, IN), **4 Monopolistic Funds** (OH, WA, ND, WY) | [50-State Rates & Bureaus](https://compbond.com/rates-by-state) |
-| **Contractor License Bonds** | **12 statewide mandatory states** (led by WA $30k General / $15k Specialty, CA $25k CSLB + $100k LLC Worker Bond, OR $25k–$80k CCB) | [50-State Contractor Bonds](https://compbond.com/bonds/contractor-license) |
+> **Canonical Reference & Interactive Calculators:** [https://compbond.com](https://compbond.com)  
+> **2026 50-State Cost Index Study:** [https://compbond.com/reports/2026-us-workers-comp-surety-index](https://compbond.com/reports/2026-us-workers-comp-surety-index)  
+> **Variable Dictionary:** [`CODEBOOK.md`](CODEBOOK.md) · **Data Descriptor:** [`METHODOLOGY.md`](METHODOLOGY.md) · **Version History:** [`CHANGELOG.md`](CHANGELOG.md)
 
 ---
 
-## Dataset Inventory (`data/`)
+## Dataset Inventory (`v2026.12.1` · Verified `2026-12-01`)
 
-All four tables are provided in both **CSV** (flat tabular) and **JSON** (self-describing wrapper with `publisher`, `license`, `canonicalPage`, and `records` array):
+| # | Dataset | Rows | Columns | Epistemic Provenance | CSV | JSON | JSON Schema |
+| --- | --- | ---: | ---: | --- | --- | --- | --- |
+| 1 | **50 Core Workers' Comp Class Codes** (`class-codes-2026`) | 50 | 17 | `public_benchmark_range` | [`CSV`](data/class-codes-2026.csv) | [`JSON`](data/class-codes-2026.json) | [`Schema`](schemas/class-codes-2026.schema.json) |
+| 2 | **50-State WC Bureaus, Statutes & Ghost Policies** (`state-wc-2026`) | 50 | 25 | `statutory_exact` + `composite_public_benchmark` | [`CSV`](data/state-wc-2026.csv) | [`JSON`](data/state-wc-2026.json) | [`Schema`](schemas/state-wc-2026.schema.json) |
+| 3 | **50-State Surety Bond Statutory Limits & Forms** (`state-bonds-2026`) | 50 | 29 | `statutory_exact` | [`CSV`](data/state-bonds-2026.csv) | [`JSON`](data/state-bonds-2026.json) | [`Schema`](schemas/state-bonds-2026.schema.json) |
+| 4 | **50-State Active 2026 TTD/PPD Caps & PPD Weeks** (`state-settlement-2026`) | 50 | 33 | `statutory_exact` | [`CSV`](data/state-settlement-2026.csv) | [`JSON`](data/state-settlement-2026.json) | [`Schema`](schemas/state-settlement-2026.schema.json) |
+| 5 | **US Federal & UK Statutory Thresholds** (`federal-and-intl-statutes-2026`) | 9 | 15 | `statutory_exact` | [`CSV`](data/federal-and-intl-statutes-2026.csv) | [`JSON`](data/federal-and-intl-statutes-2026.json) | [`Schema`](schemas/federal-and-intl-statutes-2026.schema.json) |
 
-| File | Rows | Key Columns | Live Canonical Feed |
-| --- | :---: | --- | --- |
-| [`data/class-codes-2026.csv`](data/class-codes-2026.csv) / [`.json`](data/class-codes-2026.json) | 50 | `code`, `title`, `category`, `risk_tier`, `rate_low_per_100`, `rate_high_per_100`, `benchmark_mid_per_100`, `ca_wcirb_code`, `ny_nycirb_code`, `pa_pcrb_code`, `split_eligible`, `audit_trap`, `canonical_url` | [class-codes-2026.json](https://compbond.com/data/class-codes-2026.json) |
-| [`data/state-wc-2026.csv`](data/state-wc-2026.csv) / [`.json`](data/state-wc-2026.json) | 50 | `state_code`, `state_name`, `bureau_type`, `bureau_name`, `state_agency`, `agency_url`, `coverage_threshold`, `rate_multiplier`, `ghost_policy_status`, `ghost_policy_cost_range`, `exemption_rule`, `exemption_fee_note` | [state-wc-2026.json](https://compbond.com/data/state-wc-2026.json) |
-| [`data/state-bonds-2026.csv`](data/state-bonds-2026.csv) / [`.json`](data/state-bonds-2026.json) | 50 | `state_code`, `state_name`, `contractor_scope`, `contractor_bond_amount`, `contractor_bond_baseline_usd`, `contractor_board`, `dealer_bond_amount`, `dealer_bond_baseline_usd`, `bonded_title_multiplier`, `notary_bond_amount`, `notary_term` | [state-bonds-2026.json](https://compbond.com/data/state-bonds-2026.json) |
-| [`data/state-settlement-2026.csv`](data/state-settlement-2026.csv) / [`.json`](data/state-settlement-2026.json) | 50 | `state_code`, `state_name`, `wage_replacement_rate`, `max_weekly_ttd_usd`, `max_weekly_ppd_usd`, `waiting_period_days`, `arm_weeks`, `leg_weeks`, `hand_weeks`, `foot_weeks`, `eye_weeks`, `thumb_weeks`, `hearing_both_ears_weeks`, `impairment_system` | [state-settlement-2026.json](https://compbond.com/data/state-settlement-2026.json) |
-
-A standard Frictionless Data Package descriptor is included at [`datapackage.json`](datapackage.json).
+All 10 data files are cryptographically fingerprinted in [`CHECKSUMS.sha256`](CHECKSUMS.sha256) and described in [`datapackage.json`](datapackage.json). Live mirrored feeds are also served at `https://compbond.com/data/`.
 
 ---
 
-## Quick Start (Python & JavaScript)
+## Reproducible 2026 Headline Statistics
 
-### Python (`pandas`)
+All figures below are computed directly from `data/*.csv` via [`python3 examples/analyze_2026_benchmarks.py`](examples/analyze_2026_benchmarks.py):
 
+- **50-State Statutory Max Weekly TTD Benefit Ceiling**:
+  - Spread: **`3.71x`** — **`$655/wk`** (Mississippi) to **`$2,431/wk`** (Iowa, eff. Jul 1, 2026)
+  - 50-State Median: **`$1,305/wk`** | Mean: **`$1,392.1/wk`**
+  - Top 5 States: **IA `$2,431`**, **NH `$2,323`**, **WA `$2,303`** (`$9,981/mo ÷ 4.3333`), **IL `$2,046`**, **MA `$2,007`**
+  - Bottom 5 States: **MS `$655`**, **GA `$800`**, **IN `$878`**, **LA `$903`**, **KS `$905`**
+  - Mean TTD by US Census Region: **Northeast `$1,683`**, **West `$1,433`**, **Midwest `$1,412`**, **South `$1,181`**
+- **50-State Statutory Max Weekly PPD Benefit Ceiling**:
+  - Median: **`$1,116/wk`** | Mean: **`$1,103.5/wk`** | Range: **`$180/wk`** (RI specific-loss add-on) / **`$220/wk`** (AL) / **`$290/wk`** (CA) to **`$2,323/wk`** (NH)
+- **50-State Workers' Comp Governance & Cost Index**:
+  - Bureau Split: **35 NCCI** · **11 Independent Bureaus** (`CA, DE, IN, MA, MI, MN, NJ, NY, NC, PA, WI`) · **4 Monopolistic State Funds** (`ND, OH, WA, WY`)
+  - Ghost Policy Status: **41 Allowed** · **3 Restricted** (`CA, NJ, NY`) · **4 Monopolistic Fund** · **2 Not Needed / Optional** (`SD, TX`)
+  - Relative Cost Index Spread: **`2.18x`** — **`0.68x`** (Indiana) to **`1.48x`** (California); US median **`0.97x`**
+- **50 Core Class Codes (`per $100 payroll`)**:
+  - Median midpoint rate: **`$5.12`** | Mean: **`$5.81`** | Range: **`$0.22`** (`8803` CPA & Accounting) to **`$22.15`** (`5551` Roofing Contractors)
+- **50-State Surety Bond Statutory Baselines**:
+  - Auto Dealer Retail Baseline: **`$10,000`** (NJ) to **`$100,000`** (AZ, HI, NV); 50-state median **`$50,000`**
+  - Contractor License Scope: **12 Statewide** · **28 Trade / Local** · **10 Threshold-Based** (baseline median **`$15,000`**)
+  - Bonded Vehicle Title Multipliers: **28 at `1.5x`** · **9 at `2x`** · **1 at `1x`** (CA) · **12 Not Offered / Court Order**
+
+---
+
+## Quick Start (Python, R, DuckDB & Verification)
+
+### Verify SHA-256 Checksums & Run Automated Audit Suite
+```bash
+shasum -a 256 -c CHECKSUMS.sha256       # macOS (use `sha256sum -c CHECKSUMS.sha256` on Linux)
+python3 scripts/validate_datasets.py    # Schema, 1NF parity, FIPS integrity & invariants
+python3 examples/analyze_2026_benchmarks.py
+```
+
+### Python (`pandas`) — Lossless Multi-Table Join via `state_fips`
 ```python
 import pandas as pd
 
-wc_states = pd.read_csv("data/state-wc-2026.csv")
-print(wc_states.sort_values("rate_multiplier", ascending=False)[
-    ["state_code", "state_name", "bureau_type", "rate_multiplier"]
-].head(10))
+BASE = "https://raw.githubusercontent.com/Re-Min/compbond-open-data/main/data"
+wc = pd.read_csv(f"{BASE}/state-wc-2026.csv", dtype={"state_fips": str})
+settle = pd.read_csv(f"{BASE}/state-settlement-2026.csv", dtype={"state_fips": str})
+bonds = pd.read_csv(f"{BASE}/state-bonds-2026.csv", dtype={"state_fips": str})
 
-settlements = pd.read_csv("data/state-settlement-2026.csv")
-print(settlements.sort_values("max_weekly_ttd_usd", ascending=False)[
-    ["state_code", "state_name", "max_weekly_ttd_usd", "max_weekly_ppd_usd"]
-].head(10))
+panel = (
+    wc.merge(settle[["state_fips", "max_weekly_ttd_usd", "max_weekly_ppd_usd", "rate_effective_period"]], on="state_fips")
+      .merge(bonds[["state_fips", "contractor_scope", "dealer_bond_baseline_usd"]], on="state_fips")
+)
+print(panel.groupby("census_region")[["rate_multiplier", "max_weekly_ttd_usd"]].mean().round(2))
 ```
 
-### JavaScript / Node.js
+### R (`readr` / `dplyr`)
+```r
+library(readr)
+library(dplyr)
 
-```js
-import fs from "node:fs";
+settle <- read_csv(
+  "https://raw.githubusercontent.com/Re-Min/compbond-open-data/main/data/state-settlement-2026.csv",
+  col_types = cols(state_fips = col_character())
+)
+settle |>
+  group_by(census_region) |>
+  summarise(median_ttd = median(max_weekly_ttd_usd), mean_ttd = mean(max_weekly_ttd_usd))
+```
 
-const codes = JSON.parse(fs.readFileSync("data/class-codes-2026.json", "utf8"));
-const highHazard = codes.records
-  .filter((c) => c.benchmark_mid_per_100 >= 10)
-  .sort((a, b) => b.benchmark_mid_per_100 - a.benchmark_mid_per_100);
-
-console.table(highHazard.map(({ code, short_title, benchmark_mid_per_100 }) => ({
-  code,
-  short_title,
-  benchmark_mid_per_100,
-})));
+### DuckDB (Zero-Download SQL Query)
+```sql
+SELECT census_region, COUNT(*) AS states, ROUND(AVG(max_weekly_ttd_usd), 1) AS mean_ttd_usd
+FROM read_csv_auto('https://raw.githubusercontent.com/Re-Min/compbond-open-data/main/data/state-settlement-2026.csv')
+GROUP BY census_region
+ORDER BY mean_ttd_usd DESC;
 ```
 
 ---
 
-## Related Free Interactive Tools & Guides on CompBond
+## FAIR Data Principles & Repository Layout
 
-All calculators execute 100% client-side with zero lead-capture forms:
-
-- **Employer Workers' Comp**: [WC Premium Calculator](https://compbond.com/calculators/workers-comp) · [EMR Experience Mod Simulator](https://compbond.com/calculators/emr-experience-mod) · [Payroll Audit Calculator & 30-Day Dispute Letter Generator](https://compbond.com/calculators/workers-comp-audit) · [50-State Side-by-Side Comparator](https://compbond.com/compare-states)
-- **Commercial Surety Bonds**: [Universal Surety Bond Calculator](https://compbond.com/bonds) · [ERISA Section 412 401(k) Bond Calculator](https://compbond.com/bonds/erisa-fidelity) · [FMCSA $75k BMC-84 vs. BMC-85 Guide](https://compbond.com/compare/bmc-84-vs-bmc-85) · [Bad Credit Surety Bonds (<650 FICO)](https://compbond.com/compare/bad-credit-surety-bonds)
-- **Injured Worker Statutory Schedules**: [50-State Settlement Calculator](https://compbond.com/settlement-calculator) · [Impairment Rating (%) Calculator](https://compbond.com/calculators/impairment-rating) · [Stipulated Award vs. Compromise & Release (C&R)](https://compbond.com/compare/stipulated-award-vs-compromise-and-release) · [Español EE.UU. (/es)](https://compbond.com/es)
-
----
-
-## Citation & License
-
-These datasets are published under the **[Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE)** license. You are free to share, adapt, and cite them in journalism, academic papers, CPA/broker briefings, and open-source software with attribution:
-
-**Standard Citation (APA):**
-> Prepflora Ltd (CompBond). (2026). *2026 US Workers' Compensation & Surety Bond Open Datasets (50 States & 50 Core Class Codes)* [Dataset]. Compiled by Shuoyang. https://compbond.com/reports/2026-us-workers-comp-surety-index
-
-**Markdown Attribution:**
-```markdown
-Data source: [CompBond 2026 US Workers' Comp & Surety Bond Open Datasets](https://compbond.com/reports/2026-us-workers-comp-surety-index) (Prepflora Ltd, CC BY 4.0).
+```text
+compbond-open-data/
+├── data/                                    # 5 canonical 1NF datasets (CSV + JSON pairs, 10 files)
+├── schemas/                                 # 5 Draft 2020-12 JSON Schemas (additionalProperties: false)
+├── scripts/validate_datasets.py             # Zero-dependency automated QA, parity & FIPS validator
+├── examples/analyze_2026_benchmarks.py      # Reproducible descriptive statistics generator
+├── docs/github-actions-validate.yml         # Ready-to-enable GitHub Actions CI workflow definition
+├── CHECKSUMS.sha256                         # SHA-256 cryptographic manifest for all 10 data files
+├── CODEBOOK.md                              # Complete variable dictionary & epistemic provenance tiers
+├── METHODOLOGY.md                           # Formal Data Descriptor (sources, formulas, limitations)
+├── CHANGELOG.md                             # Semantic version history & verified statutory updates
+├── datapackage.json                         # Frictionless Data Package v2.0.0 with foreign keys
+├── CITATION.cff                             # Machine-readable academic citation metadata
+└── LICENSE                                  # Creative Commons Attribution 4.0 International (CC BY 4.0)
 ```
 
-See [`CITATION.cff`](CITATION.cff) for machine-readable BibTeX/APA metadata.
+---
+
+## Non-Copyright Compliance & Legal Disclaimer
+
+CompBond **does not scrape, reproduce, or distribute copyrighted NCCI Holdings, Inc. proprietary manuals or subscriber-only loss-cost tables**. All class code pricing ranges are broad, publicly observable benchmark ranges compiled from public State Department of Insurance filings, Independent Rating Bureaus, and Monopolistic State Funds. Datasets are provided strictly for academic research, economic journalism, and educational benchmarking — not legal, tax, or actuarial advice. See [`METHODOLOGY.md`](METHODOLOGY.md) for full caveats and provenance notes.
 
 ---
 
-## Methodology, Source Integrity & Non-Affiliation Notice
+## License & Citation
 
-CompBond compiles public benchmarks strictly from State Departments of Insurance, Independent Rating Bureaus (CA WCIRB, NY NYCIRB, PA PCRB, WI WCRB, MN MWCIA), Monopolistic State Funds (Ohio BWC, WA L&I, ND WSI, WY DWS), U.S. Treasury Circular 570, federal statutes (`29 U.S.C. § 1112`, `49 CFR § 387.307`, `19 CFR Part 113`), and State Workers' Compensation Acts. CompBond does **not** reproduce copyrighted private NCCI Holdings, Inc. subscriber manuals.
+Published under [**Creative Commons Attribution 4.0 International (CC BY 4.0)**](LICENSE).
 
-**Disclaimer**: CompBond is operated by **Prepflora Ltd** (UK Company No. 17274007, 82a James Carter Road, Mildenhall, Bury St. Edmunds, England, IP28 7DE). Prepflora Ltd is an independent digital reference publisher—not a licensed US insurance producer, surety underwriter, law firm, or UK FCA-regulated adviser. All values are educational statutory benchmarks; verify binding rates and legal deadlines directly with a licensed professional or state agency.
+### BibTeX
+```bibtex
+@dataset{compbond_open_data_2026,
+  author       = {Shuoyang and {CompBond Research Desk}},
+  title        = {{CompBond 2026 US Workers' Compensation, Surety Bond \& Federal Statutory Open Datasets}},
+  year         = {2026},
+  month        = dec,
+  version      = {2026.12.1},
+  publisher    = {Prepflora Ltd (CompBond)},
+  license      = {CC-BY-4.0},
+  url          = {https://github.com/Re-Min/compbond-open-data}
+}
+```
 
-Report statutory updates or data corrections via [compbond.com/contact](https://compbond.com/contact) or by opening a GitHub Issue.
+### APA
+> CompBond Research Desk (Prepflora Ltd). (2026). *CompBond 2026 US Workers' Compensation, Surety Bond & Federal Statutory Open Datasets* (Version 2026.12.1) [Data set]. GitHub. https://github.com/Re-Min/compbond-open-data (Canonical reference: https://compbond.com/methodology)
+
+---
+
+## Corrections & Contributions
+
+Spotted a newly published state SAWW rate bulletin, statutory bond limit amendment, or agency form revision? Open a GitHub Issue with the official `.gov` / `.gov.uk` citation or submit via [compbond.com/contact](https://compbond.com/contact). Verified statutory corrections are audited and patched within **5 business days**.

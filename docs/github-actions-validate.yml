@@ -1,0 +1,29 @@
+name: Validate Open Datasets
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    name: Schema, Parity, Referential Integrity & SHA-256 Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify SHA-256 dataset checksums
+        run: sha256sum -c CHECKSUMS.sha256
+
+      - name: Run full academic validation suite
+        run: python3 scripts/validate_datasets.py
+
+      - name: Run reproducible 2026 benchmark analysis
+        run: python3 examples/analyze_2026_benchmarks.py

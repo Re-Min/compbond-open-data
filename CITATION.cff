@@ -1,29 +1,40 @@
 cff-version: 1.2.0
-message: "If you use or cite these 2026 US workers' compensation or surety bond datasets, please attribute CompBond (Prepflora Ltd) as below."
-title: "2026 US Workers' Compensation & Surety Bond Open Datasets (50 States & 50 Core Class Codes)"
-type: dataset
-version: "2026.12"
+message: "If you use these datasets in research, journalism, actuarial modeling, or software, please cite this release using the metadata below."
+title: "CompBond 2026 US Workers' Compensation, Surety Bond & Federal Statutory Open Datasets"
+version: "2026.12.1"
 date-released: "2026-12-01"
-license: CC-BY-4.0
-url: "https://compbond.com/reports/2026-us-workers-comp-surety-index"
+license: "CC-BY-4.0"
+license-url: "https://creativecommons.org/licenses/by/4.0/"
+type: dataset
 repository-code: "https://github.com/Re-Min/compbond-open-data"
+url: "https://compbond.com/methodology"
+abstract: >-
+  Publication-grade, strictly First Normal Form (1NF) open reference datasets
+  documenting 2026 US workers' compensation occupational class code benchmarks
+  (50 core codes), all 50 US states' rating bureaus, primary statutes, ghost
+  policy rules, statutory surety bond requirements (contractor license, auto
+  dealer, bonded vehicle title, and notary), active 2026 weekly TTD/PPD benefit
+  ceilings and scheduled limb weeks, and 9 core US federal and UK statutory
+  thresholds. Standardized with US Census 2-digit FIPS codes, ISO 3166-2
+  identifiers, Draft 2020-12 JSON Schemas, Frictionless Data Package metadata,
+  and SHA-256 checksums.
 authors:
   - name: "Shuoyang"
-    affiliation: "CompBond (Prepflora Ltd, UK Company No. 17274007)"
+    affiliation: "Prepflora Ltd (CompBond)"
     website: "https://compbond.com/authors/shuoyang"
-  - name: "CompBond Statutory Insurance & Surety Reference Desk (Prepflora Ltd)"
-    website: "https://compbond.com"
+  - name: "CompBond Research Desk"
+    affiliation: "Prepflora Ltd (UK Company No. 17274007)"
+    website: "https://compbond.com/about"
 keywords:
   - workers-compensation
   - surety-bonds
-  - ncci-class-codes
-  - us-insurance-benchmarks
-  - statutory-ttd-ppd-caps
+  - actuarial-benchmarks
+  - class-codes
+  - labor-economics
+  - insurance-regulation
+  - us-census-fips
+  - ttd-ppd
+  - erisa-412
+  - fmcsa-bmc-84
   - open-data
-  - cc-by-4.0
-abstract: >-
-  Four structured 2026 US public benchmark datasets in CSV and JSON covering 50 core
-  workers' compensation class codes (with CA WCIRB, NY NYCIRB, and PA PCRB cross-references),
-  all 50 US state rating bureaus and ghost-policy/exemption rules, 50-state statutory surety
-  bond limits (contractor license, auto dealer, bonded title, and notary), and 50-state
-  maximum weekly TTD/PPD benefit caps and scheduled body-part weeks.
+  - cc-by-4-0

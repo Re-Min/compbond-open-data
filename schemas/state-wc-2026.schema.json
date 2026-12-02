@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Re-Min/compbond-open-data/main/schemas/state-wc-2026.schema.json",
+  "title": "CompBond 2026 50-State US Workers' Compensation Bureaus, Statutes & Ghost Policy Dataset",
+  "description": "Schema validating the 50-state US workers' compensation regulatory bureaus, primary statutes, rate indices, exemptions, and penalties dataset (CC BY 4.0).",
+  "type": "object",
+  "required": [
+    "dataset",
+    "dataset_id",
+    "release_version",
+    "data_year",
+    "last_verified_iso",
+    "schema_version",
+    "provenance_summary",
+    "license",
+    "license_spdx",
+    "publisher",
+    "publisher_registry",
+    "canonical_page",
+    "repository_url",
+    "disclaimer",
+    "record_count",
+    "fields",
+    "records"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "dataset": { "type": "string", "minLength": 1 },
+    "dataset_id": { "const": "state-wc-2026" },
+    "release_version": { "type": "string", "pattern": "^[0-9]{4}\\.[0-9]{2}\\.[0-9]+$" },
+    "data_year": { "type": "string", "pattern": "^[0-9]{4}$" },
+    "last_verified_iso": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "provenance_summary": { "type": "string", "minLength": 10 },
+    "license": { "const": "https://creativecommons.org/licenses/by/4.0/" },
+    "license_spdx": { "const": "CC-BY-4.0" },
+    "publisher": { "type": "string", "minLength": 1 },
+    "publisher_registry": { "type": "string", "pattern": "^https://" },
+    "canonical_page": { "type": "string", "pattern": "^https://" },
+    "repository_url": { "type": "string", "pattern": "^https://" },
+    "disclaimer": { "type": "string", "minLength": 10 },
+    "record_count": { "type": "integer", "minimum": 50, "maximum": 50 },
+    "fields": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 25,
+      "maxItems": 25
+    },
+    "records": {
+      "type": "array",
+      "minItems": 50,
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "state_code",
+          "state_fips",
+          "iso_3166_2",
+          "state_name",
+          "slug",
+          "census_region",
+          "census_division",
+          "bureau_type",
+          "bureau_name",
+          "state_agency",
+          "agency_url",
+          "wc_statute",
+          "coverage_threshold",
+          "rate_multiplier",
+          "ghost_policy_status",
+          "ghost_policy_cost_range",
+          "exemption_rule",
+          "official_form_code",
+          "exemption_fee_note",
+          "uninsured_penalty",
+          "verification_portal",
+          "rate_index_provenance",
+          "statutory_provenance",
+          "last_verified_iso",
+          "canonical_url"
+        ],
+        "properties": {
+          "state_code": { "type": "string", "pattern": "^[A-Z]{2}$" },
+          "state_fips": { "type": "string", "pattern": "^[0-9]{2}$" },
+          "iso_3166_2": { "type": "string", "pattern": "^US-[A-Z]{2}$" },
+          "state_name": { "type": "string", "minLength": 3 },
+          "slug": { "type": "string", "pattern": "^[a-z-]+$" },
+          "census_region": {
+            "type": "string",
+            "enum": ["Northeast", "Midwest", "South", "West"]
+          },
+          "census_division": {
+            "type": "string",
+            "enum": [
+              "New England",
+              "Middle Atlantic",
+              "East North Central",
+              "West North Central",
+              "South Atlantic",
+              "East South Central",
+              "West South Central",
+              "Mountain",
+              "Pacific"
+            ]
+          },
+          "bureau_type": {
+            "type": "string",
+            "enum": ["NCCI", "Independent Bureau", "Monopolistic State Fund"]
+          },
+          "bureau_name": { "type": "string", "minLength": 3 },
+          "state_agency": { "type": "string", "minLength": 3 },
+          "agency_url": { "type": "string", "pattern": "^https://" },
+          "wc_statute": { "type": "string", "minLength": 4 },
+          "coverage_threshold": { "type": "string", "minLength": 3 },
+          "rate_multiplier": { "type": "number", "minimum": 0.5, "maximum": 2.0 },
+          "ghost_policy_status": {
+            "type": "string",
+            "enum": ["Allowed", "Restricted", "Not Needed / Optional", "Monopolistic Fund"]
+          },
+          "ghost_policy_cost_range": { "type": "string", "minLength": 3 },
+          "exemption_rule": { "type": "string", "minLength": 5 },
+          "official_form_code": { "type": "string", "minLength": 3 },
+          "exemption_fee_note": { "type": "string", "minLength": 3 },
+          "uninsured_penalty": { "type": "string", "minLength": 5 },
+          "verification_portal": { "type": "string", "minLength": 3 },
+          "rate_index_provenance": { "const": "composite_public_benchmark" },
+          "statutory_provenance": { "const": "statutory_exact" },
+          "last_verified_iso": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "canonical_url": { "type": "string", "pattern": "^https://compbond\\.com/ghost-policy/[a-z-]+$" }
+        }
+      }
+    }
+  }
+}

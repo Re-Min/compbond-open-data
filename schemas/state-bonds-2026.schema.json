@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Re-Min/compbond-open-data/main/schemas/state-bonds-2026.schema.json",
+  "title": "CompBond 2026 50-State US Surety Bond Statutory Requirements Dataset",
+  "description": "Schema validating 50-state statutory contractor license, auto dealer, bonded vehicle title, and notary surety bond requirements with primary statutes and agency form codes (CC BY 4.0).",
+  "type": "object",
+  "required": [
+    "dataset",
+    "dataset_id",
+    "release_version",
+    "data_year",
+    "last_verified_iso",
+    "schema_version",
+    "provenance_summary",
+    "license",
+    "license_spdx",
+    "publisher",
+    "publisher_registry",
+    "canonical_page",
+    "repository_url",
+    "disclaimer",
+    "record_count",
+    "fields",
+    "records"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "dataset": { "type": "string", "minLength": 1 },
+    "dataset_id": { "const": "state-bonds-2026" },
+    "release_version": { "type": "string", "pattern": "^[0-9]{4}\\.[0-9]{2}\\.[0-9]+$" },
+    "data_year": { "type": "string", "pattern": "^[0-9]{4}$" },
+    "last_verified_iso": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "provenance_summary": { "type": "string", "minLength": 10 },
+    "license": { "const": "https://creativecommons.org/licenses/by/4.0/" },
+    "license_spdx": { "const": "CC-BY-4.0" },
+    "publisher": { "type": "string", "minLength": 1 },
+    "publisher_registry": { "type": "string", "pattern": "^https://" },
+    "canonical_page": { "type": "string", "pattern": "^https://" },
+    "repository_url": { "type": "string", "pattern": "^https://" },
+    "disclaimer": { "type": "string", "minLength": 10 },
+    "record_count": { "type": "integer", "minimum": 50, "maximum": 50 },
+    "fields": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 29,
+      "maxItems": 29
+    },
+    "records": {
+      "type": "array",
+      "minItems": 50,
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "state_code",
+          "state_fips",
+          "iso_3166_2",
+          "state_name",
+          "slug",
+          "census_region",
+          "census_division",
+          "contractor_scope",
+          "contractor_statute",
+          "contractor_bond_amount",
+          "contractor_bond_baseline_usd",
+          "contractor_board",
+          "contractor_board_url",
+          "dealer_statute",
+          "dealer_bond_form",
+          "dealer_bond_amount",
+          "dealer_bond_baseline_usd",
+          "dealer_agency",
+          "bonded_title_statute",
+          "bonded_title_forms",
+          "bonded_title_multiplier",
+          "bonded_title_duration",
+          "notary_bond_amount",
+          "notary_term",
+          "provenance_tier",
+          "last_verified_iso",
+          "contractor_url",
+          "auto_dealer_url",
+          "bonded_title_url"
+        ],
+        "properties": {
+          "state_code": { "type": "string", "pattern": "^[A-Z]{2}$" },
+          "state_fips": { "type": "string", "pattern": "^[0-9]{2}$" },
+          "iso_3166_2": { "type": "string", "pattern": "^US-[A-Z]{2}$" },
+          "state_name": { "type": "string", "minLength": 3 },
+          "slug": { "type": "string", "pattern": "^[a-z-]+$" },
+          "census_region": {
+            "type": "string",
+            "enum": ["Northeast", "Midwest", "South", "West"]
+          },
+          "census_division": {
+            "type": "string",
+            "enum": [
+              "New England",
+              "Middle Atlantic",
+              "East North Central",
+              "West North Central",
+              "South Atlantic",
+              "East South Central",
+              "West South Central",
+              "Mountain",
+              "Pacific"
+            ]
+          },
+          "contractor_scope": {
+            "type": "string",
+            "enum": ["Statewide", "Trade / Local", "Threshold-Based"]
+          },
+          "contractor_statute": { "type": "string", "minLength": 4 },
+          "contractor_bond_amount": { "type": "string", "minLength": 3 },
+          "contractor_bond_baseline_usd": { "type": "integer", "minimum": 1000, "maximum": 1000000 },
+          "contractor_board": { "type": "string", "minLength": 3 },
+          "contractor_board_url": { "type": "string", "pattern": "^https://" },
+          "dealer_statute": { "type": "string", "minLength": 4 },
+          "dealer_bond_form": { "type": "string", "minLength": 3 },
+          "dealer_bond_amount": { "type": "string", "minLength": 3 },
+          "dealer_bond_baseline_usd": { "type": "integer", "minimum": 5000, "maximum": 500000 },
+          "dealer_agency": { "type": "string", "minLength": 3 },
+          "bonded_title_statute": { "type": "string", "minLength": 4 },
+          "bonded_title_forms": { "type": "string", "minLength": 3 },
+          "bonded_title_multiplier": {
+            "type": "string",
+            "enum": ["1x (Fair Market Value)", "1.5x", "2x", "Not Offered / Court Order"]
+          },
+          "bonded_title_duration": { "type": "string", "minLength": 3 },
+          "notary_bond_amount": { "type": "string", "minLength": 3 },
+          "notary_term": { "type": "string", "minLength": 3 },
+          "provenance_tier": { "const": "statutory_exact" },
+          "last_verified_iso": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "contractor_url": { "type": "string", "pattern": "^https://compbond\\.com/bonds/contractor-license/[a-z-]+$" },
+          "auto_dealer_url": { "type": "string", "pattern": "^https://compbond\\.com/bonds/auto-dealer/[a-z-]+$" },
+          "bonded_title_url": { "type": "string", "pattern": "^https://compbond\\.com/bonds/bonded-title/[a-z-]+$" }
+        }
+      }
+    }
+  }
+}
