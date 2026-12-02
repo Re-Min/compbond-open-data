@@ -1,0 +1,150 @@
+{
+  "profile": "tabular-data-package",
+  "name": "compbond-us-workers-comp-surety-2026",
+  "title": "2026 US Workers' Compensation & Surety Bond Open Datasets",
+  "version": "2026.12.0",
+  "description": "Independent 2026 public statutory benchmark datasets covering 50 US workers' compensation class codes, 50-state bureaus and ghost policies, 50-state surety bond limits, and 50-state statutory injury settlement schedules.",
+  "homepage": "https://compbond.com/reports/2026-us-workers-comp-surety-index",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "Shuoyang (CompBond / Prepflora Ltd)",
+      "role": "author",
+      "path": "https://compbond.com/authors/shuoyang"
+    },
+    {
+      "title": "Prepflora Ltd (UK Company No. 17274007)",
+      "role": "publisher",
+      "path": "https://compbond.com/about"
+    }
+  ],
+  "keywords": [
+    "workers-compensation",
+    "surety-bonds",
+    "class-codes",
+    "us-states",
+    "statutory-rates",
+    "ttd-ppd-settlement"
+  ],
+  "resources": [
+    {
+      "name": "class-codes-2026",
+      "path": "data/class-codes-2026.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "50 Core US Workers' Compensation Class Codes (2026)",
+      "schema": {
+        "fields": [
+          { "name": "code", "type": "string" },
+          { "name": "title", "type": "string" },
+          { "name": "short_title", "type": "string" },
+          { "name": "category", "type": "string" },
+          { "name": "risk_tier", "type": "string" },
+          { "name": "rate_low_per_100", "type": "number" },
+          { "name": "rate_high_per_100", "type": "number" },
+          { "name": "benchmark_mid_per_100", "type": "number" },
+          { "name": "ca_wcirb_code", "type": "string" },
+          { "name": "ny_nycirb_code", "type": "string" },
+          { "name": "pa_pcrb_code", "type": "string" },
+          { "name": "split_eligible", "type": "string" },
+          { "name": "included_roles", "type": "string" },
+          { "name": "audit_trap", "type": "string" },
+          { "name": "canonical_url", "type": "string" }
+        ]
+      }
+    },
+    {
+      "name": "state-wc-2026",
+      "path": "data/state-wc-2026.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "50-State Workers' Comp Rating Bureaus, Cost Indices & Ghost Policies (2026)",
+      "schema": {
+        "fields": [
+          { "name": "state_code", "type": "string" },
+          { "name": "state_name", "type": "string" },
+          { "name": "slug", "type": "string" },
+          { "name": "bureau_type", "type": "string" },
+          { "name": "bureau_name", "type": "string" },
+          { "name": "state_agency", "type": "string" },
+          { "name": "agency_url", "type": "string" },
+          { "name": "coverage_threshold", "type": "string" },
+          { "name": "rate_multiplier", "type": "number" },
+          { "name": "ghost_policy_status", "type": "string" },
+          { "name": "ghost_policy_cost_range", "type": "string" },
+          { "name": "exemption_rule", "type": "string" },
+          { "name": "exemption_fee_note", "type": "string" },
+          { "name": "canonical_url", "type": "string" }
+        ]
+      }
+    },
+    {
+      "name": "state-bonds-2026",
+      "path": "data/state-bonds-2026.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "50-State Statutory Surety Bond Limits (2026)",
+      "schema": {
+        "fields": [
+          { "name": "state_code", "type": "string" },
+          { "name": "state_name", "type": "string" },
+          { "name": "slug", "type": "string" },
+          { "name": "contractor_scope", "type": "string" },
+          { "name": "contractor_bond_amount", "type": "string" },
+          { "name": "contractor_bond_baseline_usd", "type": "number" },
+          { "name": "contractor_board", "type": "string" },
+          { "name": "contractor_board_url", "type": "string" },
+          { "name": "dealer_bond_amount", "type": "string" },
+          { "name": "dealer_bond_baseline_usd", "type": "number" },
+          { "name": "dealer_agency", "type": "string" },
+          { "name": "bonded_title_multiplier", "type": "string" },
+          { "name": "notary_bond_amount", "type": "string" },
+          { "name": "notary_term", "type": "string" },
+          { "name": "contractor_url", "type": "string" },
+          { "name": "auto_dealer_url", "type": "string" },
+          { "name": "bonded_title_url", "type": "string" }
+        ]
+      }
+    },
+    {
+      "name": "state-settlement-2026",
+      "path": "data/state-settlement-2026.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "50-State Statutory Injury Settlement & Body-Part PPD Schedules (2026)",
+      "schema": {
+        "fields": [
+          { "name": "state_code", "type": "string" },
+          { "name": "state_name", "type": "string" },
+          { "name": "slug", "type": "string" },
+          { "name": "wage_replacement_rate", "type": "string" },
+          { "name": "max_weekly_ttd_usd", "type": "number" },
+          { "name": "max_weekly_ppd_usd", "type": "number" },
+          { "name": "waiting_period_days", "type": "string" },
+          { "name": "arm_weeks", "type": "number" },
+          { "name": "leg_weeks", "type": "number" },
+          { "name": "hand_weeks", "type": "number" },
+          { "name": "foot_weeks", "type": "number" },
+          { "name": "eye_weeks", "type": "number" },
+          { "name": "thumb_weeks", "type": "number" },
+          { "name": "index_finger_weeks", "type": "number" },
+          { "name": "hearing_both_ears_weeks", "type": "number" },
+          { "name": "impairment_system", "type": "string" },
+          { "name": "agency_name", "type": "string" },
+          { "name": "agency_url", "type": "string" },
+          { "name": "canonical_url", "type": "string" }
+        ]
+      }
+    }
+  ]
+}

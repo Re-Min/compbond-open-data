@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use or cite these 2026 US workers' compensation or surety bond datasets, please attribute CompBond (Prepflora Ltd) as below."
+title: "2026 US Workers' Compensation & Surety Bond Open Datasets (50 States & 50 Core Class Codes)"
+type: dataset
+version: "2026.12"
+date-released: "2026-12-01"
+license: CC-BY-4.0
+url: "https://compbond.com/reports/2026-us-workers-comp-surety-index"
+repository-code: "https://github.com/Re-Min/compbond-open-data"
+authors:
+  - name: "Shuoyang"
+    affiliation: "CompBond (Prepflora Ltd, UK Company No. 17274007)"
+    website: "https://compbond.com/authors/shuoyang"
+  - name: "CompBond Statutory Insurance & Surety Reference Desk (Prepflora Ltd)"
+    website: "https://compbond.com"
+keywords:
+  - workers-compensation
+  - surety-bonds
+  - ncci-class-codes
+  - us-insurance-benchmarks
+  - statutory-ttd-ppd-caps
+  - open-data
+  - cc-by-4.0
+abstract: >-
+  Four structured 2026 US public benchmark datasets in CSV and JSON covering 50 core
+  workers' compensation class codes (with CA WCIRB, NY NYCIRB, and PA PCRB cross-references),
+  all 50 US state rating bureaus and ghost-policy/exemption rules, 50-state statutory surety
+  bond limits (contractor license, auto dealer, bonded title, and notary), and 50-state
+  maximum weekly TTD/PPD benefit caps and scheduled body-part weeks.
