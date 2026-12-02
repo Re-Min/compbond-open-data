@@ -26,8 +26,9 @@ Every state-level table includes **US Census 2-digit FIPS codes (`state_fips`)**
 | 3 | **50-State Surety Bond Statutory Limits & Forms** (`state-bonds-2026`) | 50 | 29 | `statutory_exact` | [`CSV`](data/state-bonds-2026.csv) | [`JSON`](data/state-bonds-2026.json) | [`Schema`](schemas/state-bonds-2026.schema.json) |
 | 4 | **50-State Active 2026 TTD/PPD Caps & PPD Weeks** (`state-settlement-2026`) | 50 | 33 | `statutory_exact` | [`CSV`](data/state-settlement-2026.csv) | [`JSON`](data/state-settlement-2026.json) | [`Schema`](schemas/state-settlement-2026.schema.json) |
 | 5 | **US Federal & UK Statutory Thresholds** (`federal-and-intl-statutes-2026`) | 9 | 15 | `statutory_exact` | [`CSV`](data/federal-and-intl-statutes-2026.csv) | [`JSON`](data/federal-and-intl-statutes-2026.json) | [`Schema`](schemas/federal-and-intl-statutes-2026.schema.json) |
+| 6 | **50-State Official BLS QCEW SAWW & TTD Adequacy** (`bls-saww-2026`) | 50 | 19 | `bls_official_qcew` (Live Sync) | [`CSV`](data/bls-saww-2026.csv) | [`JSON`](data/bls-saww-2026.json) | [`Schema`](schemas/bls-saww-2026.schema.json) |
 
-All 10 data files are cryptographically fingerprinted in [`CHECKSUMS.sha256`](CHECKSUMS.sha256) and described in [`datapackage.json`](datapackage.json). Live mirrored feeds are also served at `https://compbond.com/data/`.
+All 12 data files are cryptographically fingerprinted in [`CHECKSUMS.sha256`](CHECKSUMS.sha256) and described in [`datapackage.json`](datapackage.json). Live mirrored feeds and real-time `.gov` API proxies (`/api/live/federal-pulse`, `/api/live/fmcsa-bond`, `/api/live/tx-wc-employer`, `/api/live/wa-contractor-bond`) are served at `https://compbond.com/data/`.
 
 ---
 

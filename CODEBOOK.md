@@ -155,3 +155,25 @@ Normalized table of US federal statutory surety bond, federal workers' compensat
 | `provenance_tier` | `string` | Const | Metadata | `"statutory_exact"` |
 | `last_verified_iso` | `string` | ISO 8601 (`YYYY-MM-DD`) | Metadata | `"2026-12-01"` |
 | `canonical_url` | `string` | HTTPS URL | Identifier | Persistent reference URL on `compbond.com`. |
+
+---
+
+## Table 6: `bls-saww-2026.{csv,json}` (50 rows · 19 columns)
+
+Quarterly synced U.S. Bureau of Labor Statistics (BLS) QCEW Total Covered Employment (Industry 10, NAICS All-Industries) average weekly wages joined by 2-digit US Census FIPS against CompBond's active 2026 statutory TTD caps.
+
+| Column | Type | Units / Format | Provenance Tier | Constraints / Coding Notes |
+| --- | --- | --- | --- | --- |
+| `state_code`, `state_fips`, `iso_3166_2`, `state_name`, `slug`, `census_region`, `census_division` | `string` | Standard geo keys | Geographic key | Exact 1:1 foreign-key alignment with `state-wc-2026`. |
+| `bls_period` | `string` | `YYYY Q#` | `bls_official_qcew` | Latest published BLS QCEW quarter (e.g., `"2026 Q1"`). |
+| `bls_avg_weekly_wage_usd` | `integer` | USD / week | `bls_official_qcew` | Official BLS QCEW quarterly average weekly wage (`own_code=0`, `industry_code=10`, `agglvl_code=50`). |
+| `bls_yoy_wage_change_usd` | `integer` | USD / week | `bls_official_qcew` | Over-the-year dollar change in average weekly wage (`oty_avg_wkly_wage_chg`). |
+| `bls_yoy_wage_change_pct` | `number` | Percent (`%`) | `bls_official_qcew` | Over-the-year percentage change in average weekly wage (`oty_avg_wkly_wage_pct_chg`). |
+| `bls_covered_employment` | `integer` | Workers | `bls_official_qcew` | Month-3 UI-covered total employment (`month3_emplvl`). |
+| `bls_establishments` | `integer` | Count | `bls_official_qcew` | Quarterly UI-covered business establishments (`qtrly_estabs`). |
+| `statutory_max_ttd_usd` | `integer` | USD / week | `statutory_exact` | Exact active 2026 statutory max weekly TTD joined from `state-settlement-2026`. |
+| `ttd_cap_to_bls_saww_pct` | `number` | Percent (`%`) | Derived ratio | Exact ratio `round((statutory_max_ttd_usd / bls_avg_weekly_wage_usd) * 100, 1)`, measuring statutory benefit ceiling adequacy against actual local wages. |
+| `provenance_tier` | `string` | Const | Metadata | `"bls_official_qcew"` |
+| `synced_at_iso` | `string` | ISO 8601 (`YYYY-MM-DD`) | Metadata | Date synced from BLS QCEW Open Data API. |
+| `source_api_url` | `string` | HTTPS URL | Provenance | Exact BLS QCEW CSV slice URL (`https://data.bls.gov/cew/data/api/...`). |
+| `canonical_url` | `string` | HTTPS URL | Identifier | Persistent state settlement chart URL on `compbond.com`. |

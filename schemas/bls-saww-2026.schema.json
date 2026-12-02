@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Re-Min/compbond-open-data/main/schemas/bls-saww-2026.schema.json",
+  "title": "CompBond 2026 50-State Official BLS QCEW Average Weekly Wage (SAWW) & Statutory TTD Cap Adequacy Ratio",
+  "description": "Schema validating official U.S. Bureau of Labor Statistics QCEW 50-state average weekly wages joined by US Census FIPS against CompBond 2026 statutory TTD caps (CC BY 4.0).",
+  "type": "object",
+  "required": [
+    "dataset",
+    "dataset_id",
+    "release_version",
+    "bls_period",
+    "source_agency",
+    "source_api_url",
+    "synced_at_iso",
+    "us_national_benchmark",
+    "license",
+    "license_spdx",
+    "publisher",
+    "record_count",
+    "fields",
+    "records"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "dataset": { "type": "string", "minLength": 1 },
+    "dataset_id": { "const": "bls-saww-2026" },
+    "release_version": { "type": "string", "pattern": "^[0-9]{4}\\.[0-9]{2}\\.[0-9]+$" },
+    "bls_period": { "type": "string", "pattern": "^[0-9]{4} Q[1-4]$" },
+    "source_agency": { "type": "string", "minLength": 5 },
+    "source_api_url": { "type": "string", "pattern": "^https://data\\.bls\\.gov/" },
+    "synced_at_iso": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "us_national_benchmark": {
+      "type": ["object", "null"],
+      "properties": {
+        "avg_weekly_wage_usd": { "type": "integer", "minimum": 500 },
+        "yoy_wage_change_usd": { "type": "integer" },
+        "yoy_wage_change_pct": { "type": "number" },
+        "covered_employment": { "type": "integer", "minimum": 1000000 },
+        "establishments": { "type": "integer", "minimum": 100000 }
+      }
+    },
+    "license": { "const": "https://creativecommons.org/licenses/by/4.0/" },
+    "license_spdx": { "const": "CC-BY-4.0" },
+    "publisher": { "type": "string", "minLength": 1 },
+    "record_count": { "type": "integer", "minimum": 50, "maximum": 50 },
+    "fields": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 19,
+      "maxItems": 19
+    },
+    "records": {
+      "type": "array",
+      "minItems": 50,
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "state_code",
+          "state_fips",
+          "iso_3166_2",
+          "state_name",
+          "slug",
+          "census_region",
+          "census_division",
+          "bls_period",
+          "bls_avg_weekly_wage_usd",
+          "bls_yoy_wage_change_usd",
+          "bls_yoy_wage_change_pct",
+          "bls_covered_employment",
+          "bls_establishments",
+          "statutory_max_ttd_usd",
+          "ttd_cap_to_bls_saww_pct",
+          "provenance_tier",
+          "synced_at_iso",
+          "source_api_url",
+          "canonical_url"
+        ],
+        "properties": {
+          "state_code": { "type": "string", "pattern": "^[A-Z]{2}$" },
+          "state_fips": { "type": "string", "pattern": "^[0-9]{2}$" },
+          "iso_3166_2": { "type": "string", "pattern": "^US-[A-Z]{2}$" },
+          "state_name": { "type": "string", "minLength": 3 },
+          "slug": { "type": "string", "pattern": "^[a-z-]+$" },
+          "census_region": { "type": "string", "enum": ["Northeast", "Midwest", "South", "West"] },
+          "census_division": {
+            "type": "string",
+            "enum": [
+              "New England",
+              "Middle Atlantic",
+              "East North Central",
+              "West North Central",
+              "South Atlantic",
+              "East South Central",
+              "West South Central",
+              "Mountain",
+              "Pacific"
+            ]
+          },
+          "bls_period": { "type": "string", "pattern": "^[0-9]{4} Q[1-4]$" },
+          "bls_avg_weekly_wage_usd": { "type": "integer", "minimum": 500, "maximum": 5000 },
+          "bls_yoy_wage_change_usd": { "type": "integer", "minimum": -1000, "maximum": 1000 },
+          "bls_yoy_wage_change_pct": { "type": "number", "minimum": -50, "maximum": 50 },
+          "bls_covered_employment": { "type": "integer", "minimum": 50000 },
+          "bls_establishments": { "type": "integer", "minimum": 5000 },
+          "statutory_max_ttd_usd": { "type": "integer", "minimum": 400, "maximum": 4000 },
+          "ttd_cap_to_bls_saww_pct": { "type": "number", "minimum": 20, "maximum": 300 },
+          "provenance_tier": { "const": "bls_official_qcew" },
+          "synced_at_iso": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "source_api_url": { "type": "string", "pattern": "^https://data\\.bls\\.gov/" },
+          "canonical_url": { "type": "string", "pattern": "^https://compbond\\.com/settlement-chart/[a-z-]+$" }
+        }
+      }
+    }
+  }
+}

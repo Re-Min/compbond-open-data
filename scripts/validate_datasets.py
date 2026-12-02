@@ -36,12 +36,14 @@ DATASETS = [
     "state-bonds-2026",
     "state-settlement-2026",
     "federal-and-intl-statutes-2026",
+    "bls-saww-2026",
 ]
 
 STATE_DATASETS = [
     "state-wc-2026",
     "state-bonds-2026",
     "state-settlement-2026",
+    "bls-saww-2026",
 ]
 
 EXPECTED_50_STATES = {
@@ -247,10 +249,24 @@ def validate_domain_invariants(loaded: dict[str, dict[str, Any]], ec: Validation
         geo_snapshots[ds_id] = state_map
 
     base_geo = geo_snapshots["state-wc-2026"]
-    for ds_id in ("state-bonds-2026", "state-settlement-2026"):
+    for ds_id in ("state-bonds-2026", "state-settlement-2026", "bls-saww-2026"):
         ec.check(
             geo_snapshots[ds_id] == base_geo,
             f"{ds_id}: geographic keys do not match state-wc-2026 1:1",
+        )
+
+    # Verify BLS SAWW TTD values match state-settlement-2026 1:1
+    settle_ttd = {r["state_code"]: r["max_weekly_ttd_usd"] for r in loaded["state-settlement-2026"]["records"]}
+    for r in loaded["bls-saww-2026"]["records"]:
+        sc = r["state_code"]
+        ec.check(
+            r["statutory_max_ttd_usd"] == settle_ttd.get(sc),
+            f"bls-saww-2026[{sc}]: statutory_max_ttd_usd != state-settlement-2026",
+        )
+        expected_ratio = round((r["statutory_max_ttd_usd"] / r["bls_avg_weekly_wage_usd"]) * 100.0, 1)
+        ec.check(
+            math.isclose(r["ttd_cap_to_bls_saww_pct"], expected_ratio, abs_tol=0.11),
+            f"bls-saww-2026[{sc}]: ttd_cap_to_bls_saww_pct mismatch ({r['ttd_cap_to_bls_saww_pct']} vs {expected_ratio})",
         )
 
     # 3. Bureau classification distribution (35 NCCI, 11 Independent, 4 Monopolistic)
