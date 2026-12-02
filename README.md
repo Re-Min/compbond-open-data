@@ -1,7 +1,7 @@
 # CompBond Open Data — 2026 US Workers' Compensation, Surety Bond, Longitudinal BLS & Oregon DCBS Datasets
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-emerald.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Release](https://img.shields.io/badge/Release-v2026.12.2-0f2942.svg)](https://github.com/Re-Min/compbond-open-data/releases)
+[![Release](https://img.shields.io/badge/Release-v2026.12.3-0f2942.svg)](https://github.com/Re-Min/compbond-open-data/releases)
 [![Schema](https://img.shields.io/badge/JSON%20Schema-Draft%202020--12-blue.svg)](schemas/)
 [![Frictionless Data Package](https://img.shields.io/badge/Frictionless-Data%20Package-orange.svg)](datapackage.json)
 [![SHA-256](https://img.shields.io/badge/SHA--256-18%20Files%20Verified-16a34a.svg)](CHECKSUMS.sha256)
@@ -17,7 +17,7 @@ Every state and jurisdiction table includes **US Census 2-digit FIPS codes (`sta
 
 ---
 
-## Dataset Inventory (`v2026.12.2` · Schema `2.1.0` · Verified `2026-12-02`)
+## Dataset Inventory (`v2026.12.3` · Schema `2.1.0` · Verified `2026-12-02`)
 
 | # | Dataset | Rows | Columns | Epistemic Provenance | CSV | JSON | JSON Schema |
 | --- | --- | ---: | ---: | --- | --- | --- | --- |
@@ -131,6 +131,7 @@ compbond-open-data/
 ├── scripts/validate_datasets.py             # Zero-dependency automated QA, parity, CIPSEA & OSHA validator
 ├── examples/analyze_2026_benchmarks.py      # Reproducible econometric & external-validity analysis script
 ├── docs/github-actions-validate.yml         # Ready-to-enable GitHub Actions CI workflow definition
+├── .zenodo.json                             # Zenodo/InvenioRDM dataset metadata descriptor (upload_type: dataset)
 ├── CHECKSUMS.sha256                         # SHA-256 cryptographic manifest for all 18 data files
 ├── CODEBOOK.md                              # Complete variable dictionary across all 9 tables
 ├── METHODOLOGY.md                           # Formal Data Descriptor (external validity, CIPSEA, formulas, caveats)
@@ -159,7 +160,7 @@ Published under [**Creative Commons Attribution 4.0 International (CC BY 4.0)**]
   title        = {{CompBond 2026 US Workers' Compensation, Surety Bond, Longitudinal BLS \& Oregon DCBS Open Datasets}},
   year         = {2026},
   month        = dec,
-  version      = {2026.12.2},
+  version      = {2026.12.3},
   publisher    = {Prepflora Ltd (CompBond)},
   license      = {CC-BY-4.0},
   url          = {https://github.com/Re-Min/compbond-open-data}
@@ -167,7 +168,7 @@ Published under [**Creative Commons Attribution 4.0 International (CC BY 4.0)**]
 ```
 
 ### APA
-> CompBond Research Desk (Prepflora Ltd). (2026). *CompBond 2026 US Workers' Compensation, Surety Bond, Longitudinal BLS & Oregon DCBS Open Datasets* (Version 2026.12.2) [Data set]. GitHub. https://github.com/Re-Min/compbond-open-data (Canonical reference: https://compbond.com/methodology)
+> CompBond Research Desk (Prepflora Ltd). (2026). *CompBond 2026 US Workers' Compensation, Surety Bond, Longitudinal BLS & Oregon DCBS Open Datasets* (Version 2026.12.3) [Data set]. GitHub. https://github.com/Re-Min/compbond-open-data (Canonical reference: https://compbond.com/methodology)
 
 ---
 

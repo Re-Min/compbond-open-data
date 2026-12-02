@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use these datasets in academic research, journalism, actuarial modeling, or software, please cite this release using the metadata below."
 title: "CompBond 2026 US Workers' Compensation, Surety Bond, Longitudinal BLS & Oregon DCBS Open Datasets"
-version: "2026.12.2"
+version: "2026.12.3"
 date-released: "2026-12-02"
 license: "CC-BY-4.0"
 license-url: "https://creativecommons.org/licenses/by/4.0/"

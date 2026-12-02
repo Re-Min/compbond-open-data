@@ -4,6 +4,14 @@ All notable factual corrections, new official datasets, statutory updates, and s
 
 ---
 
+## [v2026.12.3] — 2026-12-02 (Zenodo Archival Metadata & DOI Minting Release — Schema `2.1.0`)
+
+### Added
+- Added publication-grade **`.zenodo.json`** archive descriptor at repository root so Zenodo's InvenioRDM GitHub harvester classifies the release explicitly as `upload_type: "dataset"` (rather than defaulting to `"software"`), with full scholarly HTML abstract, CC BY 4.0 license (`cc-by-4.0`), author affiliations, 15 academic keywords, and persistent `related_identifiers` links to CompBond Methodology, the 2026 50-State Cost Index report, and Oregon DCBS Report `440-2083`.
+- Zero modifications to the 9 canonical datasets (all 18 CSV/JSON SHA-256 digests remain byte-for-byte identical to `v2026.12.2`).
+
+---
+
 ## [v2026.12.2] — 2026-12-02 (Publication-Grade Longitudinal Panel, External Validity & Micro-Audit Release — Schema `2.1.0`)
 
 ### Added — Three New Official Empirical Datasets (Corpus Expanded from 6 → 9 Tables, 259 → 798 Records)
