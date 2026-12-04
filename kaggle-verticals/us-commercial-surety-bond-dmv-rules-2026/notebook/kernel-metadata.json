@@ -1,0 +1,23 @@
+{
+  "id": "compbond/us-50-state-surety-bond-contractor-dmv-analysis",
+  "title": "US 50-State Surety Bond, Contractor & DMV Analysis",
+  "code_file": "us-surety-bond-contractor-dmv-regulatory-analysis.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "business",
+    "economics",
+    "government",
+    "law"
+  ],
+  "dataset_sources": [
+    "compbond/us-commercial-surety-bond-dmv-rules-2026"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

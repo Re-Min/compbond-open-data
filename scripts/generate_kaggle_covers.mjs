@@ -430,9 +430,189 @@ function renderToPng(svg, outPath) {
   }
 }
 
+function buildVertical3Cover() {
+  const pkg = path.join(ROOT, "kaggle-verticals", "us-commercial-surety-bond-dmv-rules-2026");
+  const t1 = readCsv(path.join(pkg, "state-contractor-license-bonds-2026.csv"));
+  const t2 = readCsv(path.join(pkg, "state-auto-dealer-bonds-dmv-2026.csv"));
+  const t3 = readCsv(path.join(pkg, "state-dmv-bonded-title-rules-2026.csv"));
+  const t4 = readCsv(path.join(pkg, "federal-commercial-surety-statutes-2026.csv"));
+
+  const cMap = Object.fromEntries(t1.map((r) => [r.state_code, r]));
+  const dMap = Object.fromEntries(t2.map((r) => [r.state_code, r]));
+
+  const fixedC = t1
+    .filter((r) => r.is_percentage_based_bond === "false")
+    .map((r) => Number(r.contractor_bond_baseline_usd))
+    .sort((a, b) => a - b);
+  const allD = t2.map((r) => Number(r.dealer_bond_baseline_usd)).sort((a, b) => a - b);
+  const median = (arr) => {
+    const m = Math.floor(arr.length / 2);
+    return arr.length % 2 ? arr[m] : (arr[m - 1] + arr[m]) / 2;
+  };
+  const medC = median(fixedC);
+  const medD = median(allD);
+
+  const dealerGtC = t1.filter(
+    (r) =>
+      r.is_percentage_based_bond === "false" &&
+      Number(dMap[r.state_code].dealer_bond_baseline_usd) > Number(r.contractor_bond_baseline_usd)
+  ).length;
+  const dealerGtPct = ((dealerGtC / fixedC.length) * 100).toFixed(1);
+  const btOffered = t3.filter((r) => r.bonded_title_offered === "true").length;
+  const bt15 = t3.filter((r) => r.title_regime_category === "standard_1_5x").length;
+  const bt20 = t3.filter((r) => r.title_regime_category === "strict_2_0x").length;
+
+  const pickStates = [
+    ["HI", "Hawaii (HI)"],
+    ["AZ", "Arizona (AZ)"],
+    ["NV", "Nevada (NV)"],
+    ["UT", "Utah (UT)"],
+    ["CA", "California (CA)"],
+    ["WA", "Washington (WA)"],
+  ];
+  const rows = [
+    ...pickStates.map(([code, label]) => ({
+      label,
+      dealer: Number(dMap[code].dealer_bond_baseline_usd) / 1000,
+      contractor: Number(cMap[code].contractor_bond_baseline_usd) / 1000,
+      isBench: false,
+    })),
+    {
+      label: "50-State Median",
+      dealer: medD / 1000,
+      contractor: medC / 1000,
+      isBench: true,
+    },
+  ];
+
+  const p = { left: 190, right: 598, top: 204, bottom: 484, maxV: 110 };
+  const sx = (v) => p.left + (v / p.maxV) * (p.right - p.left);
+  const rowH = (p.bottom - p.top) / rows.length;
+
+  const kpis = [
+    {
+      tag: "DEALER > CONTRACTOR",
+      val: `${dealerGtPct}%`,
+      sub: `${dealerGtC} of 49 Fixed-USD States`,
+      meta: "Median Ratio: 2.5× (ρ = +0.38)",
+      col: T.vermilion,
+      tint: T.vermilionTint,
+    },
+    {
+      tag: "CONTRACTOR SCOPE",
+      val: "H = 18.4",
+      sub: "Governance Split (p = 0.0001)",
+      meta: "Local $10k · Statewide $15k",
+      col: T.navy,
+      tint: T.navyTint,
+    },
+    {
+      tag: "DMV BONDED TITLES",
+      val: `${btOffered} / 50`,
+      sub: `${btOffered * 2}% Statutory (12 Court-Only)`,
+      meta: `${bt15} at 1.5× · ${bt20} at 2.0× · CA 1×`,
+      col: T.teal,
+      tint: T.tealTint,
+    },
+    {
+      tag: "FEDERAL SURETY RULES",
+      val: `${t4.length} Rules`,
+      sub: "2-Day to 90-Day Clocks",
+      meta: "FMCSA · ERISA · CBP · SBA",
+      col: T.ochre,
+      tint: T.ochreTint,
+    },
+  ];
+
+  const bodySvg = `
+    <!-- Panel A: Auto Dealer vs Contractor Statutory Baselines (x=36..732, y=148..534) -->
+    <rect x="36" y="148" width="696" height="386" fill="${T.canvas}" stroke="${T.grid}" stroke-width="1.2" />
+    <text x="52" y="172" class="ptag">STATUTORY ENTRY BASELINE PENAL SUMS ($K USD): AUTO DEALER VS. CONTRACTOR</text>
+
+    <!-- Inline Legend -->
+    <g transform="translate(362, 181)">
+      <rect x="0" y="0" width="13" height="10" fill="${T.navy}" />
+      <text x="18" y="9" class="sans" font-size="11.5" font-weight="600" fill="${T.inkSecondary}">Auto Dealer Baseline</text>
+      <rect x="160" y="0" width="13" height="10" fill="${T.teal}" />
+      <text x="178" y="9" class="sans" font-size="11.5" font-weight="600" fill="${T.inkSecondary}">Contractor License Baseline</text>
+    </g>
+
+    <!-- X Gridlines -->
+    ${[0, 25, 50, 75, 100]
+      .map((t) => {
+        const x = sx(t);
+        return `
+          <line x1="${x.toFixed(1)}" y1="${p.top}" x2="${x.toFixed(1)}" y2="${p.bottom}" stroke="${t === 0 ? T.ink : T.grid}" stroke-width="${t === 0 ? "1.4" : "0.9"}" />
+          <text x="${x.toFixed(1)}" y="${p.bottom + 18}" text-anchor="middle" class="mono" font-size="11" fill="${T.inkMuted}">$${t}k</text>
+        `;
+      })
+      .join("")}
+    <!-- National Dealer Median Dashed Reference ($50k) -->
+    <line x1="${sx(medD / 1000).toFixed(1)}" y1="${p.top}" x2="${sx(medD / 1000).toFixed(1)}" y2="${p.bottom}" stroke="${T.inkRule}" stroke-width="1.2" stroke-dasharray="4 3" />
+
+    <!-- Grouped Horizontal Bars -->
+    ${rows
+      .map((r, i) => {
+        const cy = p.top + (i + 0.5) * rowH;
+        const wD = sx(r.dealer) - p.left;
+        const wC = sx(r.contractor) - p.left;
+        const maxRight = Math.max(p.left + wD, p.left + wC);
+        const ratio = (r.dealer / r.contractor).toFixed(1);
+        return `
+          ${r.isBench ? `<rect x="44" y="${(cy - rowH / 2 + 2).toFixed(1)}" width="678" height="${(rowH - 4).toFixed(1)}" fill="${T.paper}" />` : ""}
+          <text x="${p.left - 12}" y="${(cy + 4).toFixed(1)}" text-anchor="end" class="sans" font-size="12.5" font-weight="${r.isBench ? "700" : "600"}" fill="${r.isBench ? T.inkRule : T.ink}">${esc(r.label)}</text>
+          <rect x="${p.left}" y="${(cy - 11.5).toFixed(1)}" width="${wD.toFixed(1)}" height="10.5" fill="${r.isBench ? T.inkRule : T.navy}" />
+          <rect x="${p.left}" y="${(cy + 1).toFixed(1)}" width="${wC.toFixed(1)}" height="10.5" fill="${r.isBench ? T.ochre : T.teal}" />
+          <rect x="${(maxRight + 6).toFixed(1)}" y="${(cy - 9).toFixed(1)}" width="148" height="18" fill="${r.isBench ? T.paper : T.canvas}" />
+          <text x="${(maxRight + 10).toFixed(1)}" y="${(cy + 4).toFixed(1)}" class="mono" font-size="11.5">
+            <tspan font-weight="700" fill="${T.ink}">$${r.dealer}k / $${r.contractor}k</tspan>
+            <tspan fill="${T.inkMuted}"> (${ratio}×)</tspan>
+          </text>
+        `;
+      })
+      .join("")}
+    <line x1="${p.left}" y1="${p.bottom}" x2="${p.right}" y2="${p.bottom}" stroke="${T.ink}" stroke-width="1.4" />
+    <text x="${((p.left + p.right) / 2).toFixed(1)}" y="${p.bottom + 38}" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="${T.inkSecondary}">Statutory Penal Sum ($K USD) · Ceilings reach $1M Contractor (NC) &amp; $300k Dealer (MD)</text>
+
+    <!-- Panel B: 2x2 Booktabs Empirical Proof Grid (x=750..1164, y=148..534) -->
+    ${kpis
+      .map((k, idx) => {
+        const col = idx % 2;
+        const row = Math.floor(idx / 2);
+        const bx = 750 + col * 212;
+        const by = 148 + row * 199;
+        return `
+          <rect x="${bx}" y="${by}" width="202" height="187" fill="${T.canvas}" stroke="${T.grid}" stroke-width="1.2" />
+          <rect x="${bx}" y="${by}" width="202" height="5" fill="${k.col}" />
+          <rect x="${bx + 12}" y="${by + 16}" width="178" height="22" fill="${k.tint}" />
+          <text x="${bx + 20}" y="${by + 31}" class="mono" font-size="9.8" font-weight="700" fill="${k.col}">${esc(k.tag)}</text>
+          <text x="${bx + 16}" y="${by + 96}" class="mono" font-size="27.5" font-weight="700" fill="${T.ink}">${esc(k.val)}</text>
+          <line x1="${bx + 16}" y1="${by + 118}" x2="${bx + 186}" y2="${by + 118}" stroke="${T.grid}" stroke-width="1" />
+          <text x="${bx + 16}" y="${by + 141}" class="sans" font-size="12" font-weight="700" fill="${T.inkSecondary}">${esc(k.sub)}</text>
+          <text x="${bx + 16}" y="${by + 162}" class="mono" font-size="9.4" fill="${T.inkMuted}">${esc(k.meta)}</text>
+        `;
+      })
+      .join("")}
+  `;
+
+  return renderCoverShell({
+    kicker: "CompBond Open Data · Zenodo DOI 10.5281/zenodo.24745495",
+    badge: "168 ROWS · 106 COLS · 50 STATES",
+    title: "US Surety Bond, Contractor & DMV Title Data (2026)",
+    subtitle: "50-State Contractor License & Auto Dealer Bonds · DMV Bonded Title Regimes · 18 Federal Commercial Surety Statutes",
+    bodySvg,
+    footerLeft: "Sources: 50-State Contractor Boards, DMV/DOR Bond Forms & eCFR (49 CFR § 387.307, 29 CFR § 2520.104-46, 19 CFR § 113.13)",
+    footerRight: "compbond.com/bonds · SHA-256 Verified · CC BY-SA 4.0",
+  });
+}
+
 renderToPng(
   buildVertical2Cover(),
   path.join(ROOT, "kaggle-verticals", "us-workplace-safety-wages-osha-panel", "dataset-cover.png")
+);
+renderToPng(
+  buildVertical3Cover(),
+  path.join(ROOT, "kaggle-verticals", "us-commercial-surety-bond-dmv-rules-2026", "dataset-cover.png")
 );
 renderToPng(
   buildFlagshipCover(),

@@ -135,9 +135,15 @@ compbond-open-data/
 │   ├── compbond_academic.mplstyle           # Hybrid Journal Paper (#FAF9F6/#FFFFFF, Booktabs, Okabe-Ito)
 │   └── cavs2_mpl.py                         # 95% OLS CI ribbons, HC3 SEs, marginal rugs & Booktabs plates
 ├── assets/                                  # 2400x1200 @2x CAVS 2.0 Kaggle flagship dataset cover
+├── kaggle-verticals/                        # Standalone vertical Kaggle datasets + 4-plate CAVS 2.0 notebooks
+│   ├── us-workplace-safety-wages-osha-panel/       # Vertical #2: BLS QCEW/SOII, Oregon DCBS & WC adequacy (791 rows, 91 cols)
+│   └── us-commercial-surety-bond-dmv-rules-2026/   # Vertical #3: 50-state contractor, auto dealer, DMV bonded title & federal surety (168 rows, 106 cols)
 ├── scripts/validate_datasets.py             # Zero-dependency automated QA, parity, CIPSEA & OSHA validator
 ├── scripts/generate_kaggle_covers.mjs       # Live CSV-driven CAVS 2.0 Kaggle cover renderer (@2x Retina)
-├── scripts/build_kaggle_notebook.py         # Reproducible builder for 4-plate (8-panel) Kaggle notebook
+├── scripts/build_kaggle_notebook.py         # Reproducible builder for Vertical #2 4-plate (8-panel) Kaggle notebook
+├── scripts/build_surety_kaggle_notebook.py  # Reproducible builder for Vertical #3 4-plate (8-panel) Kaggle notebook
+├── scripts/build_surety_regulatory_vertical.mjs    # 1NF compiler for Vertical #3 50-state surety & DMV tables
+├── scripts/publish_surety_regulatory_kaggle.py     # Automated Kaggle publisher & 106-col schema sync for Vertical #3
 ├── examples/analyze_2026_benchmarks.py      # Reproducible econometric & external-validity analysis script
 ├── docs/github-actions-validate.yml         # Ready-to-enable GitHub Actions CI workflow definition
 ├── .zenodo.json                             # Zenodo/InvenioRDM dataset metadata descriptor (upload_type: dataset)
