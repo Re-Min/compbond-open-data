@@ -92,9 +92,9 @@ def betainc_reg(a: float, b: float, x: float) -> float:
     return 1.0 - bt * _betacf(b, a, 1.0 - x) / b
 
 
-def student_t_two_tailed_p(t_stat: float, df: int) -> float:
-    """Exact two-tailed p-value for Student's t-distribution."""
-    if df <= 0:
+def student_t_two_tailed_p(t_stat: float, df: float) -> float:
+    """Exact two-tailed p-value for Student's t-distribution (supports continuous Satterthwaite df)."""
+    if df <= 0.0:
         return float("nan")
     if math.isinf(t_stat):
         return 0.0
@@ -171,7 +171,7 @@ def welch_t_test(a: list[float], b: list[float]) -> dict[str, float]:
     se2 = va / na + vb / nb
     t_stat = (ma - mb) / math.sqrt(se2)
     df = (se2 * se2) / ((va / na) ** 2 / (na - 1) + (vb / nb) ** 2 / (nb - 1))
-    p_val = student_t_two_tailed_p(t_stat, int(round(df)))
+    p_val = student_t_two_tailed_p(t_stat, df)
     return {
         "n_a": na,
         "mean_a": round(ma, 2),
@@ -179,9 +179,59 @@ def welch_t_test(a: list[float], b: list[float]) -> dict[str, float]:
         "mean_b": round(mb, 2),
         "diff_a_minus_b": round(ma - mb, 2),
         "welch_t": round(t_stat, 3),
-        "df_approx": round(df, 1),
+        "df_approx": round(df, 2),
         "p_value": p_val,
     }
+
+
+def hc3_bivariate(xs: list[float], ys: list[float]) -> dict[str, float]:
+    """Compute bivariate OLS with HC3 heteroskedasticity-robust SE and exact p-value."""
+    base = ols_and_corr(xs, ys)
+    n = len(xs)
+    mx = sum(xs) / n
+    sxx = sum((x - mx) ** 2 for x in xs)
+    b0, b1 = base["ols_intercept"], base["ols_slope"]
+    resids = [y - (b0 + b1 * x) for x, y in zip(xs, ys)]
+    h_vals = [1.0 / n + ((x - mx) ** 2) / sxx for x in xs]
+    hc3_num = sum(((x - mx) ** 2) * ((e / (1.0 - h)) ** 2) for x, e, h in zip(xs, resids, h_vals))
+    se_hc3 = math.sqrt(hc3_num) / sxx
+    t_hc3 = b1 / se_hc3
+    p_hc3 = student_t_two_tailed_p(t_hc3, float(n - 2))
+    base["hc3_t"] = round(t_hc3, 3)
+    base["hc3_p"] = p_hc3
+    return base
+
+
+def mann_whitney_u(a: list[float], b: list[float]) -> dict[str, float]:
+    """Two-sample Mann-Whitney U test with tie correction."""
+    from collections import Counter
+    na, nb = len(a), len(b)
+    comb = a + b
+    rk = midranks(comb)
+    u_a = sum(rk[:na]) - na * (na + 1) / 2.0
+    mu = na * nb / 2.0
+    n_tot = na + nb
+    tc = sum(t ** 3 - t for t in Counter(comb).values())
+    sigma = math.sqrt((na * nb / 12.0) * ((n_tot + 1) - tc / (n_tot * (n_tot - 1))))
+    z = (u_a - mu) / sigma
+    p = math.erfc(abs(z) / math.sqrt(2.0))
+    return {"u_stat": round(u_a, 1), "z_stat": round(z, 3), "p_value": p}
+
+
+def kruskal_wallis_3(groups: list[list[float]]) -> dict[str, float]:
+    """Kruskal-Wallis H test for k=3 independent groups (chi-square df=2)."""
+    vals = [x for g in groups for x in g]
+    rk = midranks(vals)
+    n_tot = len(vals)
+    pos = 0
+    h_sum = 0.0
+    for g in groups:
+        rs = sum(rk[pos : pos + len(g)])
+        h_sum += (rs * rs) / len(g)
+        pos += len(g)
+    h_stat = (12.0 / (n_tot * (n_tot + 1))) * h_sum - 3.0 * (n_tot + 1)
+    p_val = math.exp(-h_stat / 2.0)
+    return {"h_stat": round(h_stat, 3), "df": 2, "p_value": p_val}
 
 
 def load_csv(filename: str) -> list[dict[str, str]]:
@@ -225,7 +275,7 @@ def run_qa_audit() -> dict:
 
     # 2. Load & verify exact table dimensions
     expected_dims = {
-        "bls-soii-46-naics-injury-panel-2021-2025.csv": (230, 19),
+        "bls-soii-46-naics-injury-panel-2021-2025.csv": (230, 20),
         "bls-qcew-51-jurisdiction-panel-2019-2026.csv": (408, 25),
         "state-wage-inflation-and-wc-adequacy-2019-2026.csv": (51, 28),
         "oregon-dcbs-wc-rate-ranking-2024.csv": (51, 16),
@@ -321,25 +371,35 @@ def run_qa_audit() -> dict:
                 if r[col] == "":
                     errors.append(f"Non-suppressed QCEW row has empty {col}: {r['state_code']} {r['year']}")
 
-    # 7. Cross-section arithmetic & DC null-cleanliness audit
+    # 7. Cross-section arithmetic, string parity & DC null-cleanliness audit
     dc_rows = [r for r in cross if r["state_code"] == "DC"]
     state_rows = [r for r in cross if r["state_code"] != "DC"]
+    oregon_by_sc = {r["state_code"]: r for r in oregon}
     if len(dc_rows) != 1 or len(state_rows) != 50:
         errors.append("Cross-section must contain exactly 50 states + DC")
+    leaf_rows = [r for r in soii if r["is_leaf_industry"] == "true"]
+    if len(leaf_rows) != 215:
+        errors.append(f"Expected 215 leaf industry-year rows (43 leaves x 5 yrs), got {len(leaf_rows)}")
     for r in cross:
         s19 = float(r["saww_2019_annual_usd"])
         s25 = float(r["saww_2025_annual_usd"])
+        s26 = float(r["saww_2026_q1_usd"])
         exp_cum = round(((s25 - s19) / s19) * 100.0, 2)
         exp_cagr = round((((s25 / s19) ** (1.0 / 6.0)) - 1.0) * 100.0, 2)
         if abs(float(r["saww_6yr_cum_growth_pct"]) - exp_cum) > 0.02:
             errors.append(f"6yr growth mismatch for {r['state_code']}")
         if abs(float(r["saww_6yr_cagr_pct"]) - exp_cagr) > 0.02:
             errors.append(f"6yr CAGR mismatch for {r['state_code']}")
+        if r["oregon_dcbs_2024_index_usd"] != oregon_by_sc[r["state_code"]]["index_rate_per_100_payroll_usd"]:
+            errors.append(f"DCBS 2-decimal format mismatch for {r['state_code']}")
         if r["state_code"] != "DC":
             ttd = float(r["max_weekly_ttd_exact_usd"])
-            exp_adeq = round((ttd / s25) * 100.0, 1)
-            if abs(float(r["ttd_to_saww_2025_annual_pct"]) - exp_adeq) > 0.11:
-                errors.append(f"TTD adequacy mismatch for {r['state_code']}")
+            exp_adeq_25 = round((ttd / s25) * 100.0, 1)
+            exp_adeq_26 = round((ttd / s26) * 100.0, 1)
+            if abs(float(r["ttd_to_saww_2025_annual_pct"]) - exp_adeq_25) > 1e-6:
+                errors.append(f"TTD 2025 adequacy mismatch for {r['state_code']}")
+            if abs(float(r["ttd_to_saww_2026_q1_pct"]) - exp_adeq_26) > 1e-6:
+                errors.append(f"TTD 2026 Q1 adequacy mismatch for {r['state_code']}")
 
     return {
         "passed": len(errors) == 0,
@@ -676,6 +736,47 @@ def run_econometrics(tables: dict[str, list[dict[str, str]]]) -> dict:
             "h6_q1_bonus_distortion_top5": q1_spikes_sorted[:5],
             "h6_q1_bonus_distortion_median_pct": round(statistics.median(x["q1_vs_2025_pct"] for x in q1_spikes), 2),
         },
+        "module_e_peer_review_robustness": {
+            "soii_leaves_43_freq_vs_sev_hc3": hc3_bivariate(
+                [float(r["trc_rate_per_100_fte"]) for r in soii_2025_ind if r["is_leaf_industry"] == "true"],
+                [float(r["severity_share_dart_of_trc_pct"]) for r in soii_2025_ind if r["is_leaf_industry"] == "true"],
+            ),
+            "soii_leave3out_40_freq_vs_sev_hc3": hc3_bivariate(
+                [float(r["trc_rate_per_100_fte"]) for r in soii_2025_ind if r["is_leaf_industry"] == "true" and r["naics_code"] not in ("492", "481", "6221")],
+                [float(r["severity_share_dart_of_trc_pct"]) for r in soii_2025_ind if r["is_leaf_industry"] == "true" and r["naics_code"] not in ("492", "481", "6221")],
+            ),
+            "panel_fe_43_leaves_trc_trend": (lambda by_c: (lambda slopes: (lambda b, se: {
+                "n_obs": len(slopes) * 5, "n_clusters": len(slopes),
+                "beta_per_year": round(b, 4), "cluster_se": round(se, 4),
+                "t_stat": round(b / se, 3), "p_value": student_t_two_tailed_p(b / se, float(len(slopes) - 1)),
+            })(sum(slopes) / len(slopes), math.sqrt(statistics.variance(slopes) / len(slopes))))(
+                [sum((yr - 2023.0) * (val - sum(v for _, v in pts) / 5.0) for yr, val in pts) / 10.0 for pts in by_c.values()]
+            ))({code: [(int(r["year"]), float(r["trc_rate_per_100_fte"])) for r in soii if r["naics_code"] == code] for code in sorted({r["naics_code"] for r in soii if r["is_leaf_industry"] == "true"})}),
+            "panel_fe_43_leaves_dart_trend": (lambda by_c: (lambda slopes: (lambda b, se: {
+                "n_obs": len(slopes) * 5, "n_clusters": len(slopes),
+                "beta_per_year": round(b, 4), "cluster_se": round(se, 4),
+                "t_stat": round(b / se, 3), "p_value": student_t_two_tailed_p(b / se, float(len(slopes) - 1)),
+            })(sum(slopes) / len(slopes), math.sqrt(statistics.variance(slopes) / len(slopes))))(
+                [sum((yr - 2023.0) * (val - sum(v for _, v in pts) / 5.0) for yr, val in pts) / 10.0 for pts in by_c.values()]
+            ))({code: [(int(r["year"]), float(r["dart_rate_per_100_fte"])) for r in soii if r["naics_code"] == code] for code in sorted({r["naics_code"] for r in soii if r["is_leaf_industry"] == "true"})}),
+            "construction_premium_50_states_excl_dc_hc3": hc3_bivariate(
+                [float(r["saww_2025_annual_usd"]) for r in states],
+                [float(r["construction_wage_premium_ratio_2024"]) for r in states],
+            ),
+            "spendable_vs_gross_mwu": mann_whitney_u(
+                [float(r["ttd_to_saww_2025_annual_pct"]) for r in spendable],
+                [float(r["ttd_to_saww_2025_annual_pct"]) for r in gross],
+            ),
+            "spendable_vs_gross_excl_ia_welch": welch_t_test(
+                [float(r["ttd_to_saww_2025_annual_pct"]) for r in spendable if r["state_code"] != "IA"],
+                [float(r["ttd_to_saww_2025_annual_pct"]) for r in gross],
+            ),
+            "bureau_regimes_kruskal_wallis": kruskal_wallis_3([
+                [float(r["ttd_to_saww_2025_annual_pct"]) for r in by_bureau["Monopolistic State Fund"]],
+                [float(r["ttd_to_saww_2025_annual_pct"]) for r in by_bureau["NCCI"]],
+                [float(r["ttd_to_saww_2025_annual_pct"]) for r in by_bureau["Independent Bureau"]],
+            ]),
+        },
     }
 
 
@@ -778,6 +879,25 @@ def print_report(qa: dict, econ: dict) -> None:
     for x in md["h6_q1_bonus_distortion_top5"]:
         print(f"  {x['state_code']} ({x['state_name']}): ${x['saww_2025_usd']} -> ${x['saww_2026_q1_usd']} "
               f"(+{x['q1_vs_2025_pct']}%, TTD adeq shift={x['adeq_compression_pp']} pp)")
+
+    me = econ["module_e_peer_review_robustness"]
+    print("\n--- MODULE E: PEER-REVIEW ROBUSTNESS, PANEL FE & SENSITIVITY SUITE ---")
+    l43 = me["soii_leaves_43_freq_vs_sev_hc3"]
+    l40 = me["soii_leave3out_40_freq_vs_sev_hc3"]
+    print(f"  Non-overlapping 43 NAICS leaves (excl. 238, 2381): r={l43['pearson_r']:+.4f}, HC3 t={l43['hc3_t']:+.3f} (p={fmt_p(l43['hc3_p'])})")
+    print(f"  Leave-3-Out 40 NAICS (excl. 492, 481, 6221)      : r={l40['pearson_r']:+.4f}, HC3 t={l40['hc3_t']:+.3f} (p={fmt_p(l40['hc3_p'])})")
+    fet = me["panel_fe_43_leaves_trc_trend"]
+    fed = me["panel_fe_43_leaves_dart_trend"]
+    print(f"  Within-Industry Panel FE Trend (TRC, N={fet['n_obs']}, G={fet['n_clusters']}): beta={fet['beta_per_year']:+.4f}/yr (cluster SE={fet['cluster_se']}, t={fet['t_stat']:+.3f}, p={fmt_p(fet['p_value'])})")
+    print(f"  Within-Industry Panel FE Trend (DART, N={fed['n_obs']}, G={fed['n_clusters']}): beta={fed['beta_per_year']:+.4f}/yr (cluster SE={fed['cluster_se']}, t={fed['t_stat']:+.3f}, p={fmt_p(fed['p_value'])})")
+    c50 = me["construction_premium_50_states_excl_dc_hc3"]
+    print(f"  Construction Wage Premium (50 states excl. DC)   : r={c50['pearson_r']:+.4f}, HC3 t={c50['hc3_t']:+.3f} (p={fmt_p(c50['hc3_p'])})")
+    mwu = me["spendable_vs_gross_mwu"]
+    wia = me["spendable_vs_gross_excl_ia_welch"]
+    kw = me["bureau_regimes_kruskal_wallis"]
+    print(f"  Spendable vs Gross (Mann-Whitney U, n=50)        : U={mwu['u_stat']}, z={mwu['z_stat']:+.3f}, p={fmt_p(mwu['p_value'])}")
+    print(f"  Spendable vs Gross (excl. IA 199.1%, n=49 Welch) : {wia['mean_a']}% vs {wia['mean_b']}% (diff={wia['diff_a_minus_b']:+.2f} pp, t={wia['welch_t']}, df={wia['df_approx']}, p={fmt_p(wia['p_value'])})")
+    print(f"  Rating Regimes (Kruskal-Wallis H, n=50)          : H={kw['h_stat']}, df={kw['df']}, p={fmt_p(kw['p_value'])}")
 
 
 def main() -> int:

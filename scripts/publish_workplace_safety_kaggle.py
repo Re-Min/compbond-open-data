@@ -55,12 +55,13 @@ DATA_FILES = [
 
 COVER_IMAGE = "dataset-cover.png"
 
-# Scholarly column-level metadata (all 88 columns across 4 CSVs)
+# Scholarly column-level metadata (all 89 columns across 4 CSVs)
 COLUMN_SCHEMAS: dict[str, tuple[str, list[tuple[str, str, str]]]] = {
     "bls-soii-46-naics-injury-panel-2021-2025.csv": (
-        "Balanced 5-year panel (2021-2025) of official U.S. Bureau of Labor Statistics Survey of Occupational Injuries and Illnesses (SOII) incidence rates across 46 private-sector NAICS industries spanning 10 supersectors (230 rows x 19 cols). Enforces OSHA monotonicity (0 <= DAFW <= DART <= TRC) with 1 transparent BLS reliability-suppressed cell (NAICS 238320, 2022 DAFW) preserved as null.",
+        "Balanced 5-year panel (2021-2025) of official U.S. Bureau of Labor Statistics Survey of Occupational Injuries and Illnesses (SOII) incidence rates across 46 private-sector NAICS industries spanning 10 supersectors (230 rows x 20 cols). Includes explicit is_leaf_industry hierarchy flag (43 strictly non-overlapping leaves vs. 3 aggregates: 000000, 238, 2381) and enforces OSHA monotonicity (0 <= DAFW <= DART <= TRC) with 1 transparent BLS reliability-suppressed cell (NAICS 238320, 2022 DAFW) preserved as null.",
         [
             ("naics_code", "string", "NAICS industry code (3- to 6-digit, plus '000000' for the U.S. All Private Industry benchmark)."),
+            ("is_leaf_industry", "boolean", "True for the 43 strictly non-overlapping leaf NAICS industries; False for aggregate parent codes ('000000' U.S. Benchmark, '238' Specialty Trade Contractors, and '2381' Foundation/Structure/Exterior) to prevent double-counting in cross-industry regressions."),
             ("bls_supersector_code", "string", "3-character BLS SOII supersector code (000, NRM, CON, MFG, TTU, FIA, PBS, EHS, LEH, OTS)."),
             ("supersector_name", "string", "Official BLS supersector title corresponding to bls_supersector_code."),
             ("bls_industry_code", "string", "Zero-padded 6-character BLS industry code embedded in official SOII series identifiers."),
@@ -82,7 +83,7 @@ COLUMN_SCHEMAS: dict[str, tuple[str, list[tuple[str, str, str]]]] = {
         ],
     ),
     "bls-qcew-51-jurisdiction-panel-2019-2026.csv": (
-        "Balanced longitudinal BLS Quarterly Census of Employment and Wages (QCEW) panel covering all 50 U.S. states plus the District of Columbia across 8 periods (annual 2019-2025 and 2026 Q1; 408 rows x 25 cols). Tracks all-industry covered payroll/wages and NAICS 23 Construction with 27 federal CIPSEA disclosure_code='N' suppressions faithfully coded as null.",
+        "Balanced longitudinal BLS Quarterly Census of Employment and Wages (QCEW) panel covering all 50 U.S. states plus the District of Columbia across 8 periods (finalized annual 2019-2025 + live 2026 Q1 Rev 1; 408 rows x 25 cols). Tracks all-industry covered payroll/wages and NAICS 23 Construction with 31 federal CIPSEA disclosure_code='N' suppressions (17 in 2025, 14 in 2026 Q1 Rev 1) faithfully coded as null.",
         [
             ("state_code", "string", "2-letter USPS jurisdiction postal abbreviation (AL-WY plus DC)."),
             ("state_fips", "string", "Zero-padded 2-digit U.S. Census FIPS code ('01'-'56'); primary geographic join key."),
@@ -98,7 +99,7 @@ COLUMN_SCHEMAS: dict[str, tuple[str, list[tuple[str, str, str]]]] = {
             ("total_covered_employment", "integer", "Annual average (or Q1 March) covered employment across all UI-covered industries."),
             ("total_covered_establishments", "integer", "Total count of UI-covered reporting business establishments."),
             ("total_covered_wages_usd", "integer", "Total covered aggregate wages paid in nominal USD during the reporting period."),
-            ("construction_disclosure_suppressed", "boolean", "True when BLS withheld NAICS 23 Construction metrics under federal CIPSEA confidentiality rules (disclosure_code='N'; 27 of 408 rows)."),
+            ("construction_disclosure_suppressed", "boolean", "True when BLS withheld NAICS 23 Construction metrics under federal CIPSEA confidentiality rules (disclosure_code='N'; 31 of 408 rows: 17 in 2025, 14 in 2026 Q1 Rev 1)."),
             ("construction_avg_weekly_wage_usd", "integer", "Private NAICS 23 Construction average weekly wage in nominal USD (null when CIPSEA-suppressed)."),
             ("construction_yoy_wage_chg_pct", "number", "Year-over-year percentage change in NAICS 23 Construction weekly wage (null when CIPSEA-suppressed)."),
             ("construction_employment", "integer", "Private NAICS 23 Construction covered employment (null when CIPSEA-suppressed)."),
@@ -237,65 +238,70 @@ def build_description() -> str:
 
 ## Abstract & Research Scope
 
-This research-grade relational dataset suite unites **four strictly First Normal Form (1NF), SHA-256 verified CSV tables (740 observations · 88 documented columns)** paired with an **executable 6-chart Kaggle replication notebook** (`compbond/us-workplace-safety-wages-osha-econometrics`) and a zero-dependency Python reproduction script (`analyze_workplace_safety_panel.py` on GitHub), designed for empirical work in **labor economics, occupational epidemiology, public health, actuarial science, and regional wage inequality**.
+This research-grade relational dataset suite unites **four strictly First Normal Form (1NF), SHA-256 verified CSV tables (740 observations · 89 documented columns)** paired with an **executable 6-chart Kaggle replication notebook** (`compbond/us-workplace-safety-wages-osha-econometrics`) and a zero-dependency Python reproduction script (`analyze_workplace_safety_panel.py` on GitHub), designed for empirical work in **labor economics, occupational epidemiology, public health, actuarial science, and regional wage inequality**.
 
 Specifically, the panel integrates:
-1. **Industry-Level Occupational Safety (`2021–2025`, 46 NAICS × 5 years = 230 rows)** pulled directly from the official U.S. Bureau of Labor Statistics **Survey of Occupational Injuries and Illnesses (BLS SOII Public API v1)** across 10 private-sector supersectors, capturing Total Recordable Cases (`TRC`), Days Away / Restricted / Transfer (`DART`), Days Away From Work (`DAFW`), derived disabling severity shares (`DART / TRC`), lost-workday shares (`DAFW / DART`), and NCCI class-code crosswalks.
-2. **State-Level Longitudinal Wages & Construction Labor Markets (`2019–2026 Q1`, 51 jurisdictions × 8 periods = 408 rows)** from the official **BLS Quarterly Census of Employment and Wages (QCEW)**, preserving federal CIPSEA confidentiality suppressions (`disclosure_code = 'N'`, 27 cells) explicitly as `null`.
-3. **Econometric Master Cross-Section (`51 jurisdictions × 28 cols`)** combining 6-year nominal wage inflation (`2019–2025` cumulative growth & CAGR), 2024 construction wage premiums (100% disclosed across all 51 jurisdictions), official **Oregon DCBS CY 2024** constant-mix workers' compensation cost rankings, institutional rating regimes (`NCCI`, `Independent Bureau`, `Monopolistic State Fund`), statutory wage bases (`gross_aww` vs `spendable_after_tax`), and exact-cent 2026 TTD/PPD statutory disability ceilings.
+1. **Industry-Level Occupational Safety (`2021–2025`, 46 NAICS × 5 years = 230 rows × 20 cols)** pulled directly from the official U.S. Bureau of Labor Statistics **Survey of Occupational Injuries and Illnesses (BLS SOII Public API v1)** across 10 private-sector supersectors, capturing Total Recordable Cases (`TRC`), Days Away / Restricted / Transfer (`DART`), Days Away From Work (`DAFW`), derived disabling severity shares (`DART / TRC`), lost-workday shares (`DAFW / DART`), explicit **`is_leaf_industry`** hierarchy flags (`43` non-overlapping leaves vs. `3` aggregate parents), and NCCI class-code crosswalks.
+2. **State-Level Longitudinal Wages & Construction Labor Markets (`2019–2026 Q1 Rev 1`, 51 jurisdictions × 8 periods = 408 rows × 25 cols)** from the official **BLS Quarterly Census of Employment and Wages (QCEW)** (synchronized to the December 2026 BLS QCEW Q1 Revision 1 release; **0/1,251** live upstream `.gov` discrepancies), preserving federal CIPSEA confidentiality suppressions (`disclosure_code = 'N'`, 31 cells) explicitly as `null`.
+3. **Econometric Master Cross-Section (`51 jurisdictions × 28 cols`)** combining 6-year nominal wage inflation (`2019–2025` cumulative growth & CAGR), 2024 construction wage premiums (100% disclosed across all 51 jurisdictions), official **Oregon DCBS CY 2024** constant-mix workers' compensation cost rankings, institutional rating regimes (`NCCI`, `Independent Bureau`, `Monopolistic State Fund`), statutory wage bases (`gross_aww` vs `spendable_after_tax`), and exact-cent 2026 TTD/PPD statutory disability ceilings (both adequacy ratios computed symmetrically from exact-cent statutory maximums).
 4. **External Validity Benchmark (`51 jurisdictions × 16 cols`)** reproducing verbatim Table 1 of **Oregon DCBS Report 440-2083 (CY 2024)**.
 
 Every geographic record includes standardized **2-digit U.S. Census FIPS (`01`–`56`)**, **ISO 3166-2 (`US-AL`–`US-WY`, `US-DC`)**, and **Census Region / Division** keys for frictionless SQL, DuckDB, Python (`pandas`/`polars`), or R (`tidyverse`) joins.
 
 ---
 
-## File Inventory (4 CSV Tables · 740 Rows · 88 Documented Columns)
+## File Inventory (4 CSV Tables · 740 Rows · 89 Documented Columns)
 
 | File | Rows | Cols | Primary Key | Scope & Official Provenance |
 | --- | --: | --: | --- | --- |
-| `bls-soii-46-naics-injury-panel-2021-2025.csv` | 230 | 19 | `(naics_code, year)` | 46 private-sector NAICS industries × 5 yrs (2021–2025), BLS SOII API v1 (`DAFW ≤ DART ≤ TRC` verified) |
-| `bls-qcew-51-jurisdiction-panel-2019-2026.csv` | 408 | 25 | `(state_fips, year)` | Balanced 50 states + DC × 8 periods (2019–2025 annual + 2026 Q1), BLS QCEW Open Data APIs |
-| `state-wage-inflation-and-wc-adequacy-2019-2026.csv` | 51 | 28 | `state_fips` | Regression-ready cross-section: 6-yr SAWW growth, 2024 construction wage premium, DCBS index & 2026 TTD adequacy |
+| `bls-soii-46-naics-injury-panel-2021-2025.csv` | 230 | 20 | `(naics_code, year)` | 46 private-sector NAICS industries × 5 yrs (2021–2025), BLS SOII API v1 (`is_leaf_industry` + `DAFW ≤ DART ≤ TRC` verified) |
+| `bls-qcew-51-jurisdiction-panel-2019-2026.csv` | 408 | 25 | `(state_fips, year)` | Balanced 50 states + DC × 8 periods (2019–2025 annual + live 2026 Q1 Rev 1), BLS QCEW Open Data APIs |
+| `state-wage-inflation-and-wc-adequacy-2019-2026.csv` | 51 | 28 | `state_fips` | Regression-ready cross-section: 6-yr SAWW growth, 2024 construction wage premium, DCBS index & exact-cent dual 2026 TTD adequacy |
 | `oregon-dcbs-wc-rate-ranking-2024.csv` | 51 | 16 | `state_fips` | Verbatim Table 1 of Oregon DCBS Report 440-2083 (CY 2024 & CY 2022 constant-mix rankings) |
 | `CHECKSUMS.sha256` | — | — | Hashes | SHA-256 verification digests for all four CSV tables |
 
 ---
 
-## Key Empirical Findings (100% Reproducible via `analyze_workplace_safety_panel.py`)
+## Key Empirical Findings & Peer-Review Robustness (`analyze_workplace_safety_panel.py`)
 
-### 1. Occupational Frequency–Severity Coupling & Logistics Outliers (`n = 45` Private NAICS, 2021–2025)
+### 1. Occupational Frequency–Severity Coupling & Panel Fixed-Effects Safety Trend (`2021–2025`)
 - Across the 45 non-benchmark private industries, **37 improved**, **2 remained flat**, and only **6 deteriorated** between 2021 and 2025 (U.S. All Private benchmark `TRC` fell **-14.8%**, from `2.7` to `2.3` per 100 FTE).
-- **Statistically significant frequency–severity coupling**: Higher-frequency industries also experience a significantly larger share of disabling (`DART`) injuries (**Pearson `r = +0.3956`**, **Spearman `ρ = +0.3221`**, `t = 2.824`, **`p = 0.0072`**).
-- **Logistics & Aviation Dominance**: **Trade, Transportation & Utilities (`TTU`, `n = 10`)** averages a **74.9%** disabling severity share (`DART / TRC`), led by **Warehousing & Storage (`NAICS 493`: 86.7%)**, **Air Transportation (`481`: 84.8%)**, and **Couriers & Messengers (`492`: 84.7%, highest 2025 TRC at `8.5`, surging `+19.7%` since 2021)**. By contrast, **General Hospitals (`6221`)** post high frequency (`TRC = 4.9`) yet the lowest disabling share among high-TRC sectors (**38.8%** `DART / TRC`).
-- **Largest 5-Year Safety Gains**: Poured Concrete Contractors (`238110`, `-46.2%`), Skilled Nursing Facilities (`6231`, `-43.2%`), Nonresidential Building Construction (`2362`, `-42.1%`), Drywall & Insulation (`238310`, `-38.2%`), and Food Manufacturing (`311`, `-35.4%`).
-- **All 6 Deteriorating Sectors (2021–2025)**: Painting Contractors (`238320`, `+29.4%`), Couriers & Messengers (`492`, `+19.7%`), Hotels & Motels (`721`, `+10.5%`), Air Transportation (`481`, `+8.2%`), Waste Management (`562`, `+6.5%`), and Automotive Repair (`8111`, `+5.3%`). See also [2021–2025 Workplace Injury Study](https://compbond.com/reports/us-workplace-injury-rates-bls-soii).
+- **Statistically significant frequency–severity coupling (robust to NAICS de-nesting, HC3 SEs & outlier removal)**:
+  - All 45 private NAICS: **Pearson `r = +0.3956`** (`OLS p = 0.0072`, `HC3 p = 0.0061`, `Spearman ρ = +0.3221`, `95% bootstrap CI [+0.034, +0.633]`).
+  - Strictly non-overlapping leaves (`is_leaf_industry = true`, `n = 43`, excluding nested parent aggregates `238` & `2381`): **`r = +0.3973`**, **`HC3 t = +2.894` (`p = 0.0061`)**.
+  - Leave-3-out sensitivity (`n = 40`, additionally dropping Couriers `492`, Air Transportation `481`, and Hospitals `6221`): **`r = +0.3364`**, **`HC3 t = +2.232` (`p = 0.0316`)**.
+- **Within-Industry Panel Fixed-Effects Trend (`N = 215`, `G = 43` non-overlapping clusters, Arellano cluster-robust SEs)**:
+  - Secular decline of **`-0.1826` TRC cases/100 FTE per year** (`cluster SE = 0.0395`, `t = -4.623`, **`p = 3.59e-05`**) and **`-0.1428` DART cases/100 FTE per year** (`cluster SE = 0.0369`, `t = -3.866`, **`p = 3.77e-04`**).
+- **Logistics & Aviation Dominance**: **Trade, Transportation & Utilities (`TTU`, `n = 10`)** averages a **74.9%** disabling severity share (`DART / TRC`), led by **Warehousing & Storage (`NAICS 493`: 86.7%)**, **Air Transportation (`481`: 84.8%)**, and **Couriers & Messengers (`492`: 84.7%, highest 2025 TRC at `8.5`, surging `+19.7%` since 2021)**. By contrast, **General Hospitals (`6221`)** post high frequency (`TRC = 4.9`) yet only **38.8%** `DART / TRC`. See also [2021–2025 Workplace Injury Study](https://compbond.com/reports/us-workplace-injury-rates-bls-soii).
 
 ### 2. Post-2019 State Wage Inflation & Absence of Inter-State β-Convergence (`n = 51`, 2019–2025)
-- Mean nominal SAWW across all 51 jurisdictions climbed **+32.92%** (`$1,059.9/wk` → `$1,408.1/wk`, **+4.85% CAGR**), rising further to `$1,513.7/wk` in `2026 Q1`.
-- **No statistically significant neoclassical β-convergence**: Regressing 6-year cumulative SAWW growth on `ln(SAWW_2019)` yields **`r = -0.1059`**, **`ρ = -0.1741`**, slope `-2.53`, `t = -0.746`, **`p = 0.4594`**. High-wage **Washington (`WA`, +43.27%)** led the nation alongside fast-growing Mountain West and Sunbelt states (`ID +41.01%`, `FL +40.60%`, `MT +40.09%`, `ME +39.47%`), whereas energy-exposed states lagged (`ND +25.00%`, `OK +26.95%`, `WY +27.42%`, `LA +27.95%`, `NJ +28.11%`).
+- Mean nominal SAWW across all 51 jurisdictions climbed **+32.92%** (`$1,059.9/wk` → `$1,408.1/wk`, **+4.85% CAGR**), rising to `$1,512.9/wk` in `2026 Q1` (Rev 1).
+- **No statistically significant neoclassical β-convergence**: Regressing 6-year cumulative SAWW growth on `ln(SAWW_2019)` yields **`r = -0.1059`**, **`ρ = -0.1741`**, slope `-2.53`, `t = -0.746`, **`p = 0.4594`**. High-wage **Washington (`WA`, +43.27%)** led alongside Mountain West & Sunbelt migration hubs (`ID +41.01%`, `FL +40.60%`, `MT +40.09%`, `ME +39.47%`), whereas energy states lagged (`ND +25.00%`, `OK +26.95%`, `WY +27.42%`, `LA +27.95%`, `NJ +28.11%`).
 - **Regional Dispersion**: Census **West** led at **+35.76%** (`5.22%` CAGR), followed by **Northeast** (`+32.92%`), **South** (`+32.32%`), and **Midwest** (`+30.68%`, `4.56%` CAGR).
 
-### 3. Steep Inverse Construction Wage Premium (`n = 51`, CY 2024, `p = 3.88e-10`)
+### 3. Steep Inverse Construction Wage Premium (`n = 51` & `n = 50` excl. DC, CY 2024)
 - Private NAICS 23 Construction pays a median **1.151×** premium over all-industry wages (`46` jurisdictions `> 1.0×`, `1` exactly `1.000×` [`CT`], and `4` `< 1.0×`: `DC 0.763×`, `WA 0.901×`, `NY 0.936×`, `CA 0.971×`).
-- The construction wage premium is strongly **negatively correlated with overall statewide wage levels** (**`r = -0.7442`**, **`ρ = -0.5889`**, `t = -7.799`, **`p = 3.88e-10`**): skilled trades earn 32%–42% above statewide averages in remote/industrial states (`AK 1.416×`, `HI 1.376×`, `LA 1.320×`, `MS 1.320×`), while elite finance/tech/federal payrolls pull all-industry SAWW above construction in `DC`, `WA`, `NY`, and `CA`.
+- **Highly robust inverse wage-level slope**: **`r = -0.7442`** (`ρ = -0.5889`, `OLS p = 3.88e-10`, **`HC3 t = -11.521, p = 1.49e-15`**) across all 51 jurisdictions; **excluding DC's extreme leverage (`n = 50` states)**, the inverse slope remains overwhelming at **`r = -0.6583`** (`HC3 t = -7.525, p = 1.16e-09`, `95% bootstrap CI [-0.829, -0.421]`).
 
 ### 4. Policy Institutions — Not Macroeconomics — Drive Workers' Comp Benefit Adequacy (`n = 50` States)
-- **External Convergent Validity**: CompBond's 2026 state cost multiplier correlates strongly with official Oregon DCBS CY 2024 index rates (**`r = +0.8269`**, **midrank Spearman `ρ = +0.8472`**, **OLS `R² = 0.6838`**, `t = +10.189`, **`p = 1.37e-13`**) ([2026 50-State Cost Index 2.0](https://compbond.com/reports/2026-us-workers-comp-surety-index)).
-- **Macroeconomic Orthogonality**: Active 2026 TTD replacement adequacy (`ttd_to_saww_2025_annual_pct`, spanning **57.0% in Georgia** to **199.1% in Iowa**, median **98.0%**) is statistically uncorrelated with 6-year wage inflation (`r = +0.0900, p = 0.5342`), absolute 2025 SAWW (`r = +0.0036, p = 0.9800`), and Oregon DCBS premium cost (`r = +0.0412, p = 0.7763`). Statutory indexing mechanics (automatic SAWW-pegged ceilings vs. legislatively frozen flat caps) dominate macroeconomic drift ([2026 Benefit Adequacy Study](https://compbond.com/reports/workers-comp-benefit-adequacy-2026)).
-- **Institutional Rating Regime Divergence**:
-  - **Monopolistic State Funds** (`ND, OH, WA, WY`, `n = 4`): lowest mean Oregon DCBS cost (**`$0.98`**) paired with the highest mean TTD cap (**`$1,623.83/wk`**) and highest adequacy (**`112.0%`** of 2025 SAWW).
-  - **Independent Rating Bureaus** (`CA, DE, IN, MA, MI, MN, NC, NJ, NY, PA, WI`, `n = 11`): highest mean Oregon DCBS cost (**`$1.30`**) paired with the lowest mean TTD adequacy (**`89.2%`**).
-  - **NCCI States** (`n = 35`): intermediate mean cost (**`$1.09`**) and **`102.6%`** adequacy.
-- **Spendable-Earnings vs. Gross-AWW States**: The 6 spendable-after-tax states (`AK, CT, IA, ME, MI, RI`) average **124.67%** TTD adequacy vs. **97.07%** for the 44 gross-AWW states (`+27.60 pp`, Welch `t = 1.705`, `p = 0.1489`).
-- **Q1 Bonus Seasonality Warning**: Comparing `2026 Q1` against full-year `2025` SAWW reveals a median **+6.15%** Q1 seasonal jump—spiking **+22.94% in New York** (`$1,922` → `$2,363`, shifting apparent TTD adequacy by `12.4 pp`), **+18.86% in Connecticut** (`16.1 pp`), and **+14.34% in Massachusetts** (`13.1 pp`). Providing both denominators side-by-side prevents Wall Street / Q1 bonus bias in cross-state studies.
+- **External Convergent Validity**: CompBond's 2026 state cost multiplier correlates strongly with official Oregon DCBS CY 2024 index rates (**`r = +0.8269`**, **midrank Spearman `ρ = +0.8472`**, **OLS `R² = 0.6838`**, `HC3 p = 4.36e-09`, `95% boot CI [+0.719, +0.918]`) ([2026 50-State Cost Index 2.0](https://compbond.com/reports/2026-us-workers-comp-surety-index)).
+- **Macroeconomic Orthogonality (Bivariate & Multivariate OLS, `VIF = 1.07–1.39`)**: Active 2026 TTD replacement adequacy (`ttd_to_saww_2025_annual_pct`, spanning **57.0% in Georgia** to **199.1% in Iowa**, median **98.0%**) is orthogonal to 6-year wage inflation (`r = +0.0900, p = 0.5342`), absolute 2025 SAWW (`r = +0.0036, p = 0.9800`), and Oregon DCBS premium cost (`r = +0.0412, p = 0.7763`), even after excluding Iowa (`n = 49, r = +0.1736, p = 0.2329`) or controlling simultaneously in multivariate OLS (`R² = 0.2231`, all macro HC3 `p > 0.35`) ([2026 Benefit Adequacy Study](https://compbond.com/reports/workers-comp-benefit-adequacy-2026)).
+- **Institutional Rating Regime Divergence (Directional Pattern & Power Caveat)**:
+  - **Monopolistic State Funds** (`ND, OH, WA, WY`, `n = 4`): lowest mean Oregon DCBS cost (**`$0.98`**) paired with the highest mean TTD cap (**`$1,623.83/wk`**) and highest adequacy (**`112.0%`**, median `113.2%`).
+  - **Independent Rating Bureaus** (`CA, DE, IN, MA, MI, MN, NC, NJ, NY, PA, WI`, `n = 11`): highest mean Oregon DCBS cost (**`$1.30`**) paired with the lowest mean TTD adequacy (**`89.2%`**, median `94.6%`).
+  - **NCCI States** (`n = 35`): intermediate mean cost (**`$1.09`**) and **`102.6%`** mean adequacy (median `98.0%`). *Statistical power note*: Non-parametric Kruskal–Wallis omnibus test across all 3 regimes yields `H = 3.917, df = 2, p = 0.1411` due to small `n = 4` monopolistic sample size.
+- **Spendable-Earnings vs. Gross-AWW States**: The 6 spendable-after-tax states (`AK, CT, IA, ME, MI, RI`) average **124.67%** TTD adequacy vs. **97.07%** for the 44 gross-AWW states (`+27.60 pp` gap; **non-parametric Mann–Whitney `U = 202.0, z = +2.090, p = 0.0366`**; continuous-df Welch `t = 1.705, df = 5.40, p = 0.1446`). Sensitivity check excluding Iowa's 200%-SAWW ceiling (`n = 49`) narrows the mean gap to `+12.71 pp` (`109.78% vs. 97.07%`, Welch `p = 0.1404`).
+- **Q1 Bonus Seasonality Warning (`2026 Q1 Rev 1`)**: Comparing `2026 Q1` against full-year `2025` SAWW reveals a median **+6.23%** Q1 seasonal jump—spiking **+22.84% in New York** (`$1,922` → `$2,361`, shifting apparent TTD adequacy by `12.4 pp`), **+18.80% in Connecticut** (`16.1 pp`), and **+14.18% in Massachusetts** (`13.0 pp`). Providing both denominators side-by-side prevents Wall Street / Q1 bonus bias in cross-state studies.
 
 ---
 
 ## Methodological & Missing-Data Transparency
 
 1. **BLS SOII Suppression (`1 / 230` cells = `0.43%`)**: Official BLS series `ISUCON23832033100` (NAICS `238320`, Painting and Wall Covering Contractors) omits calendar year `2022` DAFW under BLS relative-standard-error publication thresholds. It is preserved strictly as `null` (never imputed), alongside its derived `lost_workday_share_dafw_of_dart_pct`.
-2. **BLS QCEW CIPSEA Confidentiality (`27 / 408` rows = `6.62%`)**: Where BLS QCEW suppresses NAICS 23 Construction totals (`disclosure_code = 'N'`), `construction_disclosure_suppressed` is `true` and all 6 dependent construction columns are coded `null`. All 51 jurisdictions are 100% disclosed in calendar year `2024` (used in the cross-section table).
-3. **District of Columbia (`DC`)**: Included in all 51-jurisdiction BLS QCEW and Oregon DCBS tables (`state_fips = '11'`); the 8 50-state-only statutory workers' compensation columns in `state-wage-inflation-and-wc-adequacy-2019-2026.csv` are explicitly `null` for `DC`.
+2. **NAICS Hierarchy Nesting (`is_leaf_industry`)**: Table 1 includes `000000` (All Private Benchmark) and two parent construction aggregates (`238` Specialty Trade Contractors and `2381` Foundation/Structure/Exterior) alongside 43 non-overlapping leaf industries. Filter `is_leaf_industry == True` before computing cross-industry means or panel regressions.
+3. **BLS QCEW CIPSEA Confidentiality (`31 / 408` rows = `7.60%`)**: Where BLS QCEW suppresses NAICS 23 Construction totals (`disclosure_code = 'N'`: 17 rows in `2025`, 14 rows in `2026 Q1 Rev 1`), `construction_disclosure_suppressed` is `true` and all 6 dependent construction columns are coded `null`. All 51 jurisdictions are 100% disclosed in calendar year `2024` (used in the cross-section table).
+4. **Annual vs. Quarterly Flow-Variable Warning (`Table 2`)**: Rows with `period_type == 'annual'` (`2019–2025`) report **52-week aggregate wages** (`total_covered_wages_usd`, `construction_wages_usd`) and annual average employment, whereas `period_type == 'quarterly'` (`2026 Q1`) reports **13-week Q1 aggregate wages** and March employment (`month3_emplvl`). Weekly wage rates (`*_avg_weekly_wage_usd`) and percentage shares are directly comparable; never sum raw `*_wages_usd` flow totals across `annual` and `quarterly` rows without annualizing (`× 4`).
+5. **District of Columbia (`DC`)**: Included in all 51-jurisdiction BLS QCEW and Oregon DCBS tables (`state_fips = '11'`); the 8 50-state-only statutory workers' compensation columns in `state-wage-inflation-and-wc-adequacy-2019-2026.csv` are explicitly `null` for `DC`.
 
 ---
 
@@ -385,7 +391,7 @@ def main() -> int:
     assert qa_payload["qa"]["passed"] is True
     print(f"  QA PASS: {qa_payload['qa']['total_rows']} rows, {qa_payload['qa']['total_columns']} cols, SHA-256 {qa_payload['qa']['sha256_verified']}.")
 
-    print("[2/5] Verifying 88/88 column-level schema coverage & cover image...")
+    print("[2/5] Verifying 89/89 column-level schema coverage & cover image...")
     verify_column_coverage()
     cover_path = PKG_DIR / COVER_IMAGE
     if not cover_path.exists():
@@ -474,7 +480,7 @@ def main() -> int:
         else:
             print("[4/5] --metadata-only: skipping file upload.")
 
-        print(f"[5/5] Pushing full scholarly metadata (88 cols + provenance + quarterly + {COVER_IMAGE})...")
+        print(f"[5/5] Pushing full scholarly metadata (89 cols + provenance + quarterly + {COVER_IMAGE})...")
         meta_proc = subprocess.run(
             [kaggle_bin, "datasets", "metadata", "--update", "-p", str(stage_meta), DATASET_ID],
             env=env,
