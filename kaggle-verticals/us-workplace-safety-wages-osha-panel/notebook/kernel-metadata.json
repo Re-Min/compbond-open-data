@@ -1,0 +1,23 @@
+{
+  "id": "compbond/us-workplace-safety-wages-osha-econometrics",
+  "title": "US Workplace Safety, Wages & OSHA Econometrics",
+  "code_file": "us-workplace-safety-wages-osha-econometrics.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "economics",
+    "health",
+    "business",
+    "government"
+  ],
+  "dataset_sources": [
+    "compbond/us-workplace-safety-wages-osha-panel"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
