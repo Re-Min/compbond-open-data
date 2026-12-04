@@ -2,7 +2,7 @@
 
 - **Release Version**: `2026.12.4` (Schema `2.2.0`)
 - **Verification Cutoff**: `2026-12-04`
-- **Corpus Size**: **10 normalized tables · 828 observations · 20 SHA-256 verified files (CSV + JSON)**
+- **Corpus Size**: **10 normalized tables · 879 observations · 20 SHA-256 verified files (CSV + JSON)**
 - **Tabular Form**: Strict First Normal Form (`1NF`) — atomic scalar values (`string`, `integer`, `number`, `boolean`, `null`) with 100% column-name, column-order, row-count, and cell-value parity between `.csv` and `.json` files.
 - **Cross-Table Join Keys**: All 50-state tables (`state-wc-2026`, `state-bonds-2026`, `state-settlement-2026`, `bls-saww-2026`) and 51-jurisdiction tables (`panel-bls-qcew-2019-2026`, `oregon-dcbs-wc-rate-ranking-2024`, including District of Columbia `DC`, FIPS `"11"`) share identical `state_code` (USPS 2-letter), `state_fips` (US Census 2-digit zero-padded string, `"01"`–`"56"`), `iso_3166_2` (`"US-AL"`–`"US-WY"`), `census_region`, and `census_division` columns for lossless relational joins with US Census, BLS, ACS, NAIC, and FRED data.
 
@@ -185,7 +185,7 @@ Quarterly synced U.S. Bureau of Labor Statistics (BLS) QCEW Total Covered Employ
 | Column | Type | Units / Format | Provenance Tier | Constraints / Coding Notes |
 | --- | --- | --- | --- | --- |
 | `state_code`, `state_fips`, `iso_3166_2`, `state_name`, `slug`, `census_region`, `census_division` | `string` | Standard geo keys | Geographic key | Exact 1:1 foreign-key alignment with `state-wc-2026`. |
-| `bls_period` | `string` | `YYYY Q#` | `bls_official_qcew` | Latest published BLS QCEW quarter (`"2026 Q1"`). |
+| `bls_period` | `string` | `YYYY Q#` | `bls_official_qcew` | Latest published BLS QCEW quarter (`"2026 Q2"`). |
 | `bls_avg_weekly_wage_usd` | `integer` | USD / week | `bls_official_qcew` | Official BLS QCEW quarterly average weekly wage (`avg_wkly_wage`). |
 | `bls_yoy_wage_change_usd` | `integer` | USD / week | `bls_official_qcew` | Over-the-year dollar change in average weekly wage (`oty_avg_wkly_wage_chg`). |
 | `bls_yoy_wage_change_pct` | `number` | Percent (`%`) | `bls_official_qcew` | Over-the-year percentage change in average weekly wage (`oty_avg_wkly_wage_pct_chg`). |
@@ -200,26 +200,26 @@ Quarterly synced U.S. Bureau of Labor Statistics (BLS) QCEW Total Covered Employ
 
 ---
 
-## Table 7: `panel-bls-qcew-2019-2026.{csv,json}` (408 rows · 25 columns)
+## Table 7: `panel-bls-qcew-2019-2026.{csv,json}` (459 rows · 25 columns)
 
-Balanced 8-period longitudinal panel (`2019–2025` Annual Averages + `2026 Q1`) across **all 51 US jurisdictions** (50 US states + District of Columbia, FIPS `"11"`), pairing Total Covered wages/employment (NAICS `10`, `own_code=0`, `agglvl_code=50`) with Private Construction payroll exposure (NAICS `23`, `own_code=5`, `agglvl_code=54`) for panel fixed-effects econometrics and actuarial payroll-base modeling.
+Balanced 9-period longitudinal panel (`2019–2025` Annual Averages + `2026 Q1` Rev 1 + `2026 Q2`) across **all 51 US jurisdictions** (50 US states + District of Columbia, FIPS `"11"`), pairing Total Covered wages/employment (NAICS `10`, `own_code=0`, `agglvl_code=50`, `size_code=0`) with Private Construction payroll exposure (NAICS `23`, `own_code=5`, `agglvl_code=54`, `size_code=0`) for panel fixed-effects econometrics and actuarial payroll-base modeling.
 
 | Column | Type | Units / Format | Provenance Tier | Constraints / Coding Notes |
 | --- | --- | --- | --- | --- |
-| `state_code`, `state_fips`, `iso_3166_2`, `state_name`, `census_region`, `census_division` | `string` | Standard geo keys | Geographic key | Composite primary key part 1 (`state_code`, `year`); includes District of Columbia (`DC`, FIPS `"11"`, `US-DC`, `South`, `South Atlantic`). |
-| `year` | `integer` | Calendar year (`2019`–`2026`) | Time key | Composite primary key part 2 (`2019`–`2025` annual averages + `2026` Q1). |
-| `period_type` | `string` | Enum (`annual`, `quarterly`) | Time metadata | `"annual"` for `2019`–`2025`; `"quarterly"` for `2026`. |
-| `period_label` | `string` | Period string | Time metadata | `"2019"`, `"2020"`, ..., `"2025"`, `"2026 Q1"`. |
-| `total_covered_avg_weekly_wage_usd` | `integer` | USD / week | `bls_official_qcew` | Official BLS QCEW Total Covered Average Weekly Wage (`own=0, ind=10, agg=50`; 0 missing cells). |
+| `state_code`, `state_fips`, `iso_3166_2`, `state_name`, `census_region`, `census_division` | `string` | Standard geo keys | Geographic key | Composite primary key part 1 (`state_code`, `period_label`); includes District of Columbia (`DC`, FIPS `"11"`, `US-DC`, `South`, `South Atlantic`). |
+| `year` | `integer` | Calendar year (`2019`–`2026`) | Time key | Calendar reference year (`2019`–`2025` annual averages + `2026` Q1 & Q2). |
+| `period_type` | `string` | Enum (`annual`, `quarterly`) | Time metadata | `"annual"` for `2019`–`2025`; `"quarterly"` for `2026 Q1` and `2026 Q2`. |
+| `period_label` | `string` | Period string | Time metadata | Composite primary key part 2: `"2019"`, `"2020"`, ..., `"2025"`, `"2026 Q1"`, `"2026 Q2"`. |
+| `total_covered_avg_weekly_wage_usd` | `integer` | USD / week | `bls_official_qcew` | Official BLS QCEW Total Covered Average Weekly Wage (`own=0, ind=10, agg=50, size=0`; 0 missing cells). |
 | `total_covered_yoy_wage_chg_pct` | `number \| null` | Percent (`%`) | `bls_official_qcew` | Over-the-year % change in Total Covered Average Weekly Wage. |
-| `total_covered_employment` | `integer` | Workers | `bls_official_qcew` | Annual average employment (`2019`–`2025`) or Month-3 quarterly employment (`2026 Q1`). |
+| `total_covered_employment` | `integer` | Workers | `bls_official_qcew` | Annual average employment (`2019`–`2025`) or Month-3 quarterly employment (`2026 Q1` / `2026 Q2`). |
 | `total_covered_establishments` | `integer` | Count | `bls_official_qcew` | Annual average or quarterly UI-covered establishments. |
-| `total_covered_wages_usd` | `integer` | USD | `bls_official_qcew` | Total annual wages (`2019`–`2025`) or total quarterly wages (`2026 Q1`) in nominal USD. |
-| `construction_disclosure_suppressed` | `boolean` | `true` / `false` | `bls_official_qcew` | `true` when official BLS QCEW sets `disclosure_code = "N"` (CIPSEA complementary disclosure suppression on Private NAICS `23` — 27 cells across `2025` & `2026 Q1`); `false` for all 381 disclosed observations (`100%` disclosed across `2019`–`2024`). |
+| `total_covered_wages_usd` | `integer` | USD | `bls_official_qcew` | Total 52-week annual wages (`2019`–`2025`) or 13-week quarterly wages (`2026 Q1` / `2026 Q2`) in nominal USD. |
+| `construction_disclosure_suppressed` | `boolean` | `true` / `false` | `bls_official_qcew` | `true` when official BLS QCEW sets `disclosure_code = "N"` (CIPSEA complementary disclosure suppression on Private NAICS `23` — 40 cells: 17 in `2025`, 14 in `2026 Q1 Rev 1`, 9 in `2026 Q2`); `false` for all 419 disclosed observations (`100%` disclosed across `2019`–`2024`). |
 | `construction_avg_weekly_wage_usd` | `integer \| null` | USD / week | `bls_official_qcew` | Official Private Construction (NAICS `23`, `own=5, agg=54`) average weekly wage; strictly `null` when `construction_disclosure_suppressed = true`. |
 | `construction_yoy_wage_chg_pct` | `number \| null` | Percent (`%`) | `bls_official_qcew` | Over-the-year % change in Private Construction average weekly wage; `null` when suppressed. |
 | `construction_employment` | `integer \| null` | Workers | `bls_official_qcew` | Private Construction employment; strictly `null` when suppressed. |
-| `construction_establishments` | `integer` | Count | `bls_official_qcew` | Private Construction UI-covered establishments (never suppressed by BLS under CIPSEA; 408/408 disclosed). |
+| `construction_establishments` | `integer` | Count | `bls_official_qcew` | Private Construction UI-covered establishments (never suppressed by BLS under CIPSEA; 459/459 disclosed). |
 | `construction_wages_usd` | `integer \| null` | USD | `bls_official_qcew` | Private Construction total annual/quarterly wages in USD; strictly `null` when suppressed. |
 | `construction_payroll_share_pct` | `number \| null` | Percent (`%`) | Derived ratio | Exact ratio `(construction_wages_usd / total_covered_wages_usd) × 100` (2 decimals); `null` when suppressed. |
 | `construction_employment_share_pct` | `number \| null` | Percent (`%`) | Derived ratio | Exact ratio `(construction_employment / total_covered_employment) × 100` (2 decimals); `null` when suppressed. |

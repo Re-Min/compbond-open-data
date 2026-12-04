@@ -276,8 +276,8 @@ def run_qa_audit() -> dict:
     # 2. Load & verify exact table dimensions
     expected_dims = {
         "bls-soii-46-naics-injury-panel-2021-2025.csv": (230, 20),
-        "bls-qcew-51-jurisdiction-panel-2019-2026.csv": (408, 25),
-        "state-wage-inflation-and-wc-adequacy-2019-2026.csv": (51, 28),
+        "bls-qcew-51-jurisdiction-panel-2019-2026.csv": (459, 25),
+        "state-wage-inflation-and-wc-adequacy-2019-2026.csv": (51, 30),
         "oregon-dcbs-wc-rate-ranking-2024.csv": (51, 16),
     }
     tables: dict[str, list[dict[str, str]]] = {}
@@ -308,7 +308,7 @@ def run_qa_audit() -> dict:
 
     pk_checks = [
         ("SOII (naics_code, year)", [(r["naics_code"], r["year"]) for r in soii]),
-        ("QCEW (state_fips, year)", [(r["state_fips"], r["year"]) for r in qcew]),
+        ("QCEW (state_fips, period_label)", [(r["state_fips"], r["period_label"]) for r in qcew]),
         ("Cross-Section (state_fips)", [r["state_fips"] for r in cross]),
         ("Oregon DCBS (state_fips)", [r["state_fips"] for r in oregon]),
     ]
@@ -383,7 +383,8 @@ def run_qa_audit() -> dict:
     for r in cross:
         s19 = float(r["saww_2019_annual_usd"])
         s25 = float(r["saww_2025_annual_usd"])
-        s26 = float(r["saww_2026_q1_usd"])
+        s26q1 = float(r["saww_2026_q1_usd"])
+        s26q2 = float(r["saww_2026_q2_usd"])
         exp_cum = round(((s25 - s19) / s19) * 100.0, 2)
         exp_cagr = round((((s25 / s19) ** (1.0 / 6.0)) - 1.0) * 100.0, 2)
         if abs(float(r["saww_6yr_cum_growth_pct"]) - exp_cum) > 0.02:
@@ -395,11 +396,14 @@ def run_qa_audit() -> dict:
         if r["state_code"] != "DC":
             ttd = float(r["max_weekly_ttd_exact_usd"])
             exp_adeq_25 = round((ttd / s25) * 100.0, 1)
-            exp_adeq_26 = round((ttd / s26) * 100.0, 1)
+            exp_adeq_26q1 = round((ttd / s26q1) * 100.0, 1)
+            exp_adeq_26q2 = round((ttd / s26q2) * 100.0, 1)
             if abs(float(r["ttd_to_saww_2025_annual_pct"]) - exp_adeq_25) > 1e-6:
                 errors.append(f"TTD 2025 adequacy mismatch for {r['state_code']}")
-            if abs(float(r["ttd_to_saww_2026_q1_pct"]) - exp_adeq_26) > 1e-6:
+            if abs(float(r["ttd_to_saww_2026_q1_pct"]) - exp_adeq_26q1) > 1e-6:
                 errors.append(f"TTD 2026 Q1 adequacy mismatch for {r['state_code']}")
+            if abs(float(r["ttd_to_saww_2026_q2_pct"]) - exp_adeq_26q2) > 1e-6:
+                errors.append(f"TTD 2026 Q2 adequacy mismatch for {r['state_code']}")
 
     return {
         "passed": len(errors) == 0,
@@ -468,6 +472,7 @@ def run_econometrics(tables: dict[str, list[dict[str, str]]]) -> dict:
     saww19 = [float(r["saww_2019_annual_usd"]) for r in cross]
     saww25 = [float(r["saww_2025_annual_usd"]) for r in cross]
     saww26q1 = [float(r["saww_2026_q1_usd"]) for r in cross]
+    saww26q2 = [float(r["saww_2026_q2_usd"]) for r in cross]
     cum_g = [float(r["saww_6yr_cum_growth_pct"]) for r in cross]
     cagrs = [float(r["saww_6yr_cagr_pct"]) for r in cross]
 
@@ -658,6 +663,7 @@ def run_econometrics(tables: dict[str, list[dict[str, str]]]) -> dict:
             "mean_saww_2019": round(statistics.mean(saww19), 1),
             "mean_saww_2025": round(statistics.mean(saww25), 1),
             "mean_saww_2026_q1": round(statistics.mean(saww26q1), 1),
+            "mean_saww_2026_q2": round(statistics.mean(saww26q2), 1),
             "median_saww_2025": round(statistics.median(saww25), 1),
             "mean_6yr_cum_growth_pct": round(statistics.mean(cum_g), 2),
             "median_6yr_cum_growth_pct": round(statistics.median(cum_g), 2),
@@ -826,7 +832,8 @@ def print_report(qa: dict, econ: dict) -> None:
     mb = econ["module_b_wage_inflation_51"]
     print("\n--- MODULE B: 51-JURISDICTION WAGE INFLATION & BETA-CONVERGENCE (2019-2025) ---")
     print(f"Mean SAWW: ${mb['mean_saww_2019']:.1f} (2019) -> ${mb['mean_saww_2025']:.1f} (2025) -> "
-          f"${mb['mean_saww_2026_q1']:.1f} (2026 Q1) | Mean 6yr={mb['mean_6yr_cum_growth_pct']}% (CAGR {mb['mean_6yr_cagr_pct']}%)")
+          f"${mb['mean_saww_2026_q1']:.1f} (2026 Q1) -> ${mb['mean_saww_2026_q2']:.1f} (2026 Q2) | "
+          f"Mean 6yr={mb['mean_6yr_cum_growth_pct']}% (CAGR {mb['mean_6yr_cagr_pct']}%)")
     bc = mb["beta_convergence_ln_saww19_vs_6yr_growth"]
     print(f"Beta-Convergence [ln(SAWW_2019) -> 6yr growth %] (n={bc['n']}): "
           f"r={bc['pearson_r']}, rho={bc['spearman_rho']}, slope={bc['ols_slope']:.2f}, t={bc['t_stat']}, p={fmt_p(bc['p_value'])}")

@@ -8,8 +8,8 @@ Builds the publication-grade vertical dataset suite:
 
 Tables generated inside `kaggle-verticals/us-workplace-safety-wages-osha-panel/`:
   1. bls-soii-46-naics-injury-panel-2021-2025.csv   (230 rows x 20 cols — 46 NAICS across 10 supersectors x 5 yrs, incl. is_leaf_industry)
-  2. bls-qcew-51-jurisdiction-panel-2019-2026.csv   (408 rows x 25 cols — balanced 51 x 8 panel, live 2026 Q1 Rev 1, CIPSEA null-clean)
-  3. state-wage-inflation-and-wc-adequacy-2019-2026.csv (51 rows x 28 cols — econometric master cross-section, exact-cent dual adequacy)
+  2. bls-qcew-51-jurisdiction-panel-2019-2026.csv   (459 rows x 25 cols — balanced 51 x 9 panel through live 2026 Q2, CIPSEA null-clean)
+  3. state-wage-inflation-and-wc-adequacy-2019-2026.csv (51 rows x 30 cols — econometric master cross-section, exact-cent triple adequacy)
   4. oregon-dcbs-wc-rate-ranking-2024.csv           (51 rows x 16 cols — verbatim Oregon DCBS Report 440-2083)
   5. analyze_workplace_safety_panel.py              (reproducible econometric & QA verification script)
   6. CHECKSUMS.sha256                               (SHA-256 digests for all CSV files)
@@ -340,22 +340,24 @@ def build_51_jurisdiction_cross_section(qcew_rows: list[dict]) -> list[dict]:
     wc = {r["state_code"]: r for r in json.loads((DATA_DIR / "state-wc-2026.json").read_text(encoding="utf-8"))["records"]}
     settle = {r["state_code"]: r for r in json.loads((DATA_DIR / "state-settlement-2026.json").read_text(encoding="utf-8"))["records"]}
 
-    by_state_yr: dict[tuple[str, int], dict] = {(r["state_code"], int(r["year"])): r for r in qcew_rows}
+    by_state_period: dict[tuple[str, str], dict] = {(r["state_code"], r["period_label"]): r for r in qcew_rows}
 
     codes = sorted(oregon.keys(), key=lambda sc: oregon[sc]["state_fips"])
     rows: list[dict] = []
 
     for sc in codes:
         o = oregon[sc]
-        p19 = by_state_yr[(sc, 2019)]
-        p24 = by_state_yr[(sc, 2024)]
-        p25 = by_state_yr[(sc, 2025)]
-        p26 = by_state_yr[(sc, 2026)]
+        p19 = by_state_period[(sc, "2019")]
+        p24 = by_state_period[(sc, "2024")]
+        p25 = by_state_period[(sc, "2025")]
+        p26q1 = by_state_period[(sc, "2026 Q1")]
+        p26q2 = by_state_period[(sc, "2026 Q2")]
 
         s19 = int(p19["total_covered_avg_weekly_wage_usd"])
         s24 = int(p24["total_covered_avg_weekly_wage_usd"])
         s25 = int(p25["total_covered_avg_weekly_wage_usd"])
-        s26 = int(p26["total_covered_avg_weekly_wage_usd"])
+        s26q1 = int(p26q1["total_covered_avg_weekly_wage_usd"])
+        s26q2 = int(p26q2["total_covered_avg_weekly_wage_usd"])
 
         cum_pct = round(((s25 - s19) / s19) * 100.0, 2)
         cagr_pct = round((((s25 / s19) ** (1.0 / 6.0)) - 1.0) * 100.0, 2)
@@ -368,9 +370,10 @@ def build_51_jurisdiction_cross_section(qcew_rows: list[dict]) -> list[dict]:
 
         ttd_exact = st["max_weekly_ttd_exact_usd"] if st else None
         ppd_exact = st["max_weekly_ppd_exact_usd"] if st else None
-        # Compute BOTH adequacy ratios symmetrically from exact-cent statutory max TTD
+        # Compute ALL THREE adequacy ratios symmetrically from exact-cent statutory max TTD
         ttd_to_25 = round((ttd_exact / s25) * 100.0, 1) if ttd_exact is not None else None
-        ttd_to_26 = round((ttd_exact / s26) * 100.0, 1) if ttd_exact is not None else None
+        ttd_to_26q1 = round((ttd_exact / s26q1) * 100.0, 1) if ttd_exact is not None else None
+        ttd_to_26q2 = round((ttd_exact / s26q2) * 100.0, 1) if ttd_exact is not None else None
 
         rows.append({
             "state_code": sc,
@@ -381,7 +384,8 @@ def build_51_jurisdiction_cross_section(qcew_rows: list[dict]) -> list[dict]:
             "census_division": o["census_division"],
             "saww_2019_annual_usd": s19,
             "saww_2025_annual_usd": s25,
-            "saww_2026_q1_usd": s26,
+            "saww_2026_q1_usd": s26q1,
+            "saww_2026_q2_usd": s26q2,
             "saww_6yr_cum_growth_pct": cum_pct,
             "saww_6yr_cagr_pct": cagr_pct,
             "construction_saww_2024_usd": con_saww_24,
@@ -400,7 +404,8 @@ def build_51_jurisdiction_cross_section(qcew_rows: list[dict]) -> list[dict]:
             "max_weekly_ttd_exact_usd": ttd_exact,
             "max_weekly_ppd_exact_usd": ppd_exact,
             "ttd_to_saww_2025_annual_pct": ttd_to_25,
-            "ttd_to_saww_2026_q1_pct": ttd_to_26,
+            "ttd_to_saww_2026_q1_pct": ttd_to_26q1,
+            "ttd_to_saww_2026_q2_pct": ttd_to_26q2,
         })
 
     return rows
@@ -416,21 +421,20 @@ def main() -> int:
     write_csv(t1, soii_fields, soii_rows)
     print(f"Wrote {t1.name}: {len(soii_rows)} rows x {len(soii_fields)} cols")
 
-    # 2. Build Table 2: Balanced 51 x 8 BLS QCEW Panel with live 2026 Q1 Rev 1 (408 rows x 25 cols)
-    qcew_rows = build_qcew_panel_with_live_2026_q1()
-    qcew_fields = list(qcew_rows[0].keys())
+    # 2. Copy Table 2: Balanced 51 x 9 BLS QCEW Panel (2019-2025 annual + 2026 Q1 Rev 1 + 2026 Q2 = 459 rows x 25 cols)
     t2 = OUT_DIR / "bls-qcew-51-jurisdiction-panel-2019-2026.csv"
-    write_csv(t2, qcew_fields, qcew_rows)
-    print(f"Wrote {t2.name}: {len(qcew_rows)} rows x {len(qcew_fields)} cols")
+    shutil.copy2(DATA_DIR / "panel-bls-qcew-2019-2026.csv", t2)
+    qcew_rows = list(csv.DictReader(t2.open("r", encoding="utf-8", newline="")))
+    print(f"Copied {t2.name}: {len(qcew_rows)} rows x {len(qcew_rows[0])} cols")
 
-    # 3. Build Table 3: 51-Jurisdiction Econometric Wage Inflation & WC Adequacy Master Cross-Section (51 rows x 28 cols)
+    # 3. Build Table 3: 51-Jurisdiction Econometric Wage Inflation & WC Adequacy Master Cross-Section (51 rows x 30 cols)
     cs_rows = build_51_jurisdiction_cross_section(qcew_rows)
     cs_fields = list(cs_rows[0].keys())
     t3 = OUT_DIR / "state-wage-inflation-and-wc-adequacy-2019-2026.csv"
     write_csv(t3, cs_fields, cs_rows)
     print(f"Wrote {t3.name}: {len(cs_rows)} rows x {len(cs_fields)} cols")
 
-    # 4. Copy Table 4: Verbatim Oregon DCBS CY 2024 Official Rate Ranking (51 rows)
+    # 4. Copy Table 4: Verbatim Oregon DCBS CY 2024 Official Rate Ranking (51 rows x 16 cols)
     t4 = OUT_DIR / "oregon-dcbs-wc-rate-ranking-2024.csv"
     shutil.copy2(DATA_DIR / "oregon-dcbs-wc-rate-ranking-2024.csv", t4)
     print(f"Copied {t4.name}: 51 rows x 16 cols")
@@ -444,7 +448,7 @@ def main() -> int:
     (OUT_DIR / "CHECKSUMS.sha256").write_text("\n".join(checksum_lines) + "\n", encoding="utf-8")
     print(f"Wrote CHECKSUMS.sha256 ({len(checksum_lines)} CSV digests)")
 
-    total_rows = len(soii_rows) + 408 + len(cs_rows) + 51
+    total_rows = len(soii_rows) + len(qcew_rows) + len(cs_rows) + 51
     print(f"\nBUILD COMPLETE: 4 tables, {total_rows} verified 1NF rows in {OUT_DIR}")
     return 0
 

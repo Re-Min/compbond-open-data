@@ -8,7 +8,7 @@
 [![SHA-256](https://img.shields.io/badge/SHA--256-20%20Files%20Verified-16a34a.svg)](CHECKSUMS.sha256)
 [![FAIR Compliant](https://img.shields.io/badge/FAIR-Findable%20%7C%20Accessible%20%7C%20Interoperable%20%7C%20Reusable-teal.svg)](METHODOLOGY.md)
 
-Publication-grade, strictly **First Normal Form (`1NF`)** open empirical datasets spanning **10 relational tables and 828 observations** across US workers' compensation, commercial surety bonding, longitudinal labor-market payroll exposure, external government premium rate rankings, federal occupational injury incidence, and 2026 statutory enforcement deadlines & penalty schedules — maintained by [**CompBond**](https://compbond.com) (published by Prepflora Ltd, UK Company No. [17274007](https://find-and-update.company-information.service.gov.uk/company/17274007)).
+Publication-grade, strictly **First Normal Form (`1NF`)** open empirical datasets spanning **10 relational tables and 879 observations** across US workers' compensation, commercial surety bonding, longitudinal labor-market payroll exposure (through **BLS QCEW 2026 Q2**), external government premium rate rankings, federal occupational injury incidence, and 2026 statutory enforcement deadlines & penalty schedules — maintained by [**CompBond**](https://compbond.com) (published by Prepflora Ltd, UK Company No. [17274007](https://find-and-update.company-information.service.gov.uk/company/17274007)).
 
 Every state and jurisdiction table includes **US Census 2-digit FIPS codes (`state_fips`)**, **ISO 3166-2 codes (`iso_3166_2`)**, and **US Census Regions & Divisions** (including District of Columbia `DC`, FIPS `"11"`, in our 51-jurisdiction panels) for zero-friction econometric and geospatial joins with BLS, Census, ACS, NAIC, and FRED datasets. All **10 tables (20 CSV + JSON files)** enforce **100% CSV ↔ JSON column, type, null, and cell parity**, verified by our zero-dependency audit suite ([`scripts/validate_datasets.py`](scripts/validate_datasets.py)) and cryptographic manifest ([`CHECKSUMS.sha256`](CHECKSUMS.sha256)).
 
@@ -29,12 +29,12 @@ Every state and jurisdiction table includes **US Census 2-digit FIPS codes (`sta
 | 4 | **50-State Active 2026 Exact-Cent TTD/PPD Caps & PPD Weeks** (`state-settlement-2026`) | 50 | 37 | `statutory_exact` | [`CSV`](data/state-settlement-2026.csv) | [`JSON`](data/state-settlement-2026.json) | [`Schema`](schemas/state-settlement-2026.schema.json) |
 | 5 | **US Federal & UK Statutory Thresholds** (`federal-and-intl-statutes-2026`) | 14 | 15 | `statutory_exact` | [`CSV`](data/federal-and-intl-statutes-2026.csv) | [`JSON`](data/federal-and-intl-statutes-2026.json) | [`Schema`](schemas/federal-and-intl-statutes-2026.schema.json) |
 | 6 | **50-State Official BLS QCEW SAWW & TTD Adequacy** (`bls-saww-2026`) | 50 | 19 | `bls_official_qcew` (Quarterly Sync) | [`CSV`](data/bls-saww-2026.csv) | [`JSON`](data/bls-saww-2026.json) | [`Schema`](schemas/bls-saww-2026.schema.json) |
-| 7 | **2019–2026 51-Jurisdiction BLS QCEW Longitudinal Panel** (`panel-bls-qcew-2019-2026`) | 408 | 25 | `bls_official_qcew` (51 × 8 · CIPSEA-Clean) | [`CSV`](data/panel-bls-qcew-2019-2026.csv) | [`JSON`](data/panel-bls-qcew-2019-2026.json) | [`Schema`](schemas/panel-bls-qcew-2019-2026.schema.json) |
+| 7 | **2019–2026 Q2 51-Jurisdiction BLS QCEW Longitudinal Panel** (`panel-bls-qcew-2019-2026`) | 459 | 25 | `bls_official_qcew` (51 × 9 · CIPSEA-Clean) | [`CSV`](data/panel-bls-qcew-2019-2026.csv) | [`JSON`](data/panel-bls-qcew-2019-2026.json) | [`Schema`](schemas/panel-bls-qcew-2019-2026.schema.json) |
 | 8 | **Oregon DCBS CY 2024 Official Premium Rate Ranking** (`oregon-dcbs-wc-rate-ranking-2024`) | 51 | 16 | `oregon_dcbs_official` (Report `440-2083`) | [`CSV`](data/oregon-dcbs-wc-rate-ranking-2024.csv) | [`JSON`](data/oregon-dcbs-wc-rate-ranking-2024.json) | [`Schema`](schemas/oregon-dcbs-wc-rate-ranking-2024.schema.json) |
 | 9 | **BLS SOII 2021–2025 Occupational Injury Incidence Panel** (`bls-soii-injury-rates-2021-2025`) | 80 | 15 | `bls_official_soii` (16 NAICS × 5 Yrs) | [`CSV`](data/bls-soii-injury-rates-2021-2025.csv) | [`JSON`](data/bls-soii-injury-rates-2021-2025.json) | [`Schema`](schemas/bls-soii-injury-rates-2021-2025.schema.json) |
 | 10 | **2026 Compliance Enforcement Deadlines & Penalty Rules** (`compliance-enforcement-2026`) | 25 | 18 | `statutory_exact` + `regulatory_rule` | [`CSV`](data/compliance-enforcement-2026.csv) | [`JSON`](data/compliance-enforcement-2026.json) | [`Schema`](schemas/compliance-enforcement-2026.schema.json) |
 
-All **20 data files** (totaling **828 observations**) are cryptographically fingerprinted in [`CHECKSUMS.sha256`](CHECKSUMS.sha256) and declared in [`datapackage.json`](datapackage.json). Identical byte-for-byte mirrors and live official `.gov` API feeds (`/api/live/federal-pulse`, `/api/live/fmcsa-bond`, `/api/live/tx-wc-employer`, `/api/live/wa-contractor-bond`) are served at `https://compbond.com/data/`.
+All **20 data files** (totaling **879 observations**) are cryptographically fingerprinted in [`CHECKSUMS.sha256`](CHECKSUMS.sha256) and declared in [`datapackage.json`](datapackage.json). Identical byte-for-byte mirrors and live official `.gov` API feeds (`/api/live/federal-pulse`, `/api/live/fmcsa-bond`, `/api/live/tx-wc-employer`, `/api/live/wa-contractor-bond`) are served at `https://compbond.com/data/`.
 
 ---
 
@@ -52,11 +52,11 @@ Every statistic below is reproduced directly from `data/*.csv` via [`python3 exa
 - **Statutory Regime Flags**:
   - **4 Monthly-Converted Jurisdictions (`is_monthly_converted = true`)**: `AZ` (`$943.24`), `NV` (`$1,313.49`), `WA` (`$2,303.32`), `WY` (`$1,297.01`).
   - **6 Spendable / After-Tax Wage-Base States (`wage_base_type = spendable_after_tax`)**: `AK, CT, IA, ME, MI, RI`.
-- **Statutory Benefit Adequacy (`max_weekly_ttd_usd ÷ BLS QCEW 2026 Q1 SAWW`)**: 50-state median **`91.8%`** — ranging from **`52.0%`** (Georgia) to **`186.9%`** (Iowa).
+- **Statutory Benefit Adequacy (`max_weekly_ttd_exact_usd ÷ BLS QCEW 2026 Q2 SAWW`)**: 50-state median **`98.2%`** — ranging from **`57.4%`** (Georgia) to **`201.4%`** (Iowa), removing Q1 bonus distortion.
 
-### 3. Longitudinal Wage Growth & Construction Payroll Exposure (`panel-bls-qcew-2019-2026`, 408 Rows)
-- **51-Jurisdiction Mean All-Industry SAWW (`2019 → 2025` Annual Averages)**: Grew from **`$1,059.9/wk`** to **`$1,408.1/wk`** (**`+32.9%`** cumulative; **`4.85%/yr`** 6-year CAGR). `2026 Q1` mean SAWW: **`$1,513.7/wk`**.
-- **Private Construction (`NAICS 23`) Share of Total Covered Payroll**: **`6.22%`** across all `51/51` disclosed jurisdictions in `2024`, and **`6.44%`** across `34/51` disclosed jurisdictions in `2025` (all **27** BLS CIPSEA `disclosure_code = "N"` cells in `2025–2026 Q1` are cleanly coded `null` with `construction_disclosure_suppressed = true` — zero `$0` distortion).
+### 3. Longitudinal Wage Growth & Construction Payroll Exposure (`panel-bls-qcew-2019-2026`, 459 Rows)
+- **51-Jurisdiction Mean All-Industry SAWW (`2019 → 2025` Annual Averages)**: Grew from **`$1,059.9/wk`** to **`$1,408.1/wk`** (**`+32.9%`** cumulative; **`4.85%/yr`** 6-year CAGR). `2026 Q1` (Rev 1) mean SAWW: **`$1,512.9/wk`**; bonus-free `2026 Q2` mean SAWW: **`$1,402.0/wk`** (US national `$1,500/wk`, `+4.5% YoY`).
+- **Private Construction (`NAICS 23`) Share of Total Covered Payroll**: **`6.22%`** across all `51/51` disclosed jurisdictions in `2024`, and **`6.44%`** across `34/51` disclosed jurisdictions in `2025` (all **40** BLS CIPSEA `disclosure_code = "N"` cells across `2025`, `2026 Q1 Rev 1`, and `2026 Q2` are cleanly coded `null` with `construction_disclosure_suppressed = true` — zero `$0` distortion).
 
 ### 4. Official BLS SOII Nonfatal Occupational Injury Incidence (`bls-soii-injury-rates-2021-2025`, 80 Rows)
 - **Highest 2025 Total Recordable Case (`TRC`) Rates per 100 FTE**: Nursing Care Facilities `NAICS 6231` (**`5.0`**), Hospitals `NAICS 6221` (**`4.9`**), Warehousing & Storage `NAICS 493` (**`4.5`**), Roofing Contractors `NAICS 238160` (**`3.1`**), Plumbing/HVAC `NAICS 238220` (**`2.9`**).
@@ -129,7 +129,7 @@ ORDER BY mean_oregon_index_usd DESC;
 
 ```text
 compbond-open-data/
-├── data/                                    # 10 canonical 1NF datasets (CSV + JSON pairs, 20 files, 828 rows)
+├── data/                                    # 10 canonical 1NF datasets (CSV + JSON pairs, 20 files, 879 rows)
 ├── schemas/                                 # 10 Draft 2020-12 JSON Schemas (additionalProperties: false)
 ├── scripts/validate_datasets.py             # Zero-dependency automated QA, parity, CIPSEA & OSHA validator
 ├── examples/analyze_2026_benchmarks.py      # Reproducible econometric & external-validity analysis script

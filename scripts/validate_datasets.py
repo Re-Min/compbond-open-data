@@ -312,8 +312,9 @@ def validate_domain_invariants(loaded: dict[str, dict[str, Any]], ec: Validation
         ec.check(math.isclose(r["ttd_cap_to_bls_saww_pct"], expected_ratio, abs_tol=0.11), f"bls-saww[{sc}]: ratio mismatch")
 
     panel_recs = loaded["panel-bls-qcew-2019-2026"]["records"]
-    panel_keys = {(r["state_code"], r["year"]) for r in panel_recs}
-    ec.check(len(panel_keys) == 51 * 8, f"panel-bls-qcew: expected 408 unique (state, year) cells, got {len(panel_keys)}")
+    panel_keys = {(r["state_code"], r["period_label"]) for r in panel_recs}
+    ec.check(len(panel_keys) == 51 * 9, f"panel-bls-qcew: expected 459 unique (state, period_label) cells, got {len(panel_keys)}")
+    latest_saww_period = loaded["bls-saww-2026"]["bls_period"]
     for r in panel_recs:
         sc = r["state_code"]
         ec.check(r["state_fips"] == EXPECTED_51_JURISDICTIONS.get(sc), f"panel-bls-qcew[{sc}]: FIPS mismatch")
@@ -343,10 +344,10 @@ def validate_domain_invariants(loaded: dict[str, dict[str, Any]], ec: Validation
                 r["construction_avg_weekly_wage_usd"] is not None and r["construction_avg_weekly_wage_usd"] >= 500,
                 f"panel-bls-qcew[{sc},{r['year']}]: disclosed con avg weekly wage missing or < 500",
             )
-        if r["year"] == 2026 and sc in bls_2026:
+        if r["period_label"] == latest_saww_period and sc in bls_2026:
             ec.check(
                 r["total_covered_avg_weekly_wage_usd"] == bls_2026[sc]["bls_avg_weekly_wage_usd"],
-                f"panel-bls-qcew[{sc},2026]: SAWW mismatch vs bls-saww-2026",
+                f"panel-bls-qcew[{sc},{latest_saww_period}]: SAWW mismatch vs bls-saww-2026",
             )
 
     # 8. BLS SOII OSHA recordkeeping hierarchy invariant: DAFW <= DART <= TRC
