@@ -4,6 +4,24 @@ All notable factual corrections, new official datasets, statutory updates, and s
 
 ---
 
+## [v2026.12.4] — 2026-12-04 (2026 Statutory Enforcement Table, Live eCFR Audit & Broken-Link Remediation — Schema `2.2.0`)
+
+### Added — 10th Normalized Dataset & Expanded Federal/UK Statutory Coverage (Corpus Expanded from 9 → 10 Tables, 798 → 828 Records, 18 → 20 SHA-256 Files)
+1. **10th Dataset — 2026 US Federal, State & UK Compliance Enforcement Rules (`data/compliance-enforcement-2026.{csv,json}`, 25 rows · 18 columns)**:
+   - Distills 25 primary-source 2026 statutory compliance deadlines, stop-work order penalties, surety bond interpleader caps, and audit/exemption mandates across US federal CFR schedules (`49 CFR § 387.307`, `29 CFR § 2520.104-46`, `19 CFR § 113.13`, `13 CFR Part 115`, `26 CFR § 1.62-2`, `29 U.S.C. § 2612`), key US states (`CA, FL, NY, TX, WA, OH`), NCCI endorsements (`Item 3A/3C`, `WC 00 04 24 ANCC`), and UK HSE/HMRC rules (`ELCI Act 1969`, `12% IPT`).
+   - Joined on US Census 2-digit `state_fips` and `iso_3166_2` with `schemas/compliance-enforcement-2026.schema.json` (Draft 2020-12) and full referential integrity validation in `scripts/validate_datasets.py`.
+2. **Expanded Table 5 (`data/federal-and-intl-statutes-2026.{csv,json}`, 9 → 14 rows)**:
+   - Added 5 verified 2026 federal/UK statutory entries: ERISA Small-Plan 5% Non-Qualifying Assets 100% Bond Audit Waiver (`29 CFR § 2520.104-46`), SBA Surety Bond Guarantee QuickApp & $9M/$14M ceilings (`13 CFR Part 115`), Davis-Bacon ERISA Fringe Trust Payroll Rule (`29 CFR Part 5`), US CBP 15-Day Continuous Bond Insufficiency Cure (`19 CFR § 113.13(c)`), and UK Sole-Director 50%+ Shareholding EL Exemption (`SI 1998/2573 Reg. 2(1)(b)`).
+   - Updated FMCSA `49 CFR § 387.307` citations (`us-fmcsa-bmc-84`, `us-fmcsa-bmc-85`) following live eCFR Versioner API verification to include **`91 FR 45661` (July 21, 2026)** alongside the January 16, 2026 compliance date.
+
+### Fixed — Live 50-State `.gov` Sentinel Audit Remediation (`state-wc-2026`, `state-settlement-2026`)
+- Verified live eCFR Title 49 (`2026-12-02` amendment affected Parts 171–173 HazMat only; Part 387 intact through `91 FR 45661`) and audited all 11 sentinel-flagged state portals (`AK, GA, HI, IL, IA, MN, MS, ND, OR, RI, VT`: confirmed active 2026 exact-cent TTD/PPD ceilings remain 100% accurate).
+- Replaced two retired state agency URLs returning HTTP 404:
+  - **Kentucky (`KY`)**: `https://labor.ky.gov/comp/` → `https://elc.ky.gov/Workers-Compensation/Pages/default.aspx`
+  - **Nevada (`NV`)**: `https://dir.nv.gov/WCS/` → `https://www.dir.nv.gov/workers-comp/`
+
+---
+
 ## [v2026.12.3] — 2026-12-02 (Zenodo Archival Metadata & DOI Minting Release — Schema `2.1.0`)
 
 ### Added

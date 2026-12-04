@@ -61,8 +61,9 @@ def main() -> None:
     panel = load_csv("panel-bls-qcew-2019-2026.csv")
     oregon = load_csv("oregon-dcbs-wc-rate-ranking-2024.csv")
     soii = load_csv("bls-soii-injury-rates-2021-2025.csv")
+    comp = load_csv("compliance-enforcement-2026.csv")
 
-    print("=== COMPBOND OPEN DATA (v2026.12.2) — REPRODUCIBLE ACADEMIC SUMMARY ===\n")
+    print("=== COMPBOND OPEN DATA (v2026.12.4) — REPRODUCIBLE ACADEMIC SUMMARY ===\n")
 
     # 1. Class codes
     mids = [float(r["benchmark_mid_per_100"]) for r in cc]
@@ -119,7 +120,8 @@ def main() -> None:
     print(f"[6] Official BLS SOII Injury Incidence Panel 2021–2025 (n={len(soii)} rows = 16 NAICS x 5 yrs)")
     print("    Top 5 TRC rates (2025 / 100 FTE)    :", ", ".join(f"{r['naics_code']} {r['trc_rate_per_100_fte']}" for r in s2025[:5]))
     print("    Lowest 3 TRC rates (2025 / 100 FTE) :", ", ".join(f"{r['naics_code']} {r['trc_rate_per_100_fte']}" for r in s2025[-3:]))
-    print(f"\n[7] Federal & UK Statutes (n={len(fed)}) | Total corpus: {len(cc)+len(wc)+len(bonds)+len(settle)+len(fed)+len(saww)+len(panel)+len(oregon)+len(soii)} records across 9 tables.")
+    print(f"\n[7] Federal & UK Statutes (n={len(fed)}) + 2026 Compliance Enforcement Rules (n={len(comp)})")
+    print(f"    Total corpus: {len(cc)+len(wc)+len(bonds)+len(settle)+len(fed)+len(saww)+len(panel)+len(oregon)+len(soii)+len(comp)} records across 10 tables.")
 
 
 if __name__ == "__main__":

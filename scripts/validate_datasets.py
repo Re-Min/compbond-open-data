@@ -46,6 +46,7 @@ DATASETS = [
     "panel-bls-qcew-2019-2026",
     "oregon-dcbs-wc-rate-ranking-2024",
     "bls-soii-injury-rates-2021-2025",
+    "compliance-enforcement-2026",
 ]
 
 STATE_50_DATASETS = [
@@ -358,10 +359,26 @@ def validate_domain_invariants(loaded: dict[str, dict[str, Any]], ec: Validation
 
     # 9. Federal & Intl invariants
     fed_recs = loaded["federal-and-intl-statutes-2026"]["records"]
-    ec.check(len({r["statute_id"] for r in fed_recs}) == 9, "federal-and-intl: expected 9 unique statute_ids")
+    ec.check(len({r["statute_id"] for r in fed_recs}) == 14, "federal-and-intl: expected 14 unique statute_ids")
     for r in fed_recs:
         if r["statutory_ceiling_amount"] is not None:
             ec.check(r["statutory_ceiling_amount"] >= r["statutory_floor_amount"], f"federal[{r['statute_id']}]: ceiling < floor")
+
+    # 10. Compliance enforcement 2026 invariants (25 rules, FIPS/ISO parity, floor <= ceiling)
+    comp_recs = loaded["compliance-enforcement-2026"]["records"]
+    ec.check(len({r["rule_id"] for r in comp_recs}) == 25, "compliance-enforcement-2026: expected 25 unique rule_ids")
+    for r in comp_recs:
+        jc = r["jurisdiction_code"]
+        if jc in EXPECTED_50_STATES:
+            ec.check(r["state_fips"] == EXPECTED_50_STATES[jc], f"compliance[{r['rule_id']}]: FIPS mismatch for {jc}")
+            ec.check(r["iso_3166_2"] == f"US-{jc}", f"compliance[{r['rule_id']}]: ISO 3166-2 mismatch for {jc}")
+        else:
+            ec.check(jc in {"US", "GB"}, f"compliance[{r['rule_id']}]: unexpected jurisdiction_code {jc!r}")
+            ec.check(r["state_fips"] is None, f"compliance[{r['rule_id']}]: non-state rule must have state_fips=null")
+            ec.check(r["iso_3166_2"] == jc, f"compliance[{r['rule_id']}]: ISO code mismatch for {jc}")
+        fl, cl = r["penalty_or_threshold_floor"], r["penalty_or_threshold_ceiling"]
+        if fl is not None and cl is not None:
+            ec.check(cl >= fl, f"compliance[{r['rule_id']}]: ceiling ({cl}) < floor ({fl})")
 
 
 def validate_checksums(ec: ValidationErrorCollector) -> int:

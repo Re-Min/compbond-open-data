@@ -270,3 +270,30 @@ Official U.S. Bureau of Labor Statistics **Survey of Occupational Injuries and I
 | `provenance_tier` | `string` | Const | Metadata | `"bls_official_soii"` |
 | `synced_at_iso` | `string` | ISO 8601 (`YYYY-MM-DD`) | Metadata | Date fetched from BLS Public API v1. |
 | `source_api_url` | `string` | HTTPS URL | Provenance | Official BLS Public API v1 endpoint (`https://api.bls.gov/publicAPI/v1/timeseries/data/`). |
+
+---
+
+## Table 10: `compliance-enforcement-2026.{csv,json}` (25 rows · 18 columns)
+
+Primary-source 1NF regulatory enforcement dataset distilling **25 verified 2026 statutory mandates, civil penalty schedules, stop-work orders, surety claim windows, and payroll audit/exemption rules** across US federal CFR schedules (`49 CFR § 387.307` updated through `91 FR 45661`, `29 CFR § 2520.104-46`, `19 CFR § 113.13`, `13 CFR Part 115`, `26 CFR § 1.62-2`, `29 U.S.C. § 2612`), key US state jurisdictions (`CA, FL, NY, TX, WA, OH`), NCCI endorsements, and UK HSE/HMRC mandates.
+
+| Column | Type | Units / Format | Provenance Tier | Constraints / Coding Notes |
+| --- | --- | --- | --- | --- |
+| `rule_id` | `string` | `^[a-z0-9-]+$` | Primary key | Unique slug identifying each statutory/regulatory enforcement rule. |
+| `jurisdiction_code` | `string` | `^[A-Z]{2}$` | Geographic key | 2-letter US state code (`CA`, `FL`, `NY`, `TX`, `WA`, `OH`), `"US"` (Federal / Multi-State NCCI), or `"GB"` (United Kingdom). |
+| `state_fips` | `string \| null` | `^[0-9]{2}$` or `null` | Foreign key | Exact 2-digit US Census FIPS code for US state rules (`"06"`, `"12"`, `"36"`, `"39"`, `"48"`, `"53"`), strictly `null` for US Federal and UK rules. |
+| `iso_3166_2` | `string` | `US`, `GB`, or `US-[A-Z]{2}` | Geographic key | ISO 3166-2 standard jurisdiction code matching `state-wc-2026`. |
+| `jurisdiction_name` | `string` | Plain text | Geographic label | Full jurisdiction name (`California`, `US Federal`, `United Kingdom`, etc.). |
+| `domain` | `string` | Enum (10 categories) | Classification | One of `wc_enforcement`, `wc_audit_payroll`, `wc_exemption_owner`, `wc_non_subscriber`, `surety_bond_enforcement`, `erisa_fiduciary`, `customs_trade`, `freight_broker`, `uk_liability`, `injured_worker_protection`. |
+| `rule_title` | `string` | Plain text | Metadata | Concise descriptive rule title. |
+| `primary_citation` | `string` | Statutory citation | `statutory_exact` | Exact U.S.C., C.F.R., Federal Register (`91 FR 45661`), state code, NCCI endorsement, or UK SI citation. |
+| `effective_date_iso` | `string` | ISO 8601 (`YYYY-MM-DD`) | `statutory_exact` | Statutory effective or compliance date (e.g., `2026-01-16` FMCSA rule, `2026-07-21` `91 FR 45661`, `2028-01-01` CA SB 1455). |
+| `statutory_deadline_days` | `integer \| null` | Days (`1`–`365`) | `statutory_exact` | Statutory notice, cure, or filing deadline in days where numeric (`2`, `7`, `10`, `15`, `30`, `60`, `84`), else `null`. |
+| `deadline_day_type` | `string` | Enum | `statutory_exact` | One of `calendar_days`, `business_days`, `annual_filing`, `ongoing_mandate`. |
+| `currency` | `string` | `USD` or `GBP` | Metadata | Currency unit for `penalty_or_threshold_floor` and `penalty_or_threshold_ceiling`. |
+| `penalty_or_threshold_floor` | `integer \| null` | Whole currency | `statutory_exact` | Statutory minimum fine, bond floor, or monetary threshold (`<= ceiling` when both non-null). |
+| `penalty_or_threshold_ceiling` | `integer \| null` | Whole currency | `statutory_exact` | Statutory maximum fine, aggregate bond cap, or program ceiling (`null` if uncapped or multiplier-based). |
+| `enforcement_summary` | `string` | Plain text (1NF) | `statutory_exact` / `regulatory_rule` | Concise scholarly summary of enforcement mechanism and compliance triggers. |
+| `official_agency_url` | `string` | HTTPS URL | Provenance | Live-verified official `.gov`, `.gov.uk`, or eCFR reference URL. |
+| `provenance_tier` | `string` | Enum | Metadata | `"statutory_exact"` or `"regulatory_rule"`. |
+| `canonical_guide_url` | `string` | HTTPS URL | Cross-reference | Canonical CompBond 2026 flagship reference guide and interactive calculator URL. |

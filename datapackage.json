@@ -2,8 +2,8 @@
   "profile": "tabular-data-package",
   "name": "compbond-open-data",
   "title": "CompBond 2026 US Workers' Compensation, Surety Bond, Longitudinal BLS & Oregon DCBS Academic Open Datasets",
-  "description": "Publication-grade, strictly 1NF CC BY 4.0 empirical datasets spanning 9 tables (798 observations): 50 US workers' compensation class code benchmarks, all 50 states' rating bureaus, statutes, ghost policy rules, surety bond statutory limits with parsed numeric bounds, active 2026 TTD/PPD exact-cent benefit ceilings, 9 US federal & UK statutory programs, a quarterly BLS QCEW SAWW snapshot, a balanced 2019–2026 51-jurisdiction BLS QCEW longitudinal panel (408 rows), the verbatim Oregon DCBS CY 2024 Premium Rate Ranking (Report 440-2083, 51 jurisdictions), and 2021–2025 official BLS SOII occupational injury incidence rates (16 NAICS × 5 years) — standardized with US Census FIPS codes, ISO 3166-2 identifiers, Draft 2020-12 JSON Schemas, and SHA-256 verification.",
-  "version": "2026.12.3",
+  "description": "Publication-grade, strictly 1NF CC BY 4.0 empirical datasets spanning 10 tables (828 observations): 50 US workers' compensation class code benchmarks, all 50 states' rating bureaus, statutes, ghost policy rules, surety bond statutory limits with parsed numeric bounds, active 2026 TTD/PPD exact-cent benefit ceilings, 14 US federal & UK statutory programs, a quarterly BLS QCEW SAWW snapshot, a balanced 2019–2026 51-jurisdiction BLS QCEW longitudinal panel (408 rows), the verbatim Oregon DCBS CY 2024 Premium Rate Ranking (Report 440-2083, 51 jurisdictions), 2021–2025 official BLS SOII occupational injury incidence rates (16 NAICS × 5 years), and 25 verified 2026 US federal, state, and UK compliance enforcement & penalty rules — standardized with US Census FIPS codes, ISO 3166-2 identifiers, Draft 2020-12 JSON Schemas, and SHA-256 verification.",
+  "version": "2026.12.4",
   "homepage": "https://compbond.com/methodology",
   "id": "https://doi.org/10.5281/zenodo.24745495",
   "created": "2026-12-01",
@@ -79,23 +79,137 @@
       "schema": {
         "primaryKey": "code",
         "fields": [
-          { "name": "code", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^[0-9]{4}$" } },
-          { "name": "title", "type": "string", "constraints": { "required": true } },
-          { "name": "short_title", "type": "string", "constraints": { "required": true } },
-          { "name": "category", "type": "string", "constraints": { "required": true } },
-          { "name": "risk_tier", "type": "string", "constraints": { "required": true, "enum": ["Low", "Moderate", "High", "Very High"] } },
-          { "name": "rate_low_per_100", "type": "number", "constraints": { "required": true, "minimum": 0.01 } },
-          { "name": "rate_high_per_100", "type": "number", "constraints": { "required": true, "minimum": 0.05 } },
-          { "name": "benchmark_mid_per_100", "type": "number", "constraints": { "required": true, "minimum": 0.02 } },
-          { "name": "ca_wcirb_code", "type": "string", "constraints": { "required": true } },
-          { "name": "ny_nycirb_code", "type": "string", "constraints": { "required": true } },
-          { "name": "pa_pcrb_code", "type": "string", "constraints": { "required": true } },
-          { "name": "split_eligible", "type": "boolean", "constraints": { "required": true } },
-          { "name": "included_roles", "type": "string", "constraints": { "required": true } },
-          { "name": "audit_trap", "type": "string", "constraints": { "required": true } },
-          { "name": "provenance_tier", "type": "string", "constraints": { "required": true } },
-          { "name": "last_verified_iso", "type": "date", "constraints": { "required": true } },
-          { "name": "canonical_url", "type": "string", "format": "uri", "constraints": { "required": true } }
+          {
+            "name": "code",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "pattern": "^[0-9]{4}$"
+            }
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "short_title",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "category",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "risk_tier",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "Low",
+                "Moderate",
+                "High",
+                "Very High"
+              ]
+            }
+          },
+          {
+            "name": "rate_low_per_100",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0.01
+            }
+          },
+          {
+            "name": "rate_high_per_100",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0.05
+            }
+          },
+          {
+            "name": "benchmark_mid_per_100",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0.02
+            }
+          },
+          {
+            "name": "ca_wcirb_code",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "ny_nycirb_code",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "pa_pcrb_code",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "split_eligible",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "included_roles",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "audit_trap",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "provenance_tier",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "last_verified_iso",
+            "type": "date",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "canonical_url",
+            "type": "string",
+            "format": "uri",
+            "constraints": {
+              "required": true
+            }
+          }
         ]
       }
     },
@@ -113,38 +227,243 @@
         "foreignKeys": [
           {
             "fields": "state_code",
-            "reference": { "resource": "oregon-dcbs-wc-rate-ranking-2024", "fields": "state_code" }
+            "reference": {
+              "resource": "oregon-dcbs-wc-rate-ranking-2024",
+              "fields": "state_code"
+            }
           }
         ],
         "fields": [
-          { "name": "state_code", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^[A-Z]{2}$" } },
-          { "name": "state_fips", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^[0-9]{2}$" } },
-          { "name": "iso_3166_2", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^US-[A-Z]{2}$" } },
-          { "name": "state_name", "type": "string", "constraints": { "required": true } },
-          { "name": "slug", "type": "string", "constraints": { "required": true, "unique": true } },
-          { "name": "census_region", "type": "string", "constraints": { "required": true, "enum": ["Northeast", "Midwest", "South", "West"] } },
-          { "name": "census_division", "type": "string", "constraints": { "required": true } },
-          { "name": "bureau_type", "type": "string", "constraints": { "required": true, "enum": ["NCCI", "Independent Bureau", "Monopolistic State Fund"] } },
-          { "name": "bureau_name", "type": "string", "constraints": { "required": true } },
-          { "name": "state_agency", "type": "string", "constraints": { "required": true } },
-          { "name": "agency_url", "type": "string", "format": "uri", "constraints": { "required": true } },
-          { "name": "wc_statute", "type": "string", "constraints": { "required": true } },
-          { "name": "coverage_threshold", "type": "string", "constraints": { "required": true } },
-          { "name": "rate_multiplier", "type": "number", "constraints": { "required": true, "minimum": 0.5, "maximum": 2.0 } },
-          { "name": "oregon_dcbs_2024_rank", "type": "integer", "constraints": { "required": true, "minimum": 1, "maximum": 51 } },
-          { "name": "oregon_dcbs_2024_index_usd", "type": "number", "constraints": { "required": true, "minimum": 0.25, "maximum": 5.0 } },
-          { "name": "oregon_dcbs_2024_pct_median", "type": "integer", "constraints": { "required": true, "minimum": 20, "maximum": 350 } },
-          { "name": "ghost_policy_status", "type": "string", "constraints": { "required": true, "enum": ["Allowed", "Restricted", "Not Needed / Optional", "Monopolistic Fund"] } },
-          { "name": "ghost_policy_cost_range", "type": "string", "constraints": { "required": true } },
-          { "name": "exemption_rule", "type": "string", "constraints": { "required": true } },
-          { "name": "official_form_code", "type": "string", "constraints": { "required": true } },
-          { "name": "exemption_fee_note", "type": "string", "constraints": { "required": true } },
-          { "name": "uninsured_penalty", "type": "string", "constraints": { "required": true } },
-          { "name": "verification_portal", "type": "string", "constraints": { "required": true } },
-          { "name": "rate_index_provenance", "type": "string", "constraints": { "required": true } },
-          { "name": "statutory_provenance", "type": "string", "constraints": { "required": true } },
-          { "name": "last_verified_iso", "type": "date", "constraints": { "required": true } },
-          { "name": "canonical_url", "type": "string", "format": "uri", "constraints": { "required": true } }
+          {
+            "name": "state_code",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "pattern": "^[A-Z]{2}$"
+            }
+          },
+          {
+            "name": "state_fips",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "pattern": "^[0-9]{2}$"
+            }
+          },
+          {
+            "name": "iso_3166_2",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "pattern": "^US-[A-Z]{2}$"
+            }
+          },
+          {
+            "name": "state_name",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "slug",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "census_region",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "Northeast",
+                "Midwest",
+                "South",
+                "West"
+              ]
+            }
+          },
+          {
+            "name": "census_division",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "bureau_type",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "NCCI",
+                "Independent Bureau",
+                "Monopolistic State Fund"
+              ]
+            }
+          },
+          {
+            "name": "bureau_name",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "state_agency",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "agency_url",
+            "type": "string",
+            "format": "uri",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "wc_statute",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "coverage_threshold",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "rate_multiplier",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0.5,
+              "maximum": 2.0
+            }
+          },
+          {
+            "name": "oregon_dcbs_2024_rank",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 51
+            }
+          },
+          {
+            "name": "oregon_dcbs_2024_index_usd",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0.25,
+              "maximum": 5.0
+            }
+          },
+          {
+            "name": "oregon_dcbs_2024_pct_median",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 20,
+              "maximum": 350
+            }
+          },
+          {
+            "name": "ghost_policy_status",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "Allowed",
+                "Restricted",
+                "Not Needed / Optional",
+                "Monopolistic Fund"
+              ]
+            }
+          },
+          {
+            "name": "ghost_policy_cost_range",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "exemption_rule",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "official_form_code",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "exemption_fee_note",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "uninsured_penalty",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "verification_portal",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "rate_index_provenance",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "statutory_provenance",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "last_verified_iso",
+            "type": "date",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "canonical_url",
+            "type": "string",
+            "format": "uri",
+            "constraints": {
+              "required": true
+            }
+          }
         ]
       }
     },
@@ -162,50 +481,307 @@
         "foreignKeys": [
           {
             "fields": "state_code",
-            "reference": { "resource": "state-wc-2026", "fields": "state_code" }
+            "reference": {
+              "resource": "state-wc-2026",
+              "fields": "state_code"
+            }
           },
           {
             "fields": "state_fips",
-            "reference": { "resource": "state-wc-2026", "fields": "state_fips" }
+            "reference": {
+              "resource": "state-wc-2026",
+              "fields": "state_fips"
+            }
           }
         ],
         "fields": [
-          { "name": "state_code", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^[A-Z]{2}$" } },
-          { "name": "state_fips", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^[0-9]{2}$" } },
-          { "name": "iso_3166_2", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^US-[A-Z]{2}$" } },
-          { "name": "state_name", "type": "string", "constraints": { "required": true } },
-          { "name": "slug", "type": "string", "constraints": { "required": true, "unique": true } },
-          { "name": "census_region", "type": "string", "constraints": { "required": true, "enum": ["Northeast", "Midwest", "South", "West"] } },
-          { "name": "census_division", "type": "string", "constraints": { "required": true } },
-          { "name": "contractor_scope", "type": "string", "constraints": { "required": true, "enum": ["Statewide", "Trade / Local", "Threshold-Based"] } },
-          { "name": "contractor_statute", "type": "string", "constraints": { "required": true } },
-          { "name": "contractor_bond_amount", "type": "string", "constraints": { "required": true } },
-          { "name": "contractor_bond_baseline_usd", "type": "integer", "constraints": { "required": true, "minimum": 1000 } },
-          { "name": "contractor_bond_min_usd", "type": "integer", "constraints": { "required": false, "minimum": 500 } },
-          { "name": "contractor_bond_max_usd", "type": "integer", "constraints": { "required": false, "minimum": 1000 } },
-          { "name": "contractor_is_tiered", "type": "boolean", "constraints": { "required": true } },
-          { "name": "contractor_board", "type": "string", "constraints": { "required": true } },
-          { "name": "contractor_board_url", "type": "string", "format": "uri", "constraints": { "required": true } },
-          { "name": "dealer_statute", "type": "string", "constraints": { "required": true } },
-          { "name": "dealer_bond_form", "type": "string", "constraints": { "required": true } },
-          { "name": "dealer_bond_amount", "type": "string", "constraints": { "required": true } },
-          { "name": "dealer_bond_baseline_usd", "type": "integer", "constraints": { "required": true, "minimum": 5000 } },
-          { "name": "dealer_bond_min_usd", "type": "integer", "constraints": { "required": true, "minimum": 5000 } },
-          { "name": "dealer_bond_max_usd", "type": "integer", "constraints": { "required": true, "minimum": 5000 } },
-          { "name": "dealer_agency", "type": "string", "constraints": { "required": true } },
-          { "name": "bonded_title_statute", "type": "string", "constraints": { "required": true } },
-          { "name": "bonded_title_forms", "type": "string", "constraints": { "required": true } },
-          { "name": "bonded_title_multiplier", "type": "string", "constraints": { "required": true, "enum": ["1x (Fair Market Value)", "1.5x", "2x", "Not Offered / Court Order"] } },
-          { "name": "bonded_title_duration", "type": "string", "constraints": { "required": true } },
-          { "name": "notary_bond_required", "type": "boolean", "constraints": { "required": true } },
-          { "name": "notary_bond_usd", "type": "integer", "constraints": { "required": false, "minimum": 500 } },
-          { "name": "notary_bond_amount", "type": "string", "constraints": { "required": true } },
-          { "name": "notary_term", "type": "string", "constraints": { "required": true } },
-          { "name": "provenance_tier", "type": "string", "constraints": { "required": true } },
-          { "name": "last_verified_iso", "type": "date", "constraints": { "required": true } },
-          { "name": "contractor_url", "type": "string", "format": "uri", "constraints": { "required": true } },
-          { "name": "auto_dealer_url", "type": "string", "format": "uri", "constraints": { "required": true } },
-          { "name": "bonded_title_url", "type": "string", "format": "uri", "constraints": { "required": true } }
+          {
+            "name": "state_code",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "pattern": "^[A-Z]{2}$"
+            }
+          },
+          {
+            "name": "state_fips",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "pattern": "^[0-9]{2}$"
+            }
+          },
+          {
+            "name": "iso_3166_2",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "pattern": "^US-[A-Z]{2}$"
+            }
+          },
+          {
+            "name": "state_name",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "slug",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "census_region",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "Northeast",
+                "Midwest",
+                "South",
+                "West"
+              ]
+            }
+          },
+          {
+            "name": "census_division",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "contractor_scope",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "Statewide",
+                "Trade / Local",
+                "Threshold-Based"
+              ]
+            }
+          },
+          {
+            "name": "contractor_statute",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "contractor_bond_amount",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "contractor_bond_baseline_usd",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1000
+            }
+          },
+          {
+            "name": "contractor_bond_min_usd",
+            "type": "integer",
+            "constraints": {
+              "required": false,
+              "minimum": 500
+            }
+          },
+          {
+            "name": "contractor_bond_max_usd",
+            "type": "integer",
+            "constraints": {
+              "required": false,
+              "minimum": 1000
+            }
+          },
+          {
+            "name": "contractor_is_tiered",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "contractor_board",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "contractor_board_url",
+            "type": "string",
+            "format": "uri",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "dealer_statute",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "dealer_bond_form",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "dealer_bond_amount",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "dealer_bond_baseline_usd",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 5000
+            }
+          },
+          {
+            "name": "dealer_bond_min_usd",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 5000
+            }
+          },
+          {
+            "name": "dealer_bond_max_usd",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 5000
+            }
+          },
+          {
+            "name": "dealer_agency",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "bonded_title_statute",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "bonded_title_forms",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "bonded_title_multiplier",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "1x (Fair Market Value)",
+                "1.5x",
+                "2x",
+                "Not Offered / Court Order"
+              ]
+            }
+          },
+          {
+            "name": "bonded_title_duration",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "notary_bond_required",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "notary_bond_usd",
+            "type": "integer",
+            "constraints": {
+              "required": false,
+              "minimum": 500
+            }
+          },
+          {
+            "name": "notary_bond_amount",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "notary_term",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "provenance_tier",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "last_verified_iso",
+            "type": "date",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "contractor_url",
+            "type": "string",
+            "format": "uri",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "auto_dealer_url",
+            "type": "string",
+            "format": "uri",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "bonded_title_url",
+            "type": "string",
+            "format": "uri",
+            "constraints": {
+              "required": true
+            }
+          }
         ]
       }
     },
@@ -223,51 +799,314 @@
         "foreignKeys": [
           {
             "fields": "state_code",
-            "reference": { "resource": "state-wc-2026", "fields": "state_code" }
+            "reference": {
+              "resource": "state-wc-2026",
+              "fields": "state_code"
+            }
           },
           {
             "fields": "state_fips",
-            "reference": { "resource": "state-wc-2026", "fields": "state_fips" }
+            "reference": {
+              "resource": "state-wc-2026",
+              "fields": "state_fips"
+            }
           }
         ],
         "fields": [
-          { "name": "state_code", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^[A-Z]{2}$" } },
-          { "name": "state_fips", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^[0-9]{2}$" } },
-          { "name": "iso_3166_2", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^US-[A-Z]{2}$" } },
-          { "name": "state_name", "type": "string", "constraints": { "required": true } },
-          { "name": "slug", "type": "string", "constraints": { "required": true, "unique": true } },
-          { "name": "census_region", "type": "string", "constraints": { "required": true, "enum": ["Northeast", "Midwest", "South", "West"] } },
-          { "name": "census_division", "type": "string", "constraints": { "required": true } },
-          { "name": "wc_statute", "type": "string", "constraints": { "required": true } },
-          { "name": "rate_effective_period", "type": "string", "constraints": { "required": true } },
-          { "name": "wage_replacement_rate", "type": "number", "constraints": { "required": true, "minimum": 0.5, "maximum": 0.9 } },
-          { "name": "wage_base_type", "type": "string", "constraints": { "required": true, "enum": ["gross_aww", "spendable_after_tax"] } },
-          { "name": "is_monthly_converted", "type": "boolean", "constraints": { "required": true } },
-          { "name": "max_weekly_ttd_usd", "type": "integer", "constraints": { "required": true, "minimum": 400 } },
-          { "name": "max_weekly_ttd_exact_usd", "type": "number", "constraints": { "required": true, "minimum": 400 } },
-          { "name": "max_weekly_ppd_usd", "type": "integer", "constraints": { "required": true, "minimum": 150 } },
-          { "name": "max_weekly_ppd_exact_usd", "type": "number", "constraints": { "required": true, "minimum": 150 } },
-          { "name": "waiting_period_days", "type": "integer", "constraints": { "required": true, "minimum": 1, "maximum": 14 } },
-          { "name": "arm_weeks", "type": "integer", "constraints": { "required": true, "minimum": 100 } },
-          { "name": "leg_weeks", "type": "integer", "constraints": { "required": true, "minimum": 100 } },
-          { "name": "hand_weeks", "type": "integer", "constraints": { "required": true, "minimum": 50 } },
-          { "name": "foot_weeks", "type": "integer", "constraints": { "required": true, "minimum": 50 } },
-          { "name": "eye_weeks", "type": "integer", "constraints": { "required": true, "minimum": 50 } },
-          { "name": "thumb_weeks", "type": "integer", "constraints": { "required": true, "minimum": 20 } },
-          { "name": "index_finger_weeks", "type": "integer", "constraints": { "required": true, "minimum": 15 } },
-          { "name": "hearing_both_ears_weeks", "type": "integer", "constraints": { "required": true, "minimum": 50 } },
-          { "name": "arm_scheduled_max_usd", "type": "integer", "constraints": { "required": true } },
-          { "name": "leg_scheduled_max_usd", "type": "integer", "constraints": { "required": true } },
-          { "name": "hand_scheduled_max_usd", "type": "integer", "constraints": { "required": true } },
-          { "name": "impairment_system", "type": "string", "constraints": { "required": true } },
-          { "name": "notice_deadline", "type": "string", "constraints": { "required": true } },
-          { "name": "filing_limitation", "type": "string", "constraints": { "required": true } },
-          { "name": "attorney_fee_cap", "type": "string", "constraints": { "required": true } },
-          { "name": "agency_name", "type": "string", "constraints": { "required": true } },
-          { "name": "agency_url", "type": "string", "format": "uri", "constraints": { "required": true } },
-          { "name": "provenance_tier", "type": "string", "constraints": { "required": true } },
-          { "name": "last_verified_iso", "type": "date", "constraints": { "required": true } },
-          { "name": "canonical_url", "type": "string", "format": "uri", "constraints": { "required": true } }
+          {
+            "name": "state_code",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "pattern": "^[A-Z]{2}$"
+            }
+          },
+          {
+            "name": "state_fips",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "pattern": "^[0-9]{2}$"
+            }
+          },
+          {
+            "name": "iso_3166_2",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "pattern": "^US-[A-Z]{2}$"
+            }
+          },
+          {
+            "name": "state_name",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "slug",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "census_region",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "Northeast",
+                "Midwest",
+                "South",
+                "West"
+              ]
+            }
+          },
+          {
+            "name": "census_division",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "wc_statute",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "rate_effective_period",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "wage_replacement_rate",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0.5,
+              "maximum": 0.9
+            }
+          },
+          {
+            "name": "wage_base_type",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "gross_aww",
+                "spendable_after_tax"
+              ]
+            }
+          },
+          {
+            "name": "is_monthly_converted",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "max_weekly_ttd_usd",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 400
+            }
+          },
+          {
+            "name": "max_weekly_ttd_exact_usd",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 400
+            }
+          },
+          {
+            "name": "max_weekly_ppd_usd",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 150
+            }
+          },
+          {
+            "name": "max_weekly_ppd_exact_usd",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 150
+            }
+          },
+          {
+            "name": "waiting_period_days",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 14
+            }
+          },
+          {
+            "name": "arm_weeks",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 100
+            }
+          },
+          {
+            "name": "leg_weeks",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 100
+            }
+          },
+          {
+            "name": "hand_weeks",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 50
+            }
+          },
+          {
+            "name": "foot_weeks",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 50
+            }
+          },
+          {
+            "name": "eye_weeks",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 50
+            }
+          },
+          {
+            "name": "thumb_weeks",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 20
+            }
+          },
+          {
+            "name": "index_finger_weeks",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 15
+            }
+          },
+          {
+            "name": "hearing_both_ears_weeks",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 50
+            }
+          },
+          {
+            "name": "arm_scheduled_max_usd",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "leg_scheduled_max_usd",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "hand_scheduled_max_usd",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "impairment_system",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "notice_deadline",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "filing_limitation",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "attorney_fee_cap",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "agency_name",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "agency_url",
+            "type": "string",
+            "format": "uri",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "provenance_tier",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "last_verified_iso",
+            "type": "date",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "canonical_url",
+            "type": "string",
+            "format": "uri",
+            "constraints": {
+              "required": true
+            }
+          }
         ]
       }
     },
@@ -283,21 +1122,128 @@
       "schema": {
         "primaryKey": "statute_id",
         "fields": [
-          { "name": "statute_id", "type": "string", "constraints": { "required": true, "unique": true } },
-          { "name": "jurisdiction", "type": "string", "constraints": { "required": true, "enum": ["US Federal", "United Kingdom"] } },
-          { "name": "iso_3166_1", "type": "string", "constraints": { "required": true, "enum": ["US", "GB"] } },
-          { "name": "domain", "type": "string", "constraints": { "required": true } },
-          { "name": "program_name", "type": "string", "constraints": { "required": true } },
-          { "name": "primary_citation", "type": "string", "constraints": { "required": true } },
-          { "name": "administering_agency", "type": "string", "constraints": { "required": true } },
-          { "name": "official_agency_url", "type": "string", "format": "uri", "constraints": { "required": true } },
-          { "name": "currency", "type": "string", "constraints": { "required": true, "enum": ["USD", "GBP"] } },
-          { "name": "statutory_floor_amount", "type": "integer", "constraints": { "required": true, "minimum": 0 } },
-          { "name": "statutory_ceiling_amount", "type": "integer", "constraints": { "required": false, "minimum": 0 } },
-          { "name": "formula_or_threshold_rule", "type": "string", "constraints": { "required": true } },
-          { "name": "provenance_tier", "type": "string", "constraints": { "required": true } },
-          { "name": "last_verified_iso", "type": "date", "constraints": { "required": true } },
-          { "name": "canonical_url", "type": "string", "format": "uri", "constraints": { "required": true } }
+          {
+            "name": "statute_id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "jurisdiction",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "US Federal",
+                "United Kingdom"
+              ]
+            }
+          },
+          {
+            "name": "iso_3166_1",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "US",
+                "GB"
+              ]
+            }
+          },
+          {
+            "name": "domain",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "program_name",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "primary_citation",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "administering_agency",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "official_agency_url",
+            "type": "string",
+            "format": "uri",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "currency",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "USD",
+                "GBP"
+              ]
+            }
+          },
+          {
+            "name": "statutory_floor_amount",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "statutory_ceiling_amount",
+            "type": "integer",
+            "constraints": {
+              "required": false,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "formula_or_threshold_rule",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "provenance_tier",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "last_verified_iso",
+            "type": "date",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "canonical_url",
+            "type": "string",
+            "format": "uri",
+            "constraints": {
+              "required": true
+            }
+          }
         ]
       }
     },
@@ -315,33 +1261,162 @@
         "foreignKeys": [
           {
             "fields": "state_code",
-            "reference": { "resource": "state-wc-2026", "fields": "state_code" }
+            "reference": {
+              "resource": "state-wc-2026",
+              "fields": "state_code"
+            }
           },
           {
             "fields": "state_fips",
-            "reference": { "resource": "state-wc-2026", "fields": "state_fips" }
+            "reference": {
+              "resource": "state-wc-2026",
+              "fields": "state_fips"
+            }
           }
         ],
         "fields": [
-          { "name": "state_code", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^[A-Z]{2}$" } },
-          { "name": "state_fips", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^[0-9]{2}$" } },
-          { "name": "iso_3166_2", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^US-[A-Z]{2}$" } },
-          { "name": "state_name", "type": "string", "constraints": { "required": true } },
-          { "name": "slug", "type": "string", "constraints": { "required": true, "unique": true } },
-          { "name": "census_region", "type": "string", "constraints": { "required": true } },
-          { "name": "census_division", "type": "string", "constraints": { "required": true } },
-          { "name": "bls_period", "type": "string", "constraints": { "required": true } },
-          { "name": "bls_avg_weekly_wage_usd", "type": "integer", "constraints": { "required": true } },
-          { "name": "bls_yoy_wage_change_usd", "type": "integer", "constraints": { "required": true } },
-          { "name": "bls_yoy_wage_change_pct", "type": "number", "constraints": { "required": true } },
-          { "name": "bls_covered_employment", "type": "integer", "constraints": { "required": true } },
-          { "name": "bls_establishments", "type": "integer", "constraints": { "required": true } },
-          { "name": "statutory_max_ttd_usd", "type": "integer", "constraints": { "required": true } },
-          { "name": "ttd_cap_to_bls_saww_pct", "type": "number", "constraints": { "required": true } },
-          { "name": "provenance_tier", "type": "string", "constraints": { "required": true } },
-          { "name": "synced_at_iso", "type": "date", "constraints": { "required": true } },
-          { "name": "source_api_url", "type": "string", "format": "uri", "constraints": { "required": true } },
-          { "name": "canonical_url", "type": "string", "format": "uri", "constraints": { "required": true } }
+          {
+            "name": "state_code",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "pattern": "^[A-Z]{2}$"
+            }
+          },
+          {
+            "name": "state_fips",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "pattern": "^[0-9]{2}$"
+            }
+          },
+          {
+            "name": "iso_3166_2",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "pattern": "^US-[A-Z]{2}$"
+            }
+          },
+          {
+            "name": "state_name",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "slug",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "census_region",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "census_division",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "bls_period",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "bls_avg_weekly_wage_usd",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "bls_yoy_wage_change_usd",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "bls_yoy_wage_change_pct",
+            "type": "number",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "bls_covered_employment",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "bls_establishments",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "statutory_max_ttd_usd",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "ttd_cap_to_bls_saww_pct",
+            "type": "number",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "provenance_tier",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "synced_at_iso",
+            "type": "date",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "source_api_url",
+            "type": "string",
+            "format": "uri",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "canonical_url",
+            "type": "string",
+            "format": "uri",
+            "constraints": {
+              "required": true
+            }
+          }
         ]
       }
     },
@@ -355,39 +1430,229 @@
       "title": "2019–2026 51-Jurisdiction Balanced BLS QCEW Longitudinal Panel (All-Industry & Construction NAICS 23)",
       "description": "Balanced 408-row longitudinal panel (50 US states + District of Columbia FIPS 11 × 8 periods: 2019–2025 annual averages + 2026 Q1) compiled directly from the official U.S. BLS QCEW Open Data API, pairing Total Covered wages/employment (NAICS 10, own=0, agg=50) with Private Construction payroll exposure (NAICS 23, own=5, agg=54).",
       "schema": {
-        "primaryKey": ["state_code", "year"],
+        "primaryKey": [
+          "state_code",
+          "year"
+        ],
         "foreignKeys": [
           {
             "fields": "state_code",
-            "reference": { "resource": "oregon-dcbs-wc-rate-ranking-2024", "fields": "state_code" }
+            "reference": {
+              "resource": "oregon-dcbs-wc-rate-ranking-2024",
+              "fields": "state_code"
+            }
           }
         ],
         "fields": [
-          { "name": "state_code", "type": "string", "constraints": { "required": true, "pattern": "^[A-Z]{2}$" } },
-          { "name": "state_fips", "type": "string", "constraints": { "required": true, "pattern": "^[0-9]{2}$" } },
-          { "name": "iso_3166_2", "type": "string", "constraints": { "required": true, "pattern": "^US-[A-Z]{2}$" } },
-          { "name": "state_name", "type": "string", "constraints": { "required": true } },
-          { "name": "census_region", "type": "string", "constraints": { "required": true, "enum": ["Northeast", "Midwest", "South", "West"] } },
-          { "name": "census_division", "type": "string", "constraints": { "required": true } },
-          { "name": "year", "type": "integer", "constraints": { "required": true, "minimum": 2019, "maximum": 2026 } },
-          { "name": "period_type", "type": "string", "constraints": { "required": true, "enum": ["annual", "quarterly"] } },
-          { "name": "period_label", "type": "string", "constraints": { "required": true } },
-          { "name": "total_covered_avg_weekly_wage_usd", "type": "integer", "constraints": { "required": true, "minimum": 500, "maximum": 5000 } },
-          { "name": "total_covered_yoy_wage_chg_pct", "type": "number", "constraints": { "required": false, "minimum": -50, "maximum": 50 } },
-          { "name": "total_covered_employment", "type": "integer", "constraints": { "required": true, "minimum": 50000 } },
-          { "name": "total_covered_establishments", "type": "integer", "constraints": { "required": true, "minimum": 5000 } },
-          { "name": "total_covered_wages_usd", "type": "integer", "constraints": { "required": true, "minimum": 1000000000 } },
-          { "name": "construction_disclosure_suppressed", "type": "boolean", "constraints": { "required": true } },
-          { "name": "construction_avg_weekly_wage_usd", "type": "integer", "constraints": { "required": false, "minimum": 500, "maximum": 5000 } },
-          { "name": "construction_yoy_wage_chg_pct", "type": "number", "constraints": { "required": false, "minimum": -50, "maximum": 50 } },
-          { "name": "construction_employment", "type": "integer", "constraints": { "required": false, "minimum": 1000 } },
-          { "name": "construction_establishments", "type": "integer", "constraints": { "required": true, "minimum": 100 } },
-          { "name": "construction_wages_usd", "type": "integer", "constraints": { "required": false, "minimum": 50000000 } },
-          { "name": "construction_payroll_share_pct", "type": "number", "constraints": { "required": false, "minimum": 0.1, "maximum": 30 } },
-          { "name": "construction_employment_share_pct", "type": "number", "constraints": { "required": false, "minimum": 0.1, "maximum": 30 } },
-          { "name": "provenance_tier", "type": "string", "constraints": { "required": true } },
-          { "name": "synced_at_iso", "type": "date", "constraints": { "required": true } },
-          { "name": "source_api_url", "type": "string", "format": "uri", "constraints": { "required": true } }
+          {
+            "name": "state_code",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "pattern": "^[A-Z]{2}$"
+            }
+          },
+          {
+            "name": "state_fips",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "pattern": "^[0-9]{2}$"
+            }
+          },
+          {
+            "name": "iso_3166_2",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "pattern": "^US-[A-Z]{2}$"
+            }
+          },
+          {
+            "name": "state_name",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "census_region",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "Northeast",
+                "Midwest",
+                "South",
+                "West"
+              ]
+            }
+          },
+          {
+            "name": "census_division",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2019,
+              "maximum": 2026
+            }
+          },
+          {
+            "name": "period_type",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "annual",
+                "quarterly"
+              ]
+            }
+          },
+          {
+            "name": "period_label",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "total_covered_avg_weekly_wage_usd",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 500,
+              "maximum": 5000
+            }
+          },
+          {
+            "name": "total_covered_yoy_wage_chg_pct",
+            "type": "number",
+            "constraints": {
+              "required": false,
+              "minimum": -50,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "total_covered_employment",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 50000
+            }
+          },
+          {
+            "name": "total_covered_establishments",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 5000
+            }
+          },
+          {
+            "name": "total_covered_wages_usd",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1000000000
+            }
+          },
+          {
+            "name": "construction_disclosure_suppressed",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "construction_avg_weekly_wage_usd",
+            "type": "integer",
+            "constraints": {
+              "required": false,
+              "minimum": 500,
+              "maximum": 5000
+            }
+          },
+          {
+            "name": "construction_yoy_wage_chg_pct",
+            "type": "number",
+            "constraints": {
+              "required": false,
+              "minimum": -50,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "construction_employment",
+            "type": "integer",
+            "constraints": {
+              "required": false,
+              "minimum": 1000
+            }
+          },
+          {
+            "name": "construction_establishments",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 100
+            }
+          },
+          {
+            "name": "construction_wages_usd",
+            "type": "integer",
+            "constraints": {
+              "required": false,
+              "minimum": 50000000
+            }
+          },
+          {
+            "name": "construction_payroll_share_pct",
+            "type": "number",
+            "constraints": {
+              "required": false,
+              "minimum": 0.1,
+              "maximum": 30
+            }
+          },
+          {
+            "name": "construction_employment_share_pct",
+            "type": "number",
+            "constraints": {
+              "required": false,
+              "minimum": 0.1,
+              "maximum": 30
+            }
+          },
+          {
+            "name": "provenance_tier",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "synced_at_iso",
+            "type": "date",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "source_api_url",
+            "type": "string",
+            "format": "uri",
+            "constraints": {
+              "required": true
+            }
+          }
         ]
       }
     },
@@ -403,22 +1668,146 @@
       "schema": {
         "primaryKey": "state_code",
         "fields": [
-          { "name": "state_code", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^[A-Z]{2}$" } },
-          { "name": "state_fips", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^[0-9]{2}$" } },
-          { "name": "iso_3166_2", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^US-[A-Z]{2}$" } },
-          { "name": "state_name", "type": "string", "constraints": { "required": true } },
-          { "name": "census_region", "type": "string", "constraints": { "required": true, "enum": ["Northeast", "Midwest", "South", "West"] } },
-          { "name": "census_division", "type": "string", "constraints": { "required": true } },
-          { "name": "study_year", "type": "integer", "constraints": { "required": true, "minimum": 2024, "maximum": 2024 } },
-          { "name": "rank_2024", "type": "integer", "constraints": { "required": true, "unique": true, "minimum": 1, "maximum": 51 } },
-          { "name": "rank_2022", "type": "integer", "constraints": { "required": true, "minimum": 1, "maximum": 51 } },
-          { "name": "rank_shift_2022_to_2024", "type": "integer", "constraints": { "required": true, "minimum": -50, "maximum": 50 } },
-          { "name": "index_rate_per_100_payroll_usd", "type": "number", "constraints": { "required": true, "minimum": 0.25, "maximum": 5.0 } },
-          { "name": "pct_of_study_median", "type": "integer", "constraints": { "required": true, "minimum": 20, "maximum": 350 } },
-          { "name": "study_median_rate_usd", "type": "number", "constraints": { "required": true, "minimum": 1.09, "maximum": 1.09 } },
-          { "name": "rate_effective_date_iso", "type": "date", "constraints": { "required": true } },
-          { "name": "provenance_tier", "type": "string", "constraints": { "required": true } },
-          { "name": "source_report_url", "type": "string", "format": "uri", "constraints": { "required": true } }
+          {
+            "name": "state_code",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "pattern": "^[A-Z]{2}$"
+            }
+          },
+          {
+            "name": "state_fips",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "pattern": "^[0-9]{2}$"
+            }
+          },
+          {
+            "name": "iso_3166_2",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "pattern": "^US-[A-Z]{2}$"
+            }
+          },
+          {
+            "name": "state_name",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "census_region",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "Northeast",
+                "Midwest",
+                "South",
+                "West"
+              ]
+            }
+          },
+          {
+            "name": "census_division",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "study_year",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2024,
+              "maximum": 2024
+            }
+          },
+          {
+            "name": "rank_2024",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 51
+            }
+          },
+          {
+            "name": "rank_2022",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 51
+            }
+          },
+          {
+            "name": "rank_shift_2022_to_2024",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": -50,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "index_rate_per_100_payroll_usd",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0.25,
+              "maximum": 5.0
+            }
+          },
+          {
+            "name": "pct_of_study_median",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 20,
+              "maximum": 350
+            }
+          },
+          {
+            "name": "study_median_rate_usd",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 1.09,
+              "maximum": 1.09
+            }
+          },
+          {
+            "name": "rate_effective_date_iso",
+            "type": "date",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "provenance_tier",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "source_report_url",
+            "type": "string",
+            "format": "uri",
+            "constraints": {
+              "required": true
+            }
+          }
         ]
       }
     },
@@ -432,23 +1821,294 @@
       "title": "BLS SOII 2021–2025 Nonfatal Occupational Injury & Illness Incidence Rates by Industry (16 NAICS × 5 Years)",
       "description": "Official U.S. Bureau of Labor Statistics Survey of Occupational Injuries and Illnesses (SOII) Private Industry (area=100) TRC, DART, and DAFW incidence rates per 100 full-time equivalent (FTE) workers across 16 core NAICS industries (2021–2025), mapped to CompBond's 4-digit workers' compensation class codes with exact official BLS Series IDs.",
       "schema": {
-        "primaryKey": ["naics_code", "year"],
+        "primaryKey": [
+          "naics_code",
+          "year"
+        ],
         "fields": [
-          { "name": "naics_code", "type": "string", "constraints": { "required": true } },
-          { "name": "bls_supersector_code", "type": "string", "constraints": { "required": true, "pattern": "^[A-Z0-9]{3}$" } },
-          { "name": "bls_industry_code", "type": "string", "constraints": { "required": true, "pattern": "^[0-9]{6}$" } },
-          { "name": "industry_name", "type": "string", "constraints": { "required": true } },
-          { "name": "mapped_compbond_class_codes", "type": "string", "constraints": { "required": true } },
-          { "name": "year", "type": "integer", "constraints": { "required": true, "minimum": 2021, "maximum": 2025 } },
-          { "name": "trc_rate_per_100_fte", "type": "number", "constraints": { "required": false, "minimum": 0, "maximum": 30 } },
-          { "name": "dart_rate_per_100_fte", "type": "number", "constraints": { "required": false, "minimum": 0, "maximum": 30 } },
-          { "name": "dafw_rate_per_100_fte", "type": "number", "constraints": { "required": false, "minimum": 0, "maximum": 30 } },
-          { "name": "bls_series_id_trc", "type": "string", "constraints": { "required": true, "pattern": "^ISU[A-Z0-9]{9}31100$" } },
-          { "name": "bls_series_id_dart", "type": "string", "constraints": { "required": true, "pattern": "^ISU[A-Z0-9]{9}32100$" } },
-          { "name": "bls_series_id_dafw", "type": "string", "constraints": { "required": true, "pattern": "^ISU[A-Z0-9]{9}33100$" } },
-          { "name": "provenance_tier", "type": "string", "constraints": { "required": true } },
-          { "name": "synced_at_iso", "type": "date", "constraints": { "required": true } },
-          { "name": "source_api_url", "type": "string", "format": "uri", "constraints": { "required": true } }
+          {
+            "name": "naics_code",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "bls_supersector_code",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "pattern": "^[A-Z0-9]{3}$"
+            }
+          },
+          {
+            "name": "bls_industry_code",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "pattern": "^[0-9]{6}$"
+            }
+          },
+          {
+            "name": "industry_name",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "mapped_compbond_class_codes",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2021,
+              "maximum": 2025
+            }
+          },
+          {
+            "name": "trc_rate_per_100_fte",
+            "type": "number",
+            "constraints": {
+              "required": false,
+              "minimum": 0,
+              "maximum": 30
+            }
+          },
+          {
+            "name": "dart_rate_per_100_fte",
+            "type": "number",
+            "constraints": {
+              "required": false,
+              "minimum": 0,
+              "maximum": 30
+            }
+          },
+          {
+            "name": "dafw_rate_per_100_fte",
+            "type": "number",
+            "constraints": {
+              "required": false,
+              "minimum": 0,
+              "maximum": 30
+            }
+          },
+          {
+            "name": "bls_series_id_trc",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "pattern": "^ISU[A-Z0-9]{9}31100$"
+            }
+          },
+          {
+            "name": "bls_series_id_dart",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "pattern": "^ISU[A-Z0-9]{9}32100$"
+            }
+          },
+          {
+            "name": "bls_series_id_dafw",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "pattern": "^ISU[A-Z0-9]{9}33100$"
+            }
+          },
+          {
+            "name": "provenance_tier",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "synced_at_iso",
+            "type": "date",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "source_api_url",
+            "type": "string",
+            "format": "uri",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "compliance-enforcement-2026",
+      "profile": "tabular-data-resource",
+      "path": "data/compliance-enforcement-2026.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "2026 US Federal, State & UK Workers' Comp, Surety Bond & Audit Enforcement Rules (25 Rules)",
+      "description": "Normalized 1NF table of 25 primary-source 2026 statutory enforcement deadlines, penalty schedules, stop-work orders, and audit/exemption rules across US federal CFR schedules (49 CFR § 387.307, 29 CFR § 2520.104-46, 19 CFR § 113.13, 13 CFR Part 115), key US states (CA, FL, NY, TX, WA, OH), NCCI endorsements, and UK HSE/HMRC mandates.",
+      "schema": {
+        "primaryKey": "rule_id",
+        "fields": [
+          {
+            "name": "rule_id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "jurisdiction_code",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "pattern": "^[A-Z]{2}$"
+            }
+          },
+          {
+            "name": "state_fips",
+            "type": "string",
+            "constraints": {
+              "required": false,
+              "pattern": "^[0-9]{2}$"
+            }
+          },
+          {
+            "name": "iso_3166_2",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "jurisdiction_name",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "domain",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "rule_title",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "primary_citation",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "effective_date_iso",
+            "type": "date",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "statutory_deadline_days",
+            "type": "integer",
+            "constraints": {
+              "required": false,
+              "minimum": 1,
+              "maximum": 365
+            }
+          },
+          {
+            "name": "deadline_day_type",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "calendar_days",
+                "business_days",
+                "annual_filing",
+                "ongoing_mandate"
+              ]
+            }
+          },
+          {
+            "name": "currency",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "USD",
+                "GBP"
+              ]
+            }
+          },
+          {
+            "name": "penalty_or_threshold_floor",
+            "type": "integer",
+            "constraints": {
+              "required": false,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "penalty_or_threshold_ceiling",
+            "type": "integer",
+            "constraints": {
+              "required": false,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "enforcement_summary",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "official_agency_url",
+            "type": "string",
+            "format": "uri",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "provenance_tier",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "statutory_exact",
+                "regulatory_rule"
+              ]
+            }
+          },
+          {
+            "name": "canonical_guide_url",
+            "type": "string",
+            "format": "uri",
+            "constraints": {
+              "required": true
+            }
+          }
         ]
       }
     }

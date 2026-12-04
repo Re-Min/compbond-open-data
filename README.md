@@ -2,24 +2,24 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24745495.svg)](https://doi.org/10.5281/zenodo.24745495)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-emerald.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Release](https://img.shields.io/badge/Release-v2026.12.3-0f2942.svg)](https://github.com/Re-Min/compbond-open-data/releases)
+[![Release](https://img.shields.io/badge/Release-v2026.12.4-0f2942.svg)](https://github.com/Re-Min/compbond-open-data/releases)
 [![Schema](https://img.shields.io/badge/JSON%20Schema-Draft%202020--12-blue.svg)](schemas/)
 [![Frictionless Data Package](https://img.shields.io/badge/Frictionless-Data%20Package-orange.svg)](datapackage.json)
-[![SHA-256](https://img.shields.io/badge/SHA--256-18%20Files%20Verified-16a34a.svg)](CHECKSUMS.sha256)
+[![SHA-256](https://img.shields.io/badge/SHA--256-20%20Files%20Verified-16a34a.svg)](CHECKSUMS.sha256)
 [![FAIR Compliant](https://img.shields.io/badge/FAIR-Findable%20%7C%20Accessible%20%7C%20Interoperable%20%7C%20Reusable-teal.svg)](METHODOLOGY.md)
 
-Publication-grade, strictly **First Normal Form (`1NF`)** open empirical datasets spanning **9 relational tables and 798 observations** across US workers' compensation, commercial surety bonding, longitudinal labor-market payroll exposure, external government premium rate rankings, and federal occupational injury incidence — maintained by [**CompBond**](https://compbond.com) (published by Prepflora Ltd, UK Company No. [17274007](https://find-and-update.company-information.service.gov.uk/company/17274007)).
+Publication-grade, strictly **First Normal Form (`1NF`)** open empirical datasets spanning **10 relational tables and 828 observations** across US workers' compensation, commercial surety bonding, longitudinal labor-market payroll exposure, external government premium rate rankings, federal occupational injury incidence, and 2026 statutory enforcement deadlines & penalty schedules — maintained by [**CompBond**](https://compbond.com) (published by Prepflora Ltd, UK Company No. [17274007](https://find-and-update.company-information.service.gov.uk/company/17274007)).
 
-Every state and jurisdiction table includes **US Census 2-digit FIPS codes (`state_fips`)**, **ISO 3166-2 codes (`iso_3166_2`)**, and **US Census Regions & Divisions** (including District of Columbia `DC`, FIPS `"11"`, in our 51-jurisdiction panels) for zero-friction econometric and geospatial joins with BLS, Census, ACS, NAIC, and FRED datasets. All **9 tables (18 CSV + JSON files)** enforce **100% CSV ↔ JSON column, type, null, and cell parity**, verified by our zero-dependency audit suite ([`scripts/validate_datasets.py`](scripts/validate_datasets.py)) and cryptographic manifest ([`CHECKSUMS.sha256`](CHECKSUMS.sha256)).
+Every state and jurisdiction table includes **US Census 2-digit FIPS codes (`state_fips`)**, **ISO 3166-2 codes (`iso_3166_2`)**, and **US Census Regions & Divisions** (including District of Columbia `DC`, FIPS `"11"`, in our 51-jurisdiction panels) for zero-friction econometric and geospatial joins with BLS, Census, ACS, NAIC, and FRED datasets. All **10 tables (20 CSV + JSON files)** enforce **100% CSV ↔ JSON column, type, null, and cell parity**, verified by our zero-dependency audit suite ([`scripts/validate_datasets.py`](scripts/validate_datasets.py)) and cryptographic manifest ([`CHECKSUMS.sha256`](CHECKSUMS.sha256)).
 
-> **Permanent Archival DOI (Zenodo / DataCite):** [`10.5281/zenodo.24745495`](https://doi.org/10.5281/zenodo.24745495) (Concept DOI — always resolves to latest release; `v2026.12.3` Version DOI: [`10.5281/zenodo.24745496`](https://doi.org/10.5281/zenodo.24745496))  
+> **Permanent Archival DOI (Zenodo / DataCite):** [`10.5281/zenodo.24745495`](https://doi.org/10.5281/zenodo.24745495) (Concept DOI — always resolves to latest release; latest archive `v2026.12.4`)  
 > **Canonical Reference & Interactive Calculators:** [https://compbond.com](https://compbond.com)  
 > **2026 50-State Cost Index Study:** [https://compbond.com/reports/2026-us-workers-comp-surety-index](https://compbond.com/reports/2026-us-workers-comp-surety-index)  
 > **Variable Dictionary:** [`CODEBOOK.md`](CODEBOOK.md) · **Data Descriptor:** [`METHODOLOGY.md`](METHODOLOGY.md) · **Version History:** [`CHANGELOG.md`](CHANGELOG.md)
 
 ---
 
-## Dataset Inventory (`v2026.12.3` · Schema `2.1.0` · Verified `2026-12-02`)
+## Dataset Inventory (`v2026.12.4` · Schema `2.2.0` · Verified `2026-12-04`)
 
 | # | Dataset | Rows | Columns | Epistemic Provenance | CSV | JSON | JSON Schema |
 | --- | --- | ---: | ---: | --- | --- | --- | --- |
@@ -27,13 +27,14 @@ Every state and jurisdiction table includes **US Census 2-digit FIPS codes (`sta
 | 2 | **50-State WC Bureaus, Statutes & Oregon DCBS Benchmarks** (`state-wc-2026`) | 50 | 28 | `statutory_exact` + `oregon_dcbs_official` + `composite_public_benchmark` | [`CSV`](data/state-wc-2026.csv) | [`JSON`](data/state-wc-2026.json) | [`Schema`](schemas/state-wc-2026.schema.json) |
 | 3 | **50-State Surety Bond Statutory Limits & Numeric Bounds** (`state-bonds-2026`) | 50 | 36 | `statutory_exact` | [`CSV`](data/state-bonds-2026.csv) | [`JSON`](data/state-bonds-2026.json) | [`Schema`](schemas/state-bonds-2026.schema.json) |
 | 4 | **50-State Active 2026 Exact-Cent TTD/PPD Caps & PPD Weeks** (`state-settlement-2026`) | 50 | 37 | `statutory_exact` | [`CSV`](data/state-settlement-2026.csv) | [`JSON`](data/state-settlement-2026.json) | [`Schema`](schemas/state-settlement-2026.schema.json) |
-| 5 | **US Federal & UK Statutory Thresholds** (`federal-and-intl-statutes-2026`) | 9 | 15 | `statutory_exact` | [`CSV`](data/federal-and-intl-statutes-2026.csv) | [`JSON`](data/federal-and-intl-statutes-2026.json) | [`Schema`](schemas/federal-and-intl-statutes-2026.schema.json) |
+| 5 | **US Federal & UK Statutory Thresholds** (`federal-and-intl-statutes-2026`) | 14 | 15 | `statutory_exact` | [`CSV`](data/federal-and-intl-statutes-2026.csv) | [`JSON`](data/federal-and-intl-statutes-2026.json) | [`Schema`](schemas/federal-and-intl-statutes-2026.schema.json) |
 | 6 | **50-State Official BLS QCEW SAWW & TTD Adequacy** (`bls-saww-2026`) | 50 | 19 | `bls_official_qcew` (Quarterly Sync) | [`CSV`](data/bls-saww-2026.csv) | [`JSON`](data/bls-saww-2026.json) | [`Schema`](schemas/bls-saww-2026.schema.json) |
 | 7 | **2019–2026 51-Jurisdiction BLS QCEW Longitudinal Panel** (`panel-bls-qcew-2019-2026`) | 408 | 25 | `bls_official_qcew` (51 × 8 · CIPSEA-Clean) | [`CSV`](data/panel-bls-qcew-2019-2026.csv) | [`JSON`](data/panel-bls-qcew-2019-2026.json) | [`Schema`](schemas/panel-bls-qcew-2019-2026.schema.json) |
 | 8 | **Oregon DCBS CY 2024 Official Premium Rate Ranking** (`oregon-dcbs-wc-rate-ranking-2024`) | 51 | 16 | `oregon_dcbs_official` (Report `440-2083`) | [`CSV`](data/oregon-dcbs-wc-rate-ranking-2024.csv) | [`JSON`](data/oregon-dcbs-wc-rate-ranking-2024.json) | [`Schema`](schemas/oregon-dcbs-wc-rate-ranking-2024.schema.json) |
 | 9 | **BLS SOII 2021–2025 Occupational Injury Incidence Panel** (`bls-soii-injury-rates-2021-2025`) | 80 | 15 | `bls_official_soii` (16 NAICS × 5 Yrs) | [`CSV`](data/bls-soii-injury-rates-2021-2025.csv) | [`JSON`](data/bls-soii-injury-rates-2021-2025.json) | [`Schema`](schemas/bls-soii-injury-rates-2021-2025.schema.json) |
+| 10 | **2026 Compliance Enforcement Deadlines & Penalty Rules** (`compliance-enforcement-2026`) | 25 | 18 | `statutory_exact` + `regulatory_rule` | [`CSV`](data/compliance-enforcement-2026.csv) | [`JSON`](data/compliance-enforcement-2026.json) | [`Schema`](schemas/compliance-enforcement-2026.schema.json) |
 
-All **18 data files** (totaling **798 observations**) are cryptographically fingerprinted in [`CHECKSUMS.sha256`](CHECKSUMS.sha256) and declared in [`datapackage.json`](datapackage.json). Identical byte-for-byte mirrors and live official `.gov` API feeds (`/api/live/federal-pulse`, `/api/live/fmcsa-bond`, `/api/live/tx-wc-employer`, `/api/live/wa-contractor-bond`) are served at `https://compbond.com/data/`.
+All **20 data files** (totaling **828 observations**) are cryptographically fingerprinted in [`CHECKSUMS.sha256`](CHECKSUMS.sha256) and declared in [`datapackage.json`](datapackage.json). Identical byte-for-byte mirrors and live official `.gov` API feeds (`/api/live/federal-pulse`, `/api/live/fmcsa-bond`, `/api/live/tx-wc-employer`, `/api/live/wa-contractor-bond`) are served at `https://compbond.com/data/`.
 
 ---
 

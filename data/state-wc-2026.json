@@ -1,10 +1,10 @@
 {
   "dataset": "2026 50-State US Workers' Compensation Bureaus, Rate Indices, Official Oregon DCBS Anchor & Ghost Policy Rules",
   "dataset_id": "state-wc-2026",
-  "release_version": "2026.12.2",
+  "release_version": "2026.12.4",
   "data_year": "2026",
-  "last_verified_iso": "2026-12-02",
-  "schema_version": "2.1.0",
+  "last_verified_iso": "2026-12-04",
+  "schema_version": "2.2.0",
   "provenance_summary": "Bureau jurisdiction classifications, coverage thresholds, statutes, official form codes, penalties, and Oregon DCBS CY 2024 index metrics (Report 440-2083) are official statutory/government facts; rate_multiplier and ghost_policy_cost_range are composite public market benchmarks.",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "license_spdx": "CC-BY-4.0",
@@ -536,7 +536,7 @@
       "bureau_type": "NCCI",
       "bureau_name": "NCCI",
       "state_agency": "Kentucky Dept. of Workers' Claims",
-      "agency_url": "https://labor.ky.gov/comp/",
+      "agency_url": "https://elc.ky.gov/Workers-Compensation/Pages/default.aspx",
       "wc_statute": "KRS Ch. 342",
       "coverage_threshold": "1+ employee",
       "rate_multiplier": 0.89,
@@ -552,7 +552,7 @@
       "verification_portal": "Kentucky Dept. of Workers' Claims Coverage Lookup",
       "rate_index_provenance": "composite_public_benchmark",
       "statutory_provenance": "statutory_exact",
-      "last_verified_iso": "2026-12-02",
+      "last_verified_iso": "2026-12-04",
       "canonical_url": "https://compbond.com/ghost-policy/kentucky"
     },
     {
@@ -866,7 +866,7 @@
       "bureau_type": "NCCI",
       "bureau_name": "NCCI",
       "state_agency": "Nevada Division of Industrial Relations (WCS)",
-      "agency_url": "https://dir.nv.gov/WCS/",
+      "agency_url": "https://www.dir.nv.gov/workers-comp/",
       "wc_statute": "NRS Ch. 616A–616D",
       "coverage_threshold": "1+ employee",
       "rate_multiplier": 0.95,
@@ -882,7 +882,7 @@
       "verification_portal": "Nevada DIR Workers' Comp Coverage Verification",
       "rate_index_provenance": "composite_public_benchmark",
       "statutory_provenance": "statutory_exact",
-      "last_verified_iso": "2026-12-02",
+      "last_verified_iso": "2026-12-04",
       "canonical_url": "https://compbond.com/ghost-policy/nevada"
     },
     {
