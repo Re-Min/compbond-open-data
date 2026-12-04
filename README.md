@@ -131,7 +131,13 @@ ORDER BY mean_oregon_index_usd DESC;
 compbond-open-data/
 ├── data/                                    # 10 canonical 1NF datasets (CSV + JSON pairs, 20 files, 879 rows)
 ├── schemas/                                 # 10 Draft 2020-12 JSON Schemas (additionalProperties: false)
+├── style/                                   # CompBond CAVS 2.0 Matplotlib stylesheet & econometric helpers
+│   ├── compbond_academic.mplstyle           # Hybrid Journal Paper (#FAF9F6/#FFFFFF, Booktabs, Okabe-Ito)
+│   └── cavs2_mpl.py                         # 95% OLS CI ribbons, HC3 SEs, marginal rugs & Booktabs plates
+├── assets/                                  # 2400x1200 @2x CAVS 2.0 Kaggle flagship dataset cover
 ├── scripts/validate_datasets.py             # Zero-dependency automated QA, parity, CIPSEA & OSHA validator
+├── scripts/generate_kaggle_covers.mjs       # Live CSV-driven CAVS 2.0 Kaggle cover renderer (@2x Retina)
+├── scripts/build_kaggle_notebook.py         # Reproducible builder for 4-plate (8-panel) Kaggle notebook
 ├── examples/analyze_2026_benchmarks.py      # Reproducible econometric & external-validity analysis script
 ├── docs/github-actions-validate.yml         # Ready-to-enable GitHub Actions CI workflow definition
 ├── .zenodo.json                             # Zenodo/InvenioRDM dataset metadata descriptor (upload_type: dataset)
@@ -142,6 +148,14 @@ compbond-open-data/
 ├── datapackage.json                         # Frictionless Data Package v2.2.0 (10 resources + foreign keys)
 ├── CITATION.cff                             # Machine-readable academic citation metadata (CFF 1.2.0)
 └── LICENSE                                  # Creative Commons Attribution 4.0 International (CC BY 4.0)
+```
+
+### Academic Publication Figures (`CAVS 2.0` Python Stylesheet)
+```python
+import matplotlib.pyplot as plt
+from style.cavs2_mpl import apply_cavs2_style, add_ols_with_ci, format_booktabs_plate
+
+apply_cavs2_style()  # or: plt.style.use("style/compbond_academic.mplstyle")
 ```
 
 ---

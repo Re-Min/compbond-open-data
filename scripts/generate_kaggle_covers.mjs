@@ -1,0 +1,440 @@
+#!/usr/bin/env node
+/**
+ * CompBond Open Data — CAVS 2.0 Kaggle Dataset Cover Generator
+ * ============================================================
+ * Renders 2:1 (1200x600 @2x = 2400x1200 Retina PNG) Hybrid Journal Paper covers
+ * matching CompBond's CAVS 2.0 academic design system, pulling live empirical values
+ * directly from the repository's verified CSV tables.
+ *
+ * Outputs:
+ *   1. kaggle-verticals/us-workplace-safety-wages-osha-panel/dataset-cover.png
+ *   2. assets/dataset-cover-flagship.png
+ */
+import fs from "node:fs";
+import path from "node:path";
+import os from "node:os";
+import { execFileSync } from "node:child_process";
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const CHROME_PATH =
+  process.env.CHROME_PATH ||
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+
+const T = {
+  paper: "#FAF9F6",
+  canvas: "#FFFFFF",
+  ink: "#111827",
+  inkRule: "#14263C",
+  inkSecondary: "#2D3748",
+  inkMuted: "#4B5563",
+  grid: "#E7E4DC",
+  divider: "#D1CCC0",
+  regime: "#F3F1EB",
+  navy: "#163A5F",
+  vermilion: "#B03224",
+  teal: "#166159",
+  ochre: "#9C6615",
+  slate: "#4E6A85",
+  navyTint: "#DCE7F3",
+  tealTint: "#EFF7F5",
+  vermilionTint: "#FDF2F1",
+  ochreTint: "#FBF6EC",
+};
+
+function esc(s) {
+  return String(s ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function readCsv(filePath) {
+  const text = fs.readFileSync(filePath, "utf8").trim();
+  const lines = text.split(/\r?\n/);
+  const headers = parseCsvLine(lines[0]);
+  return lines.slice(1).map((line) => {
+    const vals = parseCsvLine(line);
+    const obj = {};
+    headers.forEach((h, i) => {
+      obj[h] = vals[i] ?? "";
+    });
+    return obj;
+  });
+}
+
+function parseCsvLine(line) {
+  const out = [];
+  let cur = "";
+  let inQ = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQ && line[i + 1] === '"') {
+        cur += '"';
+        i++;
+      } else {
+        inQ = !inQ;
+      }
+    } else if (ch === "," && !inQ) {
+      out.push(cur);
+      cur = "";
+    } else {
+      cur += ch;
+    }
+  }
+  out.push(cur);
+  return out;
+}
+
+function pearsonR(xs, ys) {
+  const n = xs.length;
+  const mx = xs.reduce((a, b) => a + b, 0) / n;
+  const my = ys.reduce((a, b) => a + b, 0) / n;
+  let num = 0, dx = 0, dy = 0;
+  for (let i = 0; i < n; i++) {
+    const vx = xs[i] - mx;
+    const vy = ys[i] - my;
+    num += vx * vy;
+    dx += vx * vx;
+    dy += vy * vy;
+  }
+  return num / Math.sqrt(dx * dy);
+}
+
+function renderCoverShell({ kicker, badge, title, subtitle, bodySvg, footerLeft, footerRight }) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <defs>
+    <style>
+      .serif { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; }
+      .sans  { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "SF Pro Text", Arial, sans-serif; }
+      .mono  { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+      .ptag  { font-size: 11px; font-weight: 700; fill: ${T.inkRule}; letter-spacing: 0.06em; text-transform: uppercase; }
+      .th    { font-size: 10.5px; font-weight: 700; fill: ${T.inkRule}; letter-spacing: 0.05em; text-transform: uppercase; }
+    </style>
+    <pattern id="hatch-red" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="#FADCD8" />
+      <line x1="0" y1="0" x2="0" y2="7" stroke="${T.vermilion}" stroke-width="1.8" stroke-opacity="0.52" />
+    </pattern>
+    <pattern id="hatch-teal" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="#DDF0EC" />
+      <line x1="0" y1="0" x2="0" y2="7" stroke="${T.teal}" stroke-width="1.8" stroke-opacity="0.5" />
+    </pattern>
+  </defs>
+
+  <!-- Hybrid Journal Paper Warm Ground -->
+  <rect x="0" y="0" width="1200" height="600" fill="${T.paper}" />
+
+  <!-- Top Booktabs Masthead Rule -->
+  <line x1="36" y1="22" x2="1164" y2="22" stroke="${T.inkRule}" stroke-width="3.5" />
+
+  <!-- Kicker & Verified Corpus Stamp -->
+  <text x="36" y="46" class="mono" font-size="12" font-weight="700" letter-spacing="0.08em" fill="${T.navy}">${esc(kicker.toUpperCase())}</text>
+  <rect x="908" y="30" width="256" height="24" fill="${T.navyTint}" stroke="${T.inkRule}" stroke-width="1.1" />
+  <text x="1036" y="46" text-anchor="middle" class="mono" font-size="10.8" font-weight="700" fill="${T.inkRule}">${esc(badge)}</text>
+
+  <!-- Assertive Editorial Title -->
+  <text x="36" y="88" class="serif" font-size="31" font-weight="700" fill="${T.ink}" letter-spacing="-0.015em">${esc(title)}</text>
+  <text x="36" y="116" class="sans" font-size="15.5" fill="${T.inkSecondary}">${esc(subtitle)}</text>
+
+  <line x1="36" y1="132" x2="1164" y2="132" stroke="${T.divider}" stroke-width="1.1" />
+
+  ${bodySvg}
+
+  <!-- Bottom Booktabs Source & DOI Rule -->
+  <line x1="36" y1="548" x2="1164" y2="548" stroke="${T.divider}" stroke-width="1" />
+  <text x="36" y="570" class="sans" font-size="12" fill="${T.inkMuted}">${esc(footerLeft)}</text>
+  <text x="1164" y="570" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="${T.inkRule}">${esc(footerRight)}</text>
+  <line x1="36" y1="584" x2="1164" y2="584" stroke="${T.inkRule}" stroke-width="2" />
+</svg>`;
+}
+
+function buildVertical2Cover() {
+  const pkg = path.join(ROOT, "kaggle-verticals", "us-workplace-safety-wages-osha-panel");
+  const soii = readCsv(path.join(pkg, "bls-soii-46-naics-injury-panel-2021-2025.csv"));
+  const cs = readCsv(path.join(pkg, "state-wage-inflation-and-wc-adequacy-2019-2026.csv"));
+
+  const s25 = soii.filter((r) => r.year === "2025");
+  const pickCodes = [
+    ["492", "492 · Couriers & Messengers"],
+    ["481", "481 · Air Transportation"],
+    ["6231", "6231 · Skilled Nursing"],
+    ["6221", "6221 · General Hospitals"],
+    ["493", "493 · Warehousing & Storage"],
+    ["000000", "000 · U.S. All Private Avg"],
+  ];
+  const bars = pickCodes.map(([code, lbl]) => {
+    const rec = s25.find((r) => r.naics_code === code);
+    return {
+      code,
+      label: lbl,
+      trc: Number(rec.trc_rate_per_100_fte),
+      dart: Number(rec.dart_rate_per_100_fte),
+      sev: Number(rec.severity_share_dart_of_trc_pct),
+      isBench: code === "000000",
+    };
+  });
+
+  // Live verified headline statistics straight from the CSVs
+  const meanGrowth = cs.reduce((a, r) => a + Number(r.saww_6yr_cum_growth_pct), 0) / cs.length;
+  const rCon = pearsonR(
+    cs.map((r) => Number(r.saww_2025_annual_usd)),
+    cs.map((r) => Number(r.construction_wage_premium_ratio_2024))
+  );
+  const st50 = cs.filter((r) => r.state_code !== "DC");
+  const rExt = pearsonR(
+    st50.map((r) => Number(r.compbond_rate_multiplier)),
+    st50.map((r) => Number(r.oregon_dcbs_2024_index_usd))
+  );
+  const s25Leaf = s25.filter((r) => r.is_leaf_industry === "true");
+  const rSev = pearsonR(
+    s25Leaf.map((r) => Number(r.trc_rate_per_100_fte)),
+    s25Leaf.map((r) => Number(r.severity_share_dart_of_trc_pct))
+  );
+
+  // Left Panel: Scaled Horizontal Layered Bar Chart (x=36..726, y=148..532)
+  const p = { left: 264, right: 618, top: 202, bottom: 484, maxV: 9.5 };
+  const sx = (v) => p.left + (v / p.maxV) * (p.right - p.left);
+  const rowH = (p.bottom - p.top) / bars.length;
+
+  const kpis = [
+    {
+      tag: "WAGE INFLATION (n = 51)",
+      val: `+${meanGrowth.toFixed(1)}%`,
+      sub: "6-Yr Mean SAWW (2019–25)",
+      meta: "2026 Q2 US National: $1,500/wk",
+      col: T.teal,
+      tint: T.tealTint,
+    },
+    {
+      tag: "CONSTRUCTION PREMIUM",
+      val: `r = ${rCon.toFixed(2).replace("-", "−")}`,
+      sub: "Inverse Wage-Level Slope",
+      meta: "HC3 p = 1.49e-15 (n = 51)",
+      col: T.ochre,
+      tint: T.ochreTint,
+    },
+    {
+      tag: "EXTERNAL VALIDITY",
+      val: `r = +${rExt.toFixed(2)}`,
+      sub: "Oregon DCBS CY 2024 Index",
+      meta: "Spearman ρ = +0.847 (n = 50)",
+      col: T.navy,
+      tint: T.navyTint,
+    },
+    {
+      tag: "SEVERITY COUPLING",
+      val: `r = +${rSev.toFixed(2)}`,
+      sub: "TRC vs. DART/TRC Share",
+      meta: "HC3 p = 0.0061 (43 NAICS leaves)",
+      col: T.vermilion,
+      tint: T.vermilionTint,
+    },
+  ];
+
+  const bodySvg = `
+    <!-- Panel A: 2025 BLS SOII Injury Frequency & Disabling Share (x=36..732, y=148..534) -->
+    <rect x="36" y="148" width="696" height="386" fill="${T.canvas}" stroke="${T.grid}" stroke-width="1.2" />
+    <text x="52" y="172" class="ptag">2025 BLS SOII INJURY FREQUENCY (TRC) &amp; DISABLING SEVERITY (DART / TRC)</text>
+
+    <!-- Inline Dual-Encoded Legend -->
+    <g transform="translate(468, 181)">
+      <rect x="0" y="0" width="13" height="10" fill="${T.vermilion}" />
+      <text x="18" y="9" class="sans" font-size="11.5" font-weight="600" fill="${T.inkSecondary}">DART (Disabling)</text>
+      <rect x="132" y="0" width="13" height="10" fill="${T.navyTint}" stroke="${T.navy}" stroke-width="1.1" />
+      <text x="150" y="9" class="sans" font-size="11.5" font-weight="600" fill="${T.inkSecondary}">Total TRC</text>
+    </g>
+
+    <!-- X Gridlines -->
+    ${[0, 2, 4, 6, 8]
+      .map((t) => {
+        const x = sx(t);
+        return `
+          <line x1="${x.toFixed(1)}" y1="${p.top}" x2="${x.toFixed(1)}" y2="${p.bottom}" stroke="${t === 0 ? T.ink : T.grid}" stroke-width="${t === 0 ? "1.4" : "0.9"}" />
+          <text x="${x.toFixed(1)}" y="${p.bottom + 18}" text-anchor="middle" class="mono" font-size="11" fill="${T.inkMuted}">${t.toFixed(0)}</text>
+        `;
+      })
+      .join("")}
+    <!-- US Private Avg vertical dashed benchmark -->
+    <line x1="${sx(2.3).toFixed(1)}" y1="${p.top}" x2="${sx(2.3).toFixed(1)}" y2="${p.bottom}" stroke="${T.inkRule}" stroke-width="1.3" stroke-dasharray="4 3" />
+
+    <!-- Layered Bars -->
+    ${bars
+      .map((b, i) => {
+        const cy = p.top + (i + 0.5) * rowH;
+        const wTrc = sx(b.trc) - p.left;
+        const wDart = sx(b.dart) - p.left;
+        const trcFill = b.isBench ? T.regime : T.navyTint;
+        const trcStroke = b.isBench ? T.slate : T.navy;
+        const dartFill = b.isBench ? T.slate : T.vermilion;
+        return `
+          <text x="${p.left - 12}" y="${(cy + 4.5).toFixed(1)}" text-anchor="end" class="sans" font-size="12.5" font-weight="${b.isBench ? "700" : "600"}" fill="${b.isBench ? T.inkRule : T.ink}">${esc(b.label)}</text>
+          <rect x="${p.left}" y="${(cy - 11).toFixed(1)}" width="${wTrc.toFixed(1)}" height="22" fill="${trcFill}" stroke="${trcStroke}" stroke-width="1.1" />
+          <rect x="${p.left}" y="${(cy - 11).toFixed(1)}" width="${wDart.toFixed(1)}" height="22" fill="${dartFill}" />
+          <text x="${(p.left + wTrc + 10).toFixed(1)}" y="${(cy + 4.5).toFixed(1)}" class="mono" font-size="12.2">
+            <tspan font-weight="700" fill="${b.isBench ? T.inkRule : T.ink}">${b.trc.toFixed(1)}</tspan>
+            <tspan fill="${T.inkMuted}"> (${b.sev.toFixed(0)}%)</tspan>
+          </text>
+        `;
+      })
+      .join("")}
+    <line x1="${p.left}" y1="${p.bottom}" x2="${p.right}" y2="${p.bottom}" stroke="${T.ink}" stroke-width="1.4" />
+    <text x="${((p.left + p.right) / 2).toFixed(1)}" y="${p.bottom + 38}" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="${T.inkSecondary}">Nonfatal Incidence Rate per 100 FTE · Panel FE Trend: −0.183 TRC/yr (p = 3.59e-05)</text>
+
+    <!-- Panel B: 2x2 Booktabs Econometric Proof Grid (x=750..1164, y=148..534) -->
+    ${kpis
+      .map((k, idx) => {
+        const col = idx % 2;
+        const row = Math.floor(idx / 2);
+        const bx = 750 + col * 212;
+        const by = 148 + row * 199;
+        return `
+          <rect x="${bx}" y="${by}" width="202" height="187" fill="${T.canvas}" stroke="${T.grid}" stroke-width="1.2" />
+          <rect x="${bx}" y="${by}" width="202" height="5" fill="${k.col}" />
+          <rect x="${bx + 12}" y="${by + 16}" width="178" height="22" fill="${k.tint}" />
+          <text x="${bx + 20}" y="${by + 31}" class="mono" font-size="10" font-weight="700" fill="${k.col}">${esc(k.tag)}</text>
+          <text x="${bx + 16}" y="${by + 96}" class="mono" font-size="27.5" font-weight="700" fill="${T.ink}">${esc(k.val)}</text>
+          <line x1="${bx + 16}" y1="${by + 118}" x2="${bx + 186}" y2="${by + 118}" stroke="${T.grid}" stroke-width="1" />
+          <text x="${bx + 16}" y="${by + 141}" class="sans" font-size="12.2" font-weight="700" fill="${T.inkSecondary}">${esc(k.sub)}</text>
+          <text x="${bx + 16}" y="${by + 162}" class="mono" font-size="9.5" fill="${T.inkMuted}">${esc(k.meta)}</text>
+        `;
+      })
+      .join("")}
+  `;
+
+  return renderCoverShell({
+    kicker: "CompBond Open Data · Zenodo DOI 10.5281/zenodo.24745495",
+    badge: "791 ROWS · 91 COLUMNS · 1NF",
+    title: "US Workplace Safety, Wages & OSHA Panel (2019–2026)",
+    subtitle: "BLS QCEW 51-Jurisdiction Wages (through 2026 Q2) · 46 NAICS OSHA Injury Panel · Oregon DCBS & WC Benefit Adequacy",
+    bodySvg,
+    footerLeft: "Sources: U.S. BLS SOII API v1 & QCEW (2026 Q2) · Oregon DCBS Report 440-2083 · 50-State WC Schedules",
+    footerRight: "compbond.com/open-data · SHA-256 Verified · CC BY-SA 4.0",
+  });
+}
+
+function buildFlagshipCover() {
+  const settle = readCsv(path.join(ROOT, "data", "state-settlement-2026.csv"));
+  const wc = readCsv(path.join(ROOT, "data", "state-wc-2026.csv"));
+  const qcew = readCsv(path.join(ROOT, "data", "panel-bls-qcew-2019-2026.csv"));
+
+  const ttds = settle.map((r) => Number(r.max_weekly_ttd_exact_usd)).sort((a, b) => a - b);
+  const spread = (ttds[ttds.length - 1] / ttds[0]).toFixed(2);
+  const rExt = pearsonR(
+    wc.map((r) => Number(r.rate_multiplier)),
+    wc.map((r) => Number(r.oregon_dcbs_2024_index_usd))
+  );
+  const q19 = qcew.filter((r) => r.period_label === "2019").map((r) => Number(r.total_covered_avg_weekly_wage_usd));
+  const q25 = qcew.filter((r) => r.period_label === "2025").map((r) => Number(r.total_covered_avg_weekly_wage_usd));
+  const mean19 = q19.reduce((a, b) => a + b, 0) / q19.length;
+  const mean25 = q25.reduce((a, b) => a + b, 0) / q25.length;
+  const growthPct = (((mean25 - mean19) / mean19) * 100).toFixed(1);
+
+  const tables = [
+    ["01–04", "50-State WC, Surety Bonds, Exact-Cent TTD/PPD & Class Codes", "200 rows"],
+    ["05", "US Federal & UK Statutory Thresholds (Miller Act, FMCSA, HSE)", "14 rows"],
+    ["06–07", "Official BLS QCEW SAWW & 51×9 Longitudinal Panel (2019–2026 Q2)", "509 rows"],
+    ["08", "Oregon DCBS CY 2024 Verbatim Premium Rate Ranking (Report 440-2083)", "51 rows"],
+    ["09", "BLS SOII 2021–2025 Occupational Injury Panel (DAFW ≤ DART ≤ TRC)", "80 rows"],
+    ["10", "2026 Statutory Enforcement Deadlines, Fines & Stop-Work Rules", "25 rows"],
+  ];
+
+  const kpis = [
+    { tag: "EXACT TTD SPREAD", val: `${spread}×`, sub: "$655 (MS) → $2,431 (IA)", meta: "50-State Median $1,305/wk", col: T.vermilion, tint: T.vermilionTint },
+    { tag: "EXTERNAL VALIDITY", val: `r = +${rExt.toFixed(2)}`, sub: "Oregon DCBS CY 2024", meta: "Spearman ρ = +0.847 (n = 50)", col: T.navy, tint: T.navyTint },
+    { tag: "6-YR SAWW GROWTH", val: `+${growthPct}%`, sub: "$1,060 → $1,408 / wk", meta: "+4.85% CAGR (2019–2025)", col: T.teal, tint: T.tealTint },
+    { tag: "SCHEMA & PARITY", val: "100%", sub: "10 Tables · 879 Rows", meta: "Draft 2020-12 + 20 SHA-256", col: T.ochre, tint: T.ochreTint },
+  ];
+
+  const bodySvg = `
+    <!-- Panel A: Booktabs Relational Table Architecture (x=36..732, y=148..534) -->
+    <rect x="36" y="148" width="696" height="386" fill="${T.canvas}" stroke="${T.grid}" stroke-width="1.2" />
+    <text x="52" y="172" class="ptag">RELATIONAL 1NF CORPUS · 10 VERIFIED TABLES (JOINED BY 2-DIGIT CENSUS FIPS)</text>
+    <line x1="52" y1="184" x2="716" y2="184" stroke="${T.inkRule}" stroke-width="1.8" />
+    <text x="52" y="203" class="th">Tables</text>
+    <text x="122" y="203" class="th">Empirical &amp; Statutory Domain Coverage</text>
+    <text x="716" y="203" text-anchor="end" class="th">Records</text>
+    <line x1="52" y1="211" x2="716" y2="211" stroke="${T.inkSecondary}" stroke-width="1" />
+
+    ${tables
+      .map(([num, desc, cnt], i) => {
+        const y = 242 + i * 47;
+        return `
+          ${i % 2 === 1 ? `<rect x="52" y="${y - 24}" width="664" height="47" fill="${T.paper}" />` : ""}
+          <text x="52" y="${y}" class="mono" font-size="13" font-weight="700" fill="${T.navy}">${num}</text>
+          <text x="122" y="${y}" class="sans" font-size="13.2" font-weight="600" fill="${T.ink}">${esc(desc)}</text>
+          <text x="716" y="${y}" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="${T.teal}">${cnt}</text>
+          ${i < tables.length - 1 ? `<line x1="52" y1="${y + 16}" x2="716" y2="${y + 16}" stroke="${T.grid}" stroke-width="0.8" />` : ""}
+        `;
+      })
+      .join("")}
+    <line x1="52" y1="506" x2="716" y2="506" stroke="${T.inkRule}" stroke-width="1.8" />
+    <text x="52" y="525" class="mono" font-size="11" fill="${T.inkMuted}">Keys: state_fips ('01'–'56') · iso_3166_2 ('US-AL'–'US-DC') · Frictionless Data Package v2.2.0</text>
+
+    <!-- Panel B: 2x2 Booktabs Empirical Summary Grid (x=750..1164, y=148..534) -->
+    ${kpis
+      .map((k, idx) => {
+        const col = idx % 2;
+        const row = Math.floor(idx / 2);
+        const bx = 750 + col * 212;
+        const by = 148 + row * 199;
+        return `
+          <rect x="${bx}" y="${by}" width="202" height="187" fill="${T.canvas}" stroke="${T.grid}" stroke-width="1.2" />
+          <rect x="${bx}" y="${by}" width="202" height="5" fill="${k.col}" />
+          <rect x="${bx + 12}" y="${by + 16}" width="178" height="22" fill="${k.tint}" />
+          <text x="${bx + 20}" y="${by + 31}" class="mono" font-size="10" font-weight="700" fill="${k.col}">${esc(k.tag)}</text>
+          <text x="${bx + 16}" y="${by + 96}" class="mono" font-size="27.5" font-weight="700" fill="${T.ink}">${esc(k.val)}</text>
+          <line x1="${bx + 16}" y1="${by + 118}" x2="${bx + 186}" y2="${by + 118}" stroke="${T.grid}" stroke-width="1" />
+          <text x="${bx + 16}" y="${by + 141}" class="sans" font-size="12.2" font-weight="700" fill="${T.inkSecondary}">${esc(k.sub)}</text>
+          <text x="${bx + 16}" y="${by + 162}" class="mono" font-size="9.5" fill="${T.inkMuted}">${esc(k.meta)}</text>
+        `;
+      })
+      .join("")}
+  `;
+
+  return renderCoverShell({
+    kicker: "CompBond Open Data Master Suite · Zenodo Concept DOI 10.5281/zenodo.24745495",
+    badge: "10 TABLES · 879 ROWS · v2026.12.4",
+    title: "US Workers' Comp, Surety Bonds & BLS Open Data (2019–2026)",
+    subtitle: "50-State Statutory TTD/PPD Caps · Surety Limits · BLS QCEW/SOII Panels · Oregon DCBS Rankings & 2026 Compliance Rules",
+    bodySvg,
+    footerLeft: "Sources: U.S. BLS QCEW & SOII · Oregon DCBS Report 440-2083 · eCFR / State Statutory Schedules · UK HSE",
+    footerRight: "compbond.com/open-data · FAIR Compliant · CC BY 4.0",
+  });
+}
+
+function renderToPng(svg, outPath) {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "compbond-cover-"));
+  try {
+    const htmlPath = path.join(tmpDir, "cover.html");
+    const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>*{margin:0;padding:0;box-sizing:border-box;}html,body{width:1200px;height:600px;overflow:hidden;background:${T.paper};-webkit-font-smoothing:antialiased;}</style></head><body>${svg}</body></html>`;
+    fs.writeFileSync(htmlPath, html, "utf8");
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    execFileSync(
+      CHROME_PATH,
+      [
+        "--headless=new",
+        "--disable-gpu",
+        "--hide-scrollbars",
+        "--force-device-scale-factor=2",
+        "--window-size=1200,600",
+        `--screenshot=${outPath}`,
+        `file://${htmlPath}`,
+      ],
+      { stdio: "pipe" }
+    );
+    const stat = fs.statSync(outPath);
+    console.log(`Generated ${path.relative(ROOT, outPath)} (2400x1200 @2x, ${(stat.size / 1024).toFixed(1)} KB)`);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+}
+
+renderToPng(
+  buildVertical2Cover(),
+  path.join(ROOT, "kaggle-verticals", "us-workplace-safety-wages-osha-panel", "dataset-cover.png")
+);
+renderToPng(
+  buildFlagshipCover(),
+  path.join(ROOT, "assets", "dataset-cover-flagship.png")
+);

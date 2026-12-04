@@ -231,7 +231,7 @@ def build_description() -> str:
 - **Companion Open Data Portal & Interactive Explorers**: [https://compbond.com/open-data](https://compbond.com/open-data)
 - **Permanent Zenodo Concept DOI (Parent Archive)**: `10.5281/zenodo.24745495` ([https://doi.org/10.5281/zenodo.24745495](https://doi.org/10.5281/zenodo.24745495))
 - **Zenodo v2 Release Archive (`v2026.12.4`)**: `10.5281/zenodo.24822180` ([https://zenodo.org/records/24822180](https://zenodo.org/records/24822180))
-- **Executable Companion Kaggle Notebook (6 Charts & Full QA/Econometrics)**: [compbond/us-workplace-safety-wages-osha-econometrics](https://www.kaggle.com/code/compbond/us-workplace-safety-wages-osha-econometrics)
+- **Executable Companion Kaggle Notebook (4 CAVS 2.0 Plates · 8 Empirical Panels & Full QA/Econometrics)**: [compbond/us-workplace-safety-wages-osha-econometrics](https://www.kaggle.com/code/compbond/us-workplace-safety-wages-osha-econometrics)
 - **GitHub Source & Zero-Dependency CLI Script (`analyze_workplace_safety_panel.py`)**: [https://github.com/Re-Min/compbond-open-data](https://github.com/Re-Min/compbond-open-data)
 - **Flagship Companion Dataset on Kaggle (10-Table Master Suite)**: [compbond/us-workers-comp-surety-bls-open-data](https://www.kaggle.com/datasets/compbond/us-workers-comp-surety-bls-open-data)
 - **License**: Creative Commons Attribution-ShareAlike 4.0 (**CC BY-SA 4.0** on Kaggle; canonical upstream tables archived under **CC BY 4.0** on Zenodo & GitHub)
@@ -240,7 +240,7 @@ def build_description() -> str:
 
 ## Abstract & Research Scope
 
-This research-grade relational dataset suite unites **four strictly First Normal Form (1NF), SHA-256 verified CSV tables (791 observations · 91 documented columns)** paired with an **executable 6-chart Kaggle replication notebook** (`compbond/us-workplace-safety-wages-osha-econometrics`) and a zero-dependency Python reproduction script (`analyze_workplace_safety_panel.py` on GitHub), designed for empirical work in **labor economics, occupational epidemiology, public health, actuarial science, and regional wage inequality**.
+This research-grade relational dataset suite unites **four strictly First Normal Form (1NF), SHA-256 verified CSV tables (791 observations · 91 documented columns)** paired with an **executable 4-plate (8-panel) CAVS 2.0 Kaggle replication notebook** (`compbond/us-workplace-safety-wages-osha-econometrics`) and a zero-dependency Python reproduction script (`analyze_workplace_safety_panel.py` on GitHub), designed for empirical work in **labor economics, occupational epidemiology, public health, actuarial science, and regional wage inequality**.
 
 Specifically, the panel integrates:
 1. **Industry-Level Occupational Safety (`2021–2025`, 46 NAICS × 5 years = 230 rows × 20 cols)** pulled directly from the official U.S. Bureau of Labor Statistics **Survey of Occupational Injuries and Illnesses (BLS SOII Public API v1)** across 10 private-sector supersectors, capturing Total Recordable Cases (`TRC`), Days Away / Restricted / Transfer (`DART`), Days Away From Work (`DAFW`), derived disabling severity shares (`DART / TRC`), lost-workday shares (`DAFW / DART`), explicit **`is_leaf_industry`** hierarchy flags (`43` non-overlapping leaves vs. `3` aggregate parents), and NCCI class-code crosswalks.
@@ -336,7 +336,7 @@ states = cs[cs["state_code"] != "DC"]
 print(states.groupby("bureau_type")[["oregon_dcbs_2024_index_usd", "max_weekly_ttd_exact_usd", "ttd_to_saww_2025_annual_pct"]].mean().round(2))
 ```
 
-Or fork the official **6-chart executable replication notebook**: [US Workplace Safety, Wages & OSHA Econometrics](https://www.kaggle.com/code/compbond/us-workplace-safety-wages-osha-econometrics).
+Or fork the official **4-plate (8-panel) CAVS 2.0 executable replication notebook**: [US Workplace Safety, Wages & OSHA Econometrics](https://www.kaggle.com/code/compbond/us-workplace-safety-wages-osha-econometrics).
 
 ---
 

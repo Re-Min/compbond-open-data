@@ -1,0 +1,83 @@
+# CompBond Academic Visualization System (CAVS 2.0) — Matplotlib Stylesheet
+# Matches CompBond Web SVG & Editorial Print Plates (Hybrid Journal Paper Aesthetic)
+# Usage: plt.style.use("style/compbond_academic.mplstyle")
+
+# --- Hybrid Journal Paper Surfaces ---
+figure.facecolor:      FAF9F6
+figure.edgecolor:      FAF9F6
+figure.dpi:            150
+savefig.facecolor:     FAF9F6
+savefig.edgecolor:     FAF9F6
+savefig.dpi:           300
+savefig.bbox:          standard
+
+axes.facecolor:        FFFFFF
+axes.edgecolor:        111827
+axes.linewidth:        1.15
+axes.axisbelow:        True
+axes.titlepad:         10.0
+axes.labelpad:         7.0
+axes.labelcolor:       2D3748
+axes.titlecolor:       111827
+axes.titlesize:        11.5
+axes.titleweight:      bold
+axes.labelsize:        10.2
+axes.labelweight:      bold
+
+# --- Tufte Open Axes (No Box Cage) ---
+axes.spines.top:       False
+axes.spines.right:     False
+axes.spines.left:      True
+axes.spines.bottom:    True
+
+# --- Restrained Okabe-Ito / FT Academic Ink Palette ---
+# Navy, Vermilion, Teal, Ochre, Slate, Ink
+axes.prop_cycle: cycler('color', ['163A5F', 'B03224', '166159', '9C6615', '4E6A85', '14263C'])
+
+# --- Hairline Warm-Neutral Grid ---
+axes.grid:             True
+axes.grid.axis:        both
+grid.color:            E7E4DC
+grid.linestyle:        -
+grid.linewidth:        0.75
+grid.alpha:            0.95
+
+# --- Outward Ticks & WCAG AAA Ink ---
+xtick.direction:       out
+ytick.direction:       out
+xtick.major.size:      4.5
+ytick.major.size:      4.5
+xtick.major.width:     1.0
+ytick.major.width:     1.0
+xtick.color:           111827
+ytick.color:           111827
+xtick.labelcolor:      4B5563
+ytick.labelcolor:      4B5563
+xtick.labelsize:       9.5
+ytick.labelsize:       9.5
+
+# --- Typography ---
+font.family:           sans-serif
+font.sans-serif:       Helvetica Neue, Arial, DejaVu Sans, sans-serif
+font.serif:            Georgia, Times New Roman, DejaVu Serif, serif
+font.monospace:        SF Mono, Menlo, Consolas, DejaVu Sans Mono, monospace
+font.size:             10.0
+text.color:            111827
+axes.unicode_minus:    True
+
+# --- Clean Academic Legends ---
+legend.frameon:        True
+legend.facecolor:      FAF9F6
+legend.edgecolor:      D1CCC0
+legend.framealpha:     0.95
+legend.fontsize:       8.8
+legend.title_fontsize: 9.0
+legend.borderpad:      0.5
+legend.handlelength:   1.8
+legend.fancybox:       False
+
+# --- Lines & Markers ---
+lines.linewidth:       2.2
+lines.markersize:      6.5
+patch.edgecolor:       FFFFFF
+patch.linewidth:       0.7

@@ -236,7 +236,10 @@ def main() -> int:
     }
 
     with tempfile.TemporaryDirectory(prefix="compbond-kaggle-") as tmp:
-        stage = Path(tmp)
+        stage = Path(tmp) / "data_upload"
+        stage_meta = Path(tmp) / "meta_upload"
+        stage.mkdir()
+        stage_meta.mkdir()
         print(f"[2/4] Staging {num_tables} CSVs + CHECKSUMS.sha256 + dataset-metadata.json in {stage}...")
         for res in selected:
             src_csv = ROOT / res["path"]
@@ -245,12 +248,23 @@ def main() -> int:
         meta_path = stage / "dataset-metadata.json"
         meta_path.write_text(json.dumps(metadata, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
+        rich_metadata = dict(metadata)
+        flagship_cover = ROOT / "assets" / "dataset-cover-flagship.png"
+        if not args.tables and flagship_cover.exists():
+            shutil.copy2(flagship_cover, stage_meta / flagship_cover.name)
+            rich_metadata["image"] = flagship_cover.name
+        (stage_meta / "dataset-metadata.json").write_text(
+            json.dumps(rich_metadata, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+
         staged_files = sorted(p.name for p in stage.iterdir())
         print(f"  Staged {len(staged_files)} files: {', '.join(staged_files)}")
         print(f"  Dataset ID : {metadata['id']}")
         print(f"  Subtitle   : {metadata['subtitle']} ({len(metadata['subtitle'])} chars)")
         print(f"  License    : {metadata['licenses'][0]['name']}")
         print(f"  Resources  : {len(metadata['resources'])} annotated CSV schemas")
+        if "image" in rich_metadata:
+            print(f"  Cover Image: {rich_metadata['image']} ({flagship_cover.stat().st_size:,} bytes)")
 
         if args.dry_run:
             print("[3/4] --dry-run enabled: skipping Kaggle upload.")
@@ -264,7 +278,7 @@ def main() -> int:
         if args.metadata_only:
             print(f"[3/4] Pushing metadata-only update for {metadata['id']}...")
             meta_proc = subprocess.run(
-                [kaggle_bin, "datasets", "metadata", "--update", "-p", str(stage), metadata["id"]],
+                [kaggle_bin, "datasets", "metadata", "--update", "-p", str(stage_meta), metadata["id"]],
                 env=env,
             )
             if meta_proc.returncode != 0:
@@ -287,7 +301,7 @@ def main() -> int:
         if res_proc.returncode != 0:
             return res_proc.returncode
 
-        # Sync rich metadata (subtitle, description, license, resource schemas) onto the dataset
+        # Sync rich metadata (subtitle, description, license, cover image, resource schemas) onto the dataset
         if not args.create:
             import time
 
@@ -303,7 +317,7 @@ def main() -> int:
                     break
                 time.sleep(3)
             meta_proc = subprocess.run(
-                [kaggle_bin, "datasets", "metadata", "--update", "-p", str(stage), metadata["id"]],
+                [kaggle_bin, "datasets", "metadata", "--update", "-p", str(stage_meta), metadata["id"]],
                 env=env,
             )
             if meta_proc.returncode != 0:
