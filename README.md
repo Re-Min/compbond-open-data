@@ -70,10 +70,10 @@ Every statistic below is reproduced directly from `data/*.csv` via [`python3 exa
 
 ## Quick Start (Verification, Python Panel Econometrics, R & DuckDB)
 
-### Verify All 18 SHA-256 Digests & Run Automated Academic Audit Suite
+### Verify All 20 SHA-256 Digests & Run Automated Academic Audit Suite
 ```bash
 shasum -a 256 -c CHECKSUMS.sha256       # macOS (use `sha256sum -c CHECKSUMS.sha256` on Linux)
-python3 scripts/validate_datasets.py    # 9 JSON Schemas, 1NF parity, FIPS, CIPSEA & OSHA invariants
+python3 scripts/validate_datasets.py    # 10 JSON Schemas, 1NF parity, FIPS, CIPSEA & OSHA invariants
 python3 examples/analyze_2026_benchmarks.py
 ```
 
@@ -129,17 +129,17 @@ ORDER BY mean_oregon_index_usd DESC;
 
 ```text
 compbond-open-data/
-├── data/                                    # 9 canonical 1NF datasets (CSV + JSON pairs, 18 files, 798 rows)
-├── schemas/                                 # 9 Draft 2020-12 JSON Schemas (additionalProperties: false)
+├── data/                                    # 10 canonical 1NF datasets (CSV + JSON pairs, 20 files, 828 rows)
+├── schemas/                                 # 10 Draft 2020-12 JSON Schemas (additionalProperties: false)
 ├── scripts/validate_datasets.py             # Zero-dependency automated QA, parity, CIPSEA & OSHA validator
 ├── examples/analyze_2026_benchmarks.py      # Reproducible econometric & external-validity analysis script
 ├── docs/github-actions-validate.yml         # Ready-to-enable GitHub Actions CI workflow definition
 ├── .zenodo.json                             # Zenodo/InvenioRDM dataset metadata descriptor (upload_type: dataset)
-├── CHECKSUMS.sha256                         # SHA-256 cryptographic manifest for all 18 data files
-├── CODEBOOK.md                              # Complete variable dictionary across all 9 tables
+├── CHECKSUMS.sha256                         # SHA-256 cryptographic manifest for all 20 data files
+├── CODEBOOK.md                              # Complete variable dictionary across all 10 tables
 ├── METHODOLOGY.md                           # Formal Data Descriptor (external validity, CIPSEA, formulas, caveats)
 ├── CHANGELOG.md                             # Semantic version history & verified statutory updates
-├── datapackage.json                         # Frictionless Data Package v2.1.0 (9 resources + foreign keys)
+├── datapackage.json                         # Frictionless Data Package v2.2.0 (10 resources + foreign keys)
 ├── CITATION.cff                             # Machine-readable academic citation metadata (CFF 1.2.0)
 └── LICENSE                                  # Creative Commons Attribution 4.0 International (CC BY 4.0)
 ```

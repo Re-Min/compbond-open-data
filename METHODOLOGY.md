@@ -1,15 +1,16 @@
-# Data Descriptor & Compilation Methodology (`v2026.12.2`)
+# Data Descriptor & Compilation Methodology (`v2026.12.4`)
 
 ## 1. Background & Summary
 
 Cross-state empirical research on US commercial workers' compensation, occupational injury benefit adequacy, workplace injury incidence, and commercial surety bonding is routinely impeded by extreme regulatory fragmentation. Unlike centralized federal insurance programs, US workers' compensation spans **50 state statutory regimes (plus the District of Columbia)** divided across three distinct actuarial governance models — **35 NCCI jurisdictions**, **11 Independent Rating Bureaus**, and **4 Monopolistic State Funds** — while surety bond requirements are dispersed across more than 150 state contractor licensing boards, motor vehicle divisions, and secretary of state offices.
 
-The **CompBond Open Data `v2026.12.2`** release (Schema `2.1.0`) provides a clean, relational, strictly **First Normal Form (`1NF`)** academic data suite spanning **9 normalized tables and 798 observations**:
+The **CompBond Open Data `v2026.12.4`** release (Schema `2.2.0`) provides a clean, relational, strictly **First Normal Form (`1NF`)** academic data suite spanning **10 normalized tables and 828 observations**:
 
-1. **Cross-Sectional 2026 Statutory & Regulatory Micro-Tables** (`class-codes-2026`, `state-wc-2026`, `state-bonds-2026`, `state-settlement-2026`, `federal-and-intl-statutes-2026`, `bls-saww-2026`), upgraded in `v2026.12.2` with exact published cent-precision TTD/PPD benefit caps, spendable vs. gross wage-base indicators, monthly-conversion flags, and hand-audited numeric surety bond min/max bounds.
+1. **Cross-Sectional 2026 Statutory & Regulatory Micro-Tables** (`class-codes-2026`, `state-wc-2026`, `state-bonds-2026`, `state-settlement-2026`, `federal-and-intl-statutes-2026` [14 programs updated through `91 FR 45661`], `bls-saww-2026`), featuring exact published cent-precision TTD/PPD benefit caps, spendable vs. gross wage-base indicators, monthly-conversion flags, and hand-audited numeric surety bond min/max bounds.
 2. **Official 8-Period Longitudinal Economic Panel** (`panel-bls-qcew-2019-2026`, 408 balanced observations across all 50 US states + DC, `2019–2025` annual averages + `2026 Q1`) compiled reproducibly from the U.S. BLS QCEW Open Data API, pairing Total Covered SAWW with Private Construction (`NAICS 23`) payroll exposure and rigorous CIPSEA confidentiality-suppression handling.
 3. **Official External Cross-State Rate Benchmark** (`oregon-dcbs-wc-rate-ranking-2024`, 51 jurisdictions incl. DC), a verbatim machine-readable digitization of Table 1 from **Oregon DCBS Report `440-2083` (CY 2024)** joined into `state-wc-2026` to provide transparent external-validity auditing of CompBond's composite cost index.
 4. **Official Multi-Year Occupational Injury Incidence Panel** (`bls-soii-injury-rates-2021-2025`, 80 observations across 16 private-sector NAICS industries × 5 years), compiled directly from the U.S. BLS SOII Public API v1 with exact official Series IDs and mapped to CompBond's 4-digit workers' compensation class codes.
+5. **2026 Statutory Compliance Enforcement & Penalty Matrix** (`compliance-enforcement-2026`, 25 primary-source rules × 18 columns), distilling federal CFR deadlines (`49 CFR § 387.307` / `91 FR 45661`, `29 CFR § 2520.104-46`, `19 CFR § 113.13`, `13 CFR Part 115`), state stop-work and licensing mandates (`CA`, `FL`, `NY`, `TX`, `WA`, `OH`), NCCI policy endorsements, and UK HSE/HMRC enforcement schedules.
 
 Every jurisdiction-level table is standardized on **US Census 2-digit zero-padded FIPS codes (`state_fips`)**, **ISO 3166-2 subdivision codes (`iso_3166_2`)**, and **US Census Regions and Divisions** to support zero-friction econometric, legal, and actuarial joins with external microdata (BLS, Census CBP, ACS, NAIC Statutory Filings, NASI annual reports, and FRED).
 
@@ -96,8 +97,8 @@ In raw BLS CSV files, suppressed numeric cells appear as literal `0`. **Treating
 
 Every release is audited via our zero-dependency verification suite ([`scripts/validate_datasets.py`](scripts/validate_datasets.py); CI template in [`docs/github-actions-validate.yml`](docs/github-actions-validate.yml)):
 
-1. **JSON Schema Draft 2020-12 Validation**: All 9 dataset JSON files validated against `schemas/*.schema.json` with `additionalProperties: false`, strict regex patterns (`state_fips`, `iso_3166_2`, ISO dates, BLS SOII Series IDs, official `.gov` URLs), enums, and numeric bounds.
-2. **100% 1NF CSV ↔ JSON Parity**: Verifies identical column names, identical column order, identical row counts, and exact numeric/boolean/null/string cell equivalence across all 9 CSV/JSON pairs (798 observations).
+1. **JSON Schema Draft 2020-12 Validation**: All 10 dataset JSON files validated against `schemas/*.schema.json` with `additionalProperties: false`, strict regex patterns (`state_fips`, `iso_3166_2`, ISO dates, BLS SOII Series IDs, official `.gov` URLs), enums, and numeric bounds.
+2. **100% 1NF CSV ↔ JSON Parity**: Verifies identical column names, identical column order, identical row counts, and exact numeric/boolean/null/string cell equivalence across all 10 CSV/JSON pairs (828 observations).
 3. **50-State & 51-Jurisdiction FIPS Referential Integrity**: Confirms exact 1:1 presence of all 50 US states across 4 state tables and all 51 jurisdictions (incl. DC FIPS `"11"`) across the BLS QCEW panel and Oregon DCBS table, with identical FIPS, ISO 3166-2, and Census Region/Division keys.
 4. **Actuarial, Statutory & Federal Statistical Invariants**:
    - Class codes: `rate_low <= benchmark_mid <= rate_high` across all 50 codes.
@@ -108,7 +109,7 @@ Every release is audited via our zero-dependency verification suite ([`scripts/v
    - BLS QCEW panel: exact `51 × 8 = 408` balanced `(state_code, year)` cells, strict CIPSEA null-coding invariant on all `construction_disclosure_suppressed = true` rows, `construction < total_covered` on all disclosed rows, and exact `2026 Q1` SAWW parity against `bls-saww-2026`.
    - BLS SOII panel: strict OSHA recordkeeping subset identity `DAFW <= DART <= TRC` across all 80 industry-year rows.
 5. **Scholarly Prose Hygiene**: Zero informal exclamation marks, zero leading/trailing whitespace, zero sentinel `"NaN"` / `"undefined"` strings.
-6. **Cryptographic Digest & Frictionless Sync**: Verifies all 18 SHA-256 digests in [`CHECKSUMS.sha256`](CHECKSUMS.sha256) and 1:1 field parity across all 9 resources in [`datapackage.json`](datapackage.json).
+6. **Cryptographic Digest & Frictionless Sync**: Verifies all 20 SHA-256 digests in [`CHECKSUMS.sha256`](CHECKSUMS.sha256) and 1:1 field parity across all 10 resources in [`datapackage.json`](datapackage.json).
 
 ---
 
